@@ -106,16 +106,20 @@ html:has(#site-menu:modal) { overflow: hidden; }
 .menu-pages a {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
+  box-sizing: border-box;
+  min-height: 2rem;
   padding-block: 0.3rem;
+  font-size: 0.875rem;
 }
 .menu-pages kbd { display: none; }
-#site-menu:modal kbd { display: inline; color: var(--muted); font: inherit; font-size: 0.875rem; }
+#site-menu:modal kbd { display: inline; color: var(--muted); font: inherit; }
 #site-menu a { text-decoration: none; }
 #site-menu a[aria-current] { text-decoration: underline var(--highlight); }
 #site-menu a:hover { text-decoration: underline; }
 :where(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#site-menu .menu-pages a:focus-visible { outline: none; text-decoration: underline 2px; }
 
 .menu-contact { overflow-wrap: anywhere; }
 #site-menu:modal .menu-contact { grid-area: 2 / 1 / 3 / -1; }
