@@ -279,7 +279,6 @@
 
   var list = document.getElementById("groups");
   var readout = document.getElementById("readout");
-  document.getElementById("updated").textContent = new Date(source.date + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
   var buttons = source.groups.map(function (entry, index) {
     var id = index + 1;
