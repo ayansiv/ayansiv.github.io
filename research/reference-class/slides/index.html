@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Situations Look Alike? · Slides</title>
+  <meta name="description" content="Companion slides for Inner Misalignment Should Be Understood as a Reference Class Problem.">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .page-column { max-width: 60rem; padding-bottom: 2.5rem; }
+    h1 { padding-right: 5rem; }
+    figure { margin: 0 0 1rem; }
+    figure img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid #ddd; }
+    details { margin-top: 0.5rem; }
+    summary { width: fit-content; cursor: pointer; }
+    details p { max-width: 60ch; margin: 0.5rem 0; }
+    .slide-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .slide-controls[hidden] { display: none; }
+    .slide-controls button { border: 0; padding: 0.25rem 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+    .slide-controls button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+    .slide-controls output { font-variant-numeric: tabular-nums; }
+  </style>
+  <script src="/menu.js" defer></script>
+</head>
+<body>
+  <div class="page-column">
+    <header>
+      <h1>Which Situations Look Alike?</h1>
+      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
+        [M] <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <dialog id="site-menu" aria-label="Site menu" open>
+        <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        <nav class="menu-pages" aria-label="Primary">
+          <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
+          <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
+          <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
+        </nav>
+        <div class="menu-contact">
+          <p>Contact</p>
+          <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
+          <div class="menu-profiles">
+            <a href="https://github.com/ayansiv">GitHub</a>
+            <a href="https://ayansivaram.substack.com/">Substack</a>
+            <a href="https://x.com/ayansiv">X</a>
+            <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main>
+      <div class="slide-controls" hidden>
+        <button type="button" id="previous">Previous</button>
+        <output id="position" aria-live="polite" aria-atomic="true"></output>
+        <button type="button" id="next">Next</button>
+      </div>
+      <figure>
+        <img src="slide-01.png" width="1920" height="1080" alt="Title slide. The full text is available below.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Which Situations Look Alike?</p>
+          <p>Inner Misalignment as a Reference Class Problem</p>
+          <p>Ayan Sivaram</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-02.png" width="1920" height="1080" loading="lazy" alt="The reference class problem illustrated by a patient with several overlapping characteristics.">
+        <details>
+          <summary>Slide text</summary>
+          <p>You are a doctor and John Doe walks into your office. He is aged 55, smokes, lives in New York, has family history.</p>
+          <p>Each “reference class” corresponds to different recovery rate. Which reference class should you select?</p>
+          <p>1) Venn: “the narrowest class with reliable statistics”</p>
+          <p>2) Reichenbach: “the narrowest class in a nested chain”</p>
+          <p>3) Strevens: “the class fixed by explanatorily relevant factors”</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-03.png" width="1920" height="1080" loading="lazy" alt="Challenges of existing approaches.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Venn and Reichenbach: “Narrow” and “reliable” are judgment calls, and real classes cross-cut. Too vague.</p>
+          <p>Strevens: What if the causal landscape shifts? From ancestral environment and fruit → modern environment and junk food.</p>
+          <p>Hájek’s view: Nothing about John would allow you to pick out a single reference class. Structural underdetermination: “Renée is taller than” is incomplete without comparison point</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-04.png" width="1920" height="1080" loading="lazy" alt="A maze agent trained with a green arrow at the exit.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Train an agent to escape mazes. In every “training” maze, a green arrow sits at the exit.</p>
+          <p>Now, the agent is “deployed.” What did it learn: 1) Go to the exit? 2) Go to the green arrow?</p>
+          <p>What if the green arrow isn’t pointing to the exit?</p>
+          <p>You cannot differentiate these “objectives” if the green arrow sits at the exit in the deployment environment.</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-05.png" width="1920" height="1080" loading="lazy" alt="CoinRun examples. The training level shows the coin at the far end. The test level shows it in another position.">
+        <details>
+          <summary>Slide text</summary>
+          <p>CoinRun (Langosco et al., ICML 2022)</p>
+          <p>In training, the coin (intended objective) was always at the end of the level. In deployment, the coin is moved. But the agent runs to the end anyway. The intended objective differs from the agent’s inner objective.</p>
+          <p>“Goal Misgeneralization in Deep Reinforcement Learning” (Langosco et al. 2022)</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-06.png" width="1920" height="1080" loading="lazy" alt="Evolutionary mismatch illustrated by the same preference for sweetness in two food environments.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Natural selection in humans</p>
+          <p>In the ancestral environment, “eat the sweetest things” led to fruit and honey. Today, the intended objective is overridden by junk food (mesa-objective).</p>
+          <p>“The Evolutionary Mismatch Hypothesis: Implications for Psychological Science” (Li et al. 2017)</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-07.png" width="1920" height="1080" loading="lazy" alt="Table comparing CoinRun agents with evolution and humans.">
+        <details>
+          <summary>Slide text</summary>
+          <p>CoinRun and Agents / Evolution and Humans</p>
+          <p>Base optimizer: training / natural selection. Base objective: coins / reproductive fitness.</p>
+          <p>Mesa-optimizer: agent / us. Mesa-objective: end of the level / sweetness, sex, …</p>
+          <p>Inner alignment: the mesa-objective matches the base objective</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-08.png" width="1920" height="1080" loading="lazy" alt="The claim. Inner misalignment is a reference class problem.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Inner misalignment is a reference class problem.</p>
+          <p>1) A mesa-optimizer learns which situations count as alike: a reference class.</p>
+          <p>2) Its objective is calibrated to that class.</p>
+          <p>3) Outside the class, it diverges along whatever it treated as causally relevant.</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-09.png" width="1920" height="1080" loading="lazy" alt="Deployment shifts that cross a reference class boundary.">
+        <details>
+          <summary>Slide text</summary>
+          <p>The dangerous shifts are not the largest ones. They are the ones that cross a reference class boundary.</p>
+          <p>Break one sensitive correlation and even a world that looks mostly like training can be catastrophic.</p>
+        </details>
+      </figure>
+      <figure>
+        <img src="slide-10.png" width="1920" height="1080" loading="lazy" alt="Closing slide with QR codes for the NYU AI Safety Association email list, the full paper, and related reading.">
+        <details>
+          <summary>Slide text</summary>
+          <p>Sign up for the NYU AI Safety Association email list! We’ll have a workshop on formal arguments and philosophy of AI on 11/9.</p>
+          <p>Full paper: “Inner Misalignment Should Be Understood as a Reference Class Problem”</p>
+          <p>Related reading: “The Alignment Problem: Computer Science Meets Analytic Philosophy”</p>
+        </details>
+      </figure>
+      <a href="/research/">Back to Research</a>
+    </main>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll("main figure"));
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const position = document.getElementById("position");
+    let current = 0;
+
+    function showSlide(index) {
+      const showText = slides[current].querySelector("details").open;
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      slides[current].querySelector("details").open = showText;
+      position.value = "Slide " + (current + 1) + " of " + slides.length;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+
+    previous.addEventListener("click", () => showSlide(current - 1));
+    next.addEventListener("click", () => showSlide(current + 1));
+    document.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          event.shiftKey || document.getElementById("site-menu").open) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      showSlide(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+    showSlide(0);
+    document.querySelector(".slide-controls").hidden = false;
+  </script>
+</body>
+</html>
