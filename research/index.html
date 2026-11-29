@@ -6,18 +6,22 @@
   <title>Research · Ayan Sivaram</title>
   <meta name="description" content="Policy writing and empirical research projects by Ayan Sivaram.">
   <link rel="stylesheet" href="/site.css">
+  <script src="/menu.js" defer></script>
 </head>
 <body>
   <div class="page-column">
     <header>
       <p class="site-name">Ayan Sivaram</p>
-      <button class="menu-toggle" type="button" popovertarget="site-menu" accesskey="m" aria-label="Site menu [M]">
+      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
         [M] <span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav id="site-menu" popover aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/research/" aria-current="page">Research</a>
-        <a href="/afflatus/">Afflatus</a>
+      <dialog id="site-menu" aria-label="Site menu" open>
+        <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        <nav class="menu-pages" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/research/" aria-current="page">Research</a>
+          <a href="/afflatus/">Afflatus</a>
+        </nav>
         <div class="menu-contact">
           <p>Contact</p>
           <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
@@ -28,7 +32,7 @@
             <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
           </div>
         </div>
-      </nav>
+      </dialog>
     </header>
     <main>
       <h1>Research</h1>

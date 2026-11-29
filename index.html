@@ -6,6 +6,7 @@
   <title>Ayan Sivaram</title>
   <meta name="description" content="Personal website">
   <link rel="stylesheet" href="/site.css">
+  <script src="/menu.js" defer></script>
   <style>
     #map { margin: 2rem 0 0; }
     #map[hidden] { display: none; }
@@ -42,13 +43,16 @@
   <div class="page-column">
     <header>
       <h1 class="site-name">Ayan Sivaram</h1>
-      <button class="menu-toggle" type="button" popovertarget="site-menu" accesskey="m" aria-label="Site menu [M]">
+      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
         [M] <span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav id="site-menu" popover aria-label="Primary">
-        <a href="/" aria-current="page">Home</a>
-        <a href="/research/">Research</a>
-        <a href="/afflatus/">Afflatus</a>
+      <dialog id="site-menu" aria-label="Site menu" open>
+        <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        <nav class="menu-pages" aria-label="Primary">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/research/">Research</a>
+          <a href="/afflatus/">Afflatus</a>
+        </nav>
         <div class="menu-contact">
           <p>Contact</p>
           <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
@@ -59,7 +63,7 @@
             <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
           </div>
         </div>
-      </nav>
+      </dialog>
     </header>
     <main>
       <p>I'm a research intern at the <a href="https://www.thefai.org/">Foundation for American Innovation</a>.</p>
