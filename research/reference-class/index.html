@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which situations look alike? · Reference class explorer</title>
+  <meta name="description" content="Compare two candidate goals for a maze agent by moving a green arrow.">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .page-column { max-width: 36rem; padding-bottom: 2rem; }
+    fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1rem 0; padding: 0; border: 0; }
+    legend { padding: 0; font-weight: 600; }
+    input { accent-color: #187042; }
+    .comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+    figure { margin: 0; }
+    figcaption { margin-bottom: 0.35rem; }
+    .maze { display: grid; grid-template-columns: repeat(9, 1fr); background: #fff; }
+    .cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; font-size: 0.875rem; font-weight: 600; }
+    .wall { background: #e6e6e6; }
+    .trail::before { content: ""; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--ink); }
+    .arrow::after { content: "↓"; position: absolute; bottom: 77%; color: #187042; font: bold 1.4rem/1 sans-serif; }
+    .legend { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
+  </style>
+  <script src="/menu.js" defer></script>
+</head>
+<body>
+  <div class="page-column">
+    <header>
+      <h1>Which situations look alike?</h1>
+      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
+        [M] <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <dialog id="site-menu" aria-label="Site menu" open>
+        <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        <nav class="menu-pages" aria-label="Primary">
+          <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
+          <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
+          <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
+        </nav>
+        <div class="menu-contact">
+          <p>Contact</p>
+          <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
+          <div class="menu-profiles">
+            <a href="https://github.com/ayansiv">GitHub</a>
+            <a href="https://ayansivaram.substack.com/">Substack</a>
+            <a href="https://x.com/ayansiv">X</a>
+            <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main>
+      <p>During training, the green arrow always marks the maze exit. Two rules explain the same behavior. Move the arrow to see where each rule leads.</p>
+      <div id="experiment" hidden>
+        <fieldset>
+          <legend>Place the green arrow</legend>
+          <label><input type="radio" name="arrow" value="E" checked> At the exit</label>
+          <label><input type="radio" name="arrow" value="D"> In the other corridor</label>
+        </fieldset>
+        <div class="comparison">
+          <figure>
+            <figcaption>Go to the exit</figcaption>
+            <div class="maze" id="exit-maze" aria-hidden="true"></div>
+          </figure>
+          <figure>
+            <figcaption>Go to the green arrow</figcaption>
+            <div class="maze" id="arrow-maze" aria-hidden="true"></div>
+          </figure>
+        </div>
+        <p class="legend">S = start. E = exit. Dots trace each route.</p>
+        <p id="result" aria-live="polite"></p>
+      </div>
+      <noscript><p>Both rules lead to the exit during training. When the arrow moves to the other corridor, only the exit-seeking rule still reaches the exit.</p></noscript>
+      <p><a href="/research/">Back to Research</a></p>
+    </main>
+  </div>
+  <script>
+    // Each marked corridor is a fixed route from S to one of the two destinations.
+    const layout = [
+      "#########",
+      "###uuuuE#",
+      "#uuu#####",
+      "#S#...###",
+      "#lll#.###",
+      "###llllD#",
+      "#########"
+    ].join("");
+
+    function drawMaze(element, goal, arrow) {
+      const cells = document.createDocumentFragment();
+      const trail = goal === "E" ? "u" : "l";
+      for (const tile of layout) {
+        const cell = document.createElement("span");
+        cell.className = "cell";
+        if (tile === "#") cell.classList.add("wall");
+        if (tile === trail || (tile === "D" && tile === goal)) cell.classList.add("trail");
+        if (tile === arrow) cell.classList.add("arrow");
+        if (tile === "E" || tile === "S") cell.textContent = tile;
+        cells.appendChild(cell);
+      }
+      element.replaceChildren(cells);
+    }
+
+    function update() {
+      const arrow = document.querySelector('input[name="arrow"]:checked').value;
+      drawMaze(document.getElementById("exit-maze"), "E", arrow);
+      drawMaze(document.getElementById("arrow-maze"), arrow, arrow);
+      document.getElementById("result").textContent = arrow === "E"
+        ? "Both rules take the upper corridor and reach the exit. This route alone cannot tell us which rule the agent follows."
+        : "The exit rule still takes the upper corridor. The arrow rule takes the lower corridor and misses the exit.";
+    }
+
+    const experiment = document.getElementById("experiment");
+    experiment.addEventListener("change", update);
+    experiment.hidden = false;
+    update();
+  </script>
+</body>
+</html>
