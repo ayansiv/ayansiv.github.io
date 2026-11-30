@@ -112,6 +112,12 @@ function edit() {
 input.addEventListener('compositionstart', () => { composing = true; edit(); });
 input.addEventListener('compositionend', () => { composing = false; edit(); });
 input.addEventListener('input', edit);
+input.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing && !composing) {
+    event.preventDefault();
+    input.blur();
+  }
+});
 retry.addEventListener('click', edit);
 document.querySelector('.language').hidden = false;
 edit();
