@@ -1,5 +1,5 @@
-import {buildScore, stateAt} from './score.js?v=2';
-import {FrameBank} from './frames.js?v=2';
+import {buildScore, stateAt} from './score.js?v=3';
+import {FrameBank} from './frames.js?v=3';
 
 const $ = id => document.getElementById(id);
 const theater = $('theater');
@@ -10,7 +10,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const still = $('still');
 still.checked = motion.matches;
 let userChoseMotion = false;
-let cues, subjects, score, bank, phase = 'start', wake;
+let cues, subjects, rhythm, cutTicks, score, bank, phase = 'start', wake;
 let raf = 0, prepared = -1, lastDraw = '', controlTimer, startAt = 0, entryAt = 0;
 let canStart = false, starting = false, mediaFailed = false;
 
@@ -136,7 +136,7 @@ function tick() {
 
 function selectEdition() {
   if (!cues) return;
-  score = buildScore(cues, subjects, still.checked);
+  score = buildScore(cues, subjects, still.checked, rhythm, cutTicks);
   prepared = -1;
   lastDraw = '';
   if (phase === 'start') {
@@ -262,12 +262,13 @@ window.addEventListener('hashchange', () => {
 });
 
 async function initialize() {
-  const data = await Promise.all(['cues.json', 'subjects.json?v=2', 'manifest.json?v=2'].map(json));
-  const manifest = data[2];
-  if (data[1].some((s, i) => manifest.subjects[i]?.slug !== s.slug)) {
+  let manifest;
+  [cues, subjects, rhythm, cutTicks, manifest] = await Promise.all(
+    ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=3', 'cut-ticks.json?v=3', 'manifest.json?v=3'].map(json)
+  );
+  if (subjects.length !== manifest.subjects.length || subjects.some((s, i) => manifest.subjects[i].slug !== s.slug)) {
     throw new Error('Frame manifest and subject score disagree.');
   }
-  [cues, subjects] = data;
   entryAt = linkedEntry();
   startAt = entryAt;
   if (!Number.isFinite(startAt) || startAt < 0 || startAt >= cues.end) throw new Error('Invalid excerpt start.');

@@ -41,12 +41,14 @@ try {
   assert(await page.locator('audio').evaluate(a => a.currentTime < 2 && !a.paused));
   const signalFiles = [];
   page.on('response', r => {
-    if (r.ok() && /-v[12]\.webp/.test(r.url())) signalFiles.push(r.url());
+    if (r.ok() && r.url().includes('/24-quipu/14-noise.webp')) signalFiles.push(r.url());
   });
   const entry = await page.evaluate(async () => {
-    const {buildScore} = await import('./score.js?v=2');
-    const data = await Promise.all(['cues.json', 'subjects.json?v=2'].map(async path => (await fetch(path)).json()));
-    const signal = buildScore(...data).events.find(e => e.key.endsWith('/13/1'));
+    const {buildScore} = await import('./score.js?v=3');
+    const [cues, subjects, rhythm, rows] = await Promise.all(
+      ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=3', 'cut-ticks.json?v=3']
+        .map(async path => (await fetch(path)).json()));
+    const signal = buildScore(cues, subjects, false, rhythm, rows).events.find(e => e.key === '23/13');
     return Number((signal.at + signal.fade + 0.01).toFixed(3));
   });
   await page.evaluate(t => { location.hash = 't=' + t; }, entry);
@@ -56,9 +58,9 @@ try {
   await phase('playing');
   const position = await page.locator('audio').evaluate(a => a.currentTime);
   assert(position >= entry - 0.1 && position < entry + 2);
-  assert(signalFiles.length, 'An alternate signal plate was delivered');
+  assert(signalFiles.length, 'The new quipu noise plate was delivered');
   assert.deepEqual(errors, []);
-  console.log(engine + ' touch playback, silent-tail replay, linked entry and alternate plates passed.');
+  console.log(engine + ' touch playback, silent-tail replay, linked entry and new artwork passed.');
 } finally {
   await browser.close();
 }

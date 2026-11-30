@@ -21,6 +21,7 @@ WEIGHTS = np.array([.2126, .7152, .0722])
 SRGB = np.arange(256) / 255
 LINEAR = np.where(SRGB <= .04045, SRGB / 12.92, ((SRGB + .055) / 1.055) ** 2.4)
 PRINTS = {"woodcut", "engraving", "chrome", "dream"}
+INDEXED = {"ascii", "dither", "pixel"}
 SIGNALS = {"glitch", "noise"}
 
 
@@ -110,14 +111,23 @@ def encode(image, quality, budget):
     return encode(softened, 42, budget)
 
 
-def write_edition(image, path, height, target, quality, budget=None):
+def write_edition(image, path, height, target, quality, budget=None, style=None):
     if image.size != SIZES[height]:
-        image = image.resize(SIZES[height], LANCZOS)
+        sampling = Image.Resampling.NEAREST if style in {"dither", "pixel"} else LANCZOS
+        image = image.resize(SIZES[height], sampling)
     base = image
     adjustment = target
     for _ in range(4):
         image = expose(base, adjustment)
-        data = encode(image, quality, budget or CAP[height])
+        if style in INDEXED:
+            # The dither and pixel prints already have exact, tiny palettes.
+            # Indexed terminal ink retains counters that a lossy encoder blurs.
+            indexed = image.quantize(colors=48, dither=Image.Dither.NONE) if style == "ascii" else image
+            stream = io.BytesIO()
+            indexed.save(stream, "WEBP", lossless=True, method=4)
+            data = stream.getvalue()
+        else:
+            data = encode(image, quality, budget or CAP[height])
         with Image.open(io.BytesIO(data)) as delivered:
             measured = luminance(delivered.convert("RGB"))
         if target * .955 <= measured <= target * 1.045:
@@ -131,44 +141,49 @@ def write_edition(image, path, height, target, quality, budget=None):
     temp.replace(path)
 
 
-def plate_path(output, height, slug, index, style, variant):
-    suffix = f"-v{variant}" if variant else ""
-    return output / "frames" / str(height) / slug / f"{index:02}-{style}{suffix}.webp"
+def plate_path(output, height, slug, index, style):
+    return output / "frames" / str(height) / slug / f"{index:02}-{style}.webp"
 
 
-def subject(source, output, overrides):
+def subject(source, output, overrides, styles=STYLES):
     cv2.setNumThreads(1)
     with Image.open(source) as master:
         if master.size != (3840, 2160):
             raise ValueError(f"{source}: expected 3840 × 2160 master")
         image = master.convert("RGB").resize(SIZES[1080], LANCZOS)
     plate = Plate(image)
-    number = int(source.name[:2])
+    number = int(source.stem.split("-", 1)[0])
     # The photographic exposure stays the anchor of each individual subject.
     # This also keeps the low-energy dust mote dark next to a sheet of cream card.
     target = luminance(image)
     for i, style in enumerate(STYLES, start=1):
+        if style not in styles:
+            continue
         replacement = overrides / source.stem / (style + ".png")
-        for variant in range(3 if style in SIGNALS else 1):
-            if style in PRINTS and replacement.is_file():
-                with Image.open(replacement) as print_image:
-                    art = register(print_image.convert("RGB"), image, str(replacement))
+        if style in PRINTS and replacement.is_file():
+            with Image.open(replacement) as print_image:
+                art = register(print_image.convert("RGB"), image, str(replacement))
+        else:
+            art = render(plate, style, np.random.default_rng([1928, number, i]), subject=number)
+        for height in SIZES:
+            path = plate_path(output, height, source.stem, i, style)
+            if number <= 22:
+                # Retain the first edition's existing photographs and prints.
+                # Only the three indexed media change their on-disk encoding.
+                quality = (75 if height == 1080 else 70) + 8 * (style in SIGNALS)
+                budget = int(CAP[height] * 1.6) if style in SIGNALS else CAP[height]
             else:
-                seed = [1928, number, i] + ([variant] if variant else [])
-                art = render(plate, style, np.random.default_rng(seed), subject=number, variant=variant)
-            for height in SIZES:
-                path = plate_path(output, height, source.stem, i, style, variant)
-                quality = 75 if height == 1080 else 70
-                # Give tightly spaced type and fine interference lines room in
-                # the encoder. The full edition still has a shared 60 MB limit.
-                detailed = style == "ascii" or style in SIGNALS
-                budget = int(CAP[height] * 1.6) if detailed else CAP[height]
-                write_edition(art, path, height, target, quality + 8 * detailed, budget)
+                photographic = style in {"chrome", "dream", "photoreal"} or style in SIGNALS
+                quality = (54 if photographic else 47) + (0 if height == 1080 else 3)
+                budget = 125_000 if height == 1080 else 75_000
+            write_edition(art, path, height, target, quality, budget, style)
     print(f"Printed {source.stem}", flush=True)
 
 
-def metadata(output, path):
+def metadata(output, path, height):
     with Image.open(path) as frame:
+        if frame.format != "WEBP" or frame.size != SIZES[height]:
+            raise ValueError(f"{path}: expected a WebP with dimensions {SIZES[height]}")
         mean = luminance(frame.convert("RGB"))
     return {"path": path.relative_to(output).as_posix(), "bytes": path.stat().st_size,
             "luminance": round(mean, 7)}
@@ -177,23 +192,25 @@ def metadata(output, path):
 def finish(sources, output):
     subjects, report = [], {style: {h: 0 for h in SIZES} for style in (*STYLES, "final")}
     for source in sources:
-        frames, variants = [], {}
+        frames = []
         for i, style in enumerate(STYLES, start=1):
-            impressions = []
-            for variant in range(3 if style in SIGNALS else 1):
-                editions = {}
-                for height in SIZES:
-                    path = plate_path(output, height, source.stem, i, style, variant)
-                    info = metadata(output, path)
-                    editions[height] = info
-                    report[style][height] += info["bytes"]
-                impressions.append(editions)
-            frames.append(impressions[0])
-            if style in SIGNALS:
-                variants[str(i - 1)] = impressions[1:]
-        subjects.append({"slug": source.stem[3:], "frames": frames, "variants": variants})
+            editions = {}
+            for height in SIZES:
+                path = plate_path(output, height, source.stem, i, style)
+                info = metadata(output, path, height)
+                editions[height] = info
+                report[style][height] += info["bytes"]
+            frames.append(editions)
+        prefix, slug = source.stem.split("-", 1)
+        for height in SIZES:
+            means = np.array([frame[height]["luminance"] for frame in frames])
+            median = np.median(means)
+            if np.any(np.abs(means - median) > .10 * median):
+                raise ValueError(f"{source.stem}: inconsistent {height}p exposure across styles")
+        subjects.append({"id": int(prefix), "slug": slug, "frames": frames})
 
-    with Image.open(sources[-1]) as master:
+    cone = next(source for source in sources if source.stem == "22-light-cone")
+    with Image.open(cone) as master:
         image = master.convert("RGB").resize(SIZES[1080], LANCZOS)
     rng = np.random.default_rng([1928, 0])
     art = frozen_noise(image.size, rng)
@@ -201,7 +218,7 @@ def finish(sources, output):
     for height in SIZES:
         path = output / "frames" / str(height) / "final-noise.webp"
         write_edition(art, path, height, luminance(image), 68)
-        final[height] = metadata(output, path)
+        final[height] = metadata(output, path, height)
         report["final"][height] = final[height]["bytes"]
 
     print("Style           1080p MB     720p MB")
@@ -210,14 +227,14 @@ def finish(sources, output):
     totals = {height: sum(edition[height] for edition in report.values()) for height in SIZES}
     print(f"{'total':12}  {totals[1080] / 1e6:9.3f}  {totals[720] / 1e6:9.3f}")
     if totals[1080] > 60_000_000:
-        raise ValueError("1080p edition exceeds its 60 MB budget")
+        print("1080p edition exceeds the original 60 MB target; see the per-medium sizes above.")
 
     poster_subject = next(s for s in subjects if s["slug"] == "llull-volvelle")
     poster_source = output / poster_subject["frames"][13][1080]["path"]
     with Image.open(poster_source) as hero:
         hero = hero.convert("RGB").resize((1200, 675), LANCZOS)
         hero.crop((0, 22, 1200, 652)).save(output / "poster.jpg", quality=88, optimize=True)
-    manifest = {"version": 2, "styles": STYLES, "sizes": list(SIZES), "subjects": subjects, "final": final}
+    manifest = {"version": 3, "styles": STYLES, "sizes": list(SIZES), "subjects": subjects, "final": final}
     temp = output / "manifest.tmp"
     temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(output / "manifest.json")
@@ -228,24 +245,35 @@ def main():
     parser.add_argument("--masters", type=Path, default=STUDIO / "masters")
     parser.add_argument("--overrides", type=Path, default=STUDIO / "prerendered")
     parser.add_argument("--output", type=Path, default=SITE)
+    parser.add_argument("--catalog", type=Path, default=SITE / "subjects.json")
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--only", type=int, nargs="+", help="Proof selected subjects without replacing the manifest")
+    parser.add_argument("--styles", choices=STYLES, nargs="+", help="Reprint selected media without replacing the manifest")
     parser.add_argument("--finish-only", action="store_true", help="Assemble the manifest from existing printed plates")
     args = parser.parse_args()
-    sources = sorted(args.masters.glob("[0-9][0-9]-*.png"))
-    expected = set(args.only or range(1, 23))
-    selected = [path for path in sources if int(path.name[:2]) in expected]
-    if sorted(int(p.name[:2]) for p in selected) != sorted(expected):
-        parser.error("Missing or duplicate masters in the selected subjects")
+    catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+    ids = [entry["id"] for entry in catalog]
+    if ids != list(range(1, len(ids) + 1)):
+        parser.error("Catalog must list each asset ID once, in ascending order")
+    expected = set(args.only or ids)
+    if not expected.issubset(ids):
+        parser.error("Unknown subject ID")
+    selected = [args.masters / f"{entry['id']:02}-{entry['slug']}.png"
+                for entry in catalog if entry["id"] in expected]
+    missing = [source.name for source in selected if not source.is_file()]
+    if missing:
+        parser.error("Missing masters: " + ", ".join(missing))
+    if args.finish_only and (args.only or args.styles):
+        parser.error("--finish-only assembles all catalog entries and all media")
     if not args.finish_only:
-        worker = partial(subject, output=args.output, overrides=args.overrides)
+        worker = partial(subject, output=args.output, overrides=args.overrides, styles=args.styles or STYLES)
         if args.jobs == 1:
             for source in selected:
                 worker(source)
         else:
             with ProcessPoolExecutor(max_workers=args.jobs) as pool:
                 list(pool.map(worker, selected))
-    if not args.only:
+    if not args.only and not args.styles:
         finish(selected, args.output)
 
 

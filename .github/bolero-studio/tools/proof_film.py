@@ -3,6 +3,7 @@
 import argparse
 import functools
 import json
+import math
 import re
 import subprocess
 import tempfile
@@ -20,7 +21,14 @@ const [site, still, start, stop, fps] = process.argv.slice(1);
 const {buildScore, stateAt} = await import(pathToFileURL(path.resolve(site, 'score.js')));
 const read = filename => JSON.parse(fs.readFileSync(path.join(site,filename), 'utf8'));
 const cues = read('cues.json'), subjects = read('subjects.json');
-const score = buildScore(cues, subjects, still === 'true');
+const score = buildScore(cues, subjects, still === 'true', read('rhythm.json'), read('cut-ticks.json'));
+for (const event of score.events) {
+    const atHit = stateAt(score, event.hit);
+    const expected = event.fade ? 0.5 : 1;
+    if (atHit.key !== event.key || Math.abs(atHit.mix - expected) > 1e-8) {
+        throw Error('The projected frame misses attack tick ' + event.tick);
+    }
+}
 const samples = [];
 for(let i=0; i<Math.ceil((Number(stop) - Number(start)) * Number(fps)); i++){
     const time = Number(start) + i / Number(fps);
@@ -80,6 +88,56 @@ def compose(load, state):
     return result
 
 
+def verify_encoded_hits(ffmpeg, movie, events, start, stop, fps):
+    """Find the first decoded picture with at least half the arriving plate."""
+    import numpy as np
+    intervals = []
+    for event in events[1:]:
+        first = math.floor((event["at"] - .05 - start)*fps)
+        last = math.ceil((event["at"] + event["fade"] + .05 - start)*fps)
+        if intervals:
+            first = max(first, intervals[-1][1] + 1)
+        if 0 <= first < last < math.floor((stop-start)*fps) and start + first/fps <= event["at"]:
+            intervals.append((first,last,event["hit"]))
+    if not intervals:
+        raise ValueError("The excerpt needs a complete transition to check.")
+    command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(movie),
+               "-an", "-vf", "scale=96:54:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"]
+    frame_length = 96*54*3
+    pointer, offsets, samples = 0, [], []
+    with subprocess.Popen(command, stdout=subprocess.PIPE) as reader:
+        for index in range(math.ceil((stop-start)*fps)):
+            frame = reader.stdout.read(frame_length)
+            if len(frame) != frame_length:
+                raise ValueError("Incomplete decoded film frame.")
+            if pointer == len(intervals):
+                continue
+            first,last,target = intervals[pointer]
+            if first <= index <= last:
+                samples.append(np.frombuffer(frame,dtype=np.uint8).astype(np.float32))
+            if index == last:
+                # Measure against the encoded stable pictures on both sides.
+                # Reject nearly indistinguishable plate pairs at this proof size.
+                difference = samples[-1] - samples[0]
+                power = np.dot(difference,difference)
+                if power >= 4*frame_length:
+                    for offset, sample in enumerate(samples):
+                        mix = np.dot(sample-samples[0],difference)/power
+                        if mix >= .5:
+                            offsets.append(1000*(start + (first+offset)/fps - target))
+                            break
+                samples.clear()
+                pointer += 1
+        reader.stdout.close()
+        if reader.wait():
+            raise RuntimeError("Could not decode the completed film.")
+    if not offsets:
+        raise ValueError("The excerpt has no distinguishable encoded transition.")
+    print(f"Decoded fade/cut midpoint: {len(offsets)}/{len(intervals)} distinct, "
+          f"median {np.median(offsets):+.1f} ms, range {min(offsets):+.1f} to {max(offsets):+.1f} ms "
+          f"from audio attack at {fps} fps.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -91,6 +149,7 @@ def main():
     parser.add_argument("--fps", type=int, choices=[24, 30, 60], default=24)
     parser.add_argument("--still", action="store_true")
     parser.add_argument("--video-kbps", type=int, help="Average and peak video bitrate for a capped proof")
+    parser.add_argument("--verify-hits", action="store_true", help="Measure the cut midpoint in the encoded pictures (NumPy)")
     args = parser.parse_args()
     cues = json.loads((args.site / "cues.json").read_text(encoding="utf-8"))
     stop = args.stop if args.stop is not None else cues["end"] + 9
@@ -98,7 +157,8 @@ def main():
         parser.error("Use a nonempty interval within the recording and its nine-second tail.")
     if args.video_kbps is not None and args.video_kbps <= 0:
         parser.error("A video bitrate must be positive.")
-    states = score(args.site, args.still, args.start, stop, args.fps)["samples"]
+    projection = score(args.site, args.still, args.start, stop, args.fps)
+    states = projection["samples"]
     load = source_loader(frame_paths(args.site, args.height))
     width = args.height * 16 // 9
     encoding = ["-crf", "20"]
@@ -134,6 +194,8 @@ def main():
         movie.replace(args.output)
     size = args.output.stat().st_size
     print(f"{args.output}: {len(states)} frames, {size:,} bytes, {8 * size / (stop - args.start) / 1000:.0f} kbps")
+    if args.verify_hits:
+        verify_encoded_hits(args.ffmpeg,args.output,projection["events"],args.start,stop,args.fps)
 
 
 if __name__ == "__main__":

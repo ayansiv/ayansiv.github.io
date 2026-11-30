@@ -3,8 +3,10 @@
 Run the commands from the repository root. The film renderer needs Node, Python, Pillow and FFmpeg with libx264. The flash screen additionally uses NumPy and Numba.
 
 ```sh
-python .github/bolero-studio/tools/proof_film.py opening.mp4 --start 0 --stop 58 --video-kbps 750
-python .github/bolero-studio/tools/proof_film.py coda.mp4 --start 805 --stop 860.99 --video-kbps 750
+python .github/bolero-studio/tools/proof_film.py opening.mp4 --start 0 --stop 58 --video-kbps 750 --verify-hits
+python .github/bolero-studio/tools/proof_film.py coda.mp4 --start 805 --stop 860.99 --video-kbps 750 --verify-hits
+python .github/bolero-studio/tools/proof_film.py attacks.mp4 --height 720 --fps 60 --start 0 --stop 16 --verify-hits
+python .github/bolero-studio/tools/proof_film.py still.mp4 --height 720 --fps 60 --start 13.5 --stop 16.5 --still --verify-hits
 python .github/bolero-studio/tools/audit_flashes.py --height 1080 --width 1920 --screen-height 1080
 python .github/bolero-studio/tools/audit_flashes.py --height 1080 --width 1024 --screen-height 576
 python .github/bolero-studio/tools/audit_flashes.py --height 720 --width 390 --screen-height 844
@@ -12,15 +14,19 @@ python .github/bolero-studio/tools/audit_flashes.py --height 720 --width 390 --s
 
 ## Film comparison
 
-The renderer calls the release's `buildScore` and `stateAt` in Node. It resolves each frame through the delivery manifest, including alternate glitch and noise plates chosen by the score. It composites the delivered WebPs in sRGB, synchronizes the release audio, and leaves the film black through the end of the tail. Replay is a browser control. Omit the excerpt limits to render the whole score and add `--still` for the still edition. Omit `--video-kbps` for CRF 20. Pass `--ffmpeg` for a local executable.
+The renderer calls the release's `buildScore` and `stateAt` in Node with the same cue sheet, subject order, attack map and edit as the player. It resolves each frame through the delivery manifest, composites the delivered WebPs in sRGB, synchronizes the release audio, and leaves the film black through the end of the tail. Replay is a browser control. Omit the excerpt limits to render the whole score and add `--still` for the still edition. Omit `--video-kbps` for CRF 20. Pass `--ffmpeg` for a local executable.
 
-The 1080p24 budget proof uses 750 kbps for video and 160 kbps for audio. Those nominal rates together project to 97.9 MB over 861 seconds before container overhead. The opening 58 seconds of the recut use 6.54 MB. The closing 55.99 seconds use 5.33 MB, including the silent tail.
+The 1080p24 budget proof uses 750 kbps for video and 160 kbps for audio. Those nominal rates together project to 97.9 MB over 861 seconds before container overhead. The opening 58 seconds use 6.36 MB. The closing 55.99 seconds use 5.33 MB, including the silent tail.
 
-Comparing decoded film frames with the source WebPs at matching moments, the opening engraving at 2 seconds measured 24.8 dB RGB PSNR and retained 63% of the mean horizontal luminance difference between adjacent pixels. The ASCII wheel at 10.5 seconds measured 24.6 dB. The alternate noise plate at 24 seconds measured 21.7 dB and retained 70% of its horizontal fine contrast. The clear light cone at 816 seconds measured 42.6 dB, and the frozen final noise at 849 seconds retained 73% of its fine contrast. The same score delivered as WebPs keeps these printed textures intact.
+Comparing decoded film frames with the source WebPs at matching moments, the opening engraving at 2 seconds measured 26.1 dB RGB PSNR and retained 71% of the mean horizontal luminance difference between adjacent pixels. The ASCII wheel at 10.5 seconds measured 23.5 dB and retained 78% of its horizontal fine contrast. The clear light cone at 816 seconds measured 44.4 dB, and the frozen final noise at 849 seconds retained 75% of its fine contrast. The same score delivered as WebPs keeps these printed textures intact.
 
-## Recut timing
+## Attack-centered timing
 
-The four opening bars occupy 10 seconds in this recording. The first image change lands on the third beat at 1.667 seconds and the flute enters at 10.0. Every 45-second statement contains nine two-bar snare cells. All 1,334 exposures fall on the shared sixth-beat grid, 265 choose an alternate noise or glitch plate, and 60.6% land on quarter notes. The score holds the clear cone for one bar at the E-major modulation at 815.0 seconds, resumes movement at 817.5, moves to eighth-note cuts on the return to C at 835.0, and freezes on noise at the last attack at 847.5.
+All 1,330 editorial slots select distinct attacks from the recording-specific percussion map. Of these, 1,049 have direct multiband measurements and the rest use the local phase estimate. The first engraved wheel reaches equal weight with the woodcut at 1.693 seconds. The ASCII plate reaches equal weight on the flute entrance at 10.031 seconds. The clear cone cuts in at 815.022 seconds, the estimated snare center on the E-major entrance, and the pure noise cuts in at the measured final attack at 847.521 seconds. [Measurement method](../audio/README.md)
+
+The moving edition starts its 80 ms quarter-beat dissolves 40 ms before the attack. It starts its 50 ms subdivision dissolves 25 ms before the attack. The still edition starts each 1.2-second subject dissolve 600 ms ahead, and its final one-second noise dissolve begins 500 ms ahead. The opening image is already visible at the first drum stroke. The proof renderer evaluates the actual browser state at every target attack, checking the selected plate and 50% blend weight for all 1,328 moving dissolves and 95 still dissolves. The model's midpoint error is below a microsecond. Screens present on their own refresh cycle.
+
+With `--verify-hits`, the renderer decodes its finished film, takes the stable pictures on either side of each transition, and estimates each intermediate picture's relative weight by projection onto the difference in RGB. At 60 fps, all 15 transitions in the opening 16-second study first showed a majority of the arriving picture within 0.3–15.7 ms of the acoustic attack, with a median of +5.0 ms. The first still-edition dissolve reached that threshold at +4.3 ms. The 24 fps capped films gave medians of +12.0 ms for 58 opening transitions and +26.7 ms for 65 coda transitions. These measurements include video compression and presentation-frame quantization.
 
 ## Flash screen
 
@@ -34,9 +40,9 @@ If a field exceeds 25%, a second check looks for six separate changes. It counts
 
 | Screen and delivered edition | Maximum tween envelopes in one second, animated / still | Maximum candidate red field, animated / still |
 | --- | --- | --- |
-| 1920×1080, 1080p | 3 / 1 | 11.00% / 22.98% |
-| 1024×576, 1080p | 3 / 1 | 7.76% / 17.08% |
-| 390×844, 720p | 3 / 1 | 3.81% / 12.03% |
+| 1920×1080, 1080p | 3 / 1 | 15.01% / 24.05% |
+| 1024×576, 1080p | 3 / 1 | 7.33% / 15.67% |
+| 390×844, 720p | 3 / 1 | 3.55% / 9.88% |
 
 Five windows in the native-size still edition needed the separate-change check. Every tested combination fell below the 25% review threshold.
 

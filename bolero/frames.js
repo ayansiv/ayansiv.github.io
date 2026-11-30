@@ -24,12 +24,9 @@ export class FrameBank {
   }
 
   paths(key) {
-    const [subject, style, variant] = key.split('/').map(Number);
-    const plates = this.manifest.subjects[subject];
-    const primary = key === 'final' ? this.manifest.final : plates.frames[style];
-    const alternate = plates?.variants?.[style]?.[variant - 1];
-    const editions = alternate ? [alternate, primary] : [primary];
-    const paths = editions.flatMap(edition => [edition[this.height].path, edition[720].path]);
+    const [subject, style] = key.split('/').map(Number);
+    const edition = key === 'final' ? this.manifest.final : this.manifest.subjects[subject].frames[style];
+    const paths = [edition[this.height].path, edition[720].path];
     return [...new Set(paths)].map(path => path + '?v=' + this.manifest.version);
   }
 

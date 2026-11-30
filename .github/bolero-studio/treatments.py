@@ -167,7 +167,7 @@ def ascii_print(p, subject):
     ink, body, rim = terminal_image(p)
     # Amber cathode, blue-green halftones, and near-white counter edges. The
     # late palette travels from petrol into iris in the surrounding cell glow.
-    later = (subject - 1) / 21
+    later = min(1, (subject - 1) / 21)
     key = clamp(.76 * body + .34 * rim + .055 * np.sin(p.x / 83 - p.y / 64))
     shadow = (29 + 10 * later, 91 - 26 * later, 107 + 42 * later)
     middle = (69 + 26 * later, 194 - 23 * later, 180 + 23 * later)

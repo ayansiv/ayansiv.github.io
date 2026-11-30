@@ -1,64 +1,73 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync, statSync} from 'node:fs';
 import {buildScore, stateAt} from '../../../bolero/score.js';
 
-const publicRoot = new URL('../../../bolero/', import.meta.url);
-const read = path => JSON.parse(readFileSync(new URL(path, publicRoot), 'utf8'));
-const cues = read('cues.json');
-const subjects = read('subjects.json');
-const manifest = read('manifest.json');
+const root = new URL('../../../bolero/', import.meta.url);
+const read = name => JSON.parse(readFileSync(new URL(name + '.json', root), 'utf8'));
+const cues = read('cues'), subjects = read('subjects'), manifest = read('manifest');
+const rhythm = read('rhythm'), cutTicks = read('cut-ticks');
+const strokes = new Map(rhythm.events.map(stroke => [stroke.tick, stroke.at]));
+assert.equal(createHash('sha256').update(readFileSync(new URL(cues.audio, root))).digest('hex'), rhythm.sha256);
+assert.equal(strokes.size, rhythm.events.length);
+assert(rhythm.events.every((e, i, all) => !i || (e.tick > all[i-1].tick && e.at > all[i-1].at)));
+const ordered = subjects.toSorted((a, b) => a.order - b.order);
 assert.deepEqual(manifest.subjects.map(s => s.slug), subjects.map(s => s.slug));
-assert.equal(subjects.length, 22);
+assert.equal(new Set(subjects.map(s => s.slug)).size, 95);
 assert.equal(manifest.styles.length, 14);
+assert.equal(cutTicks.length, 95);
+
+const expected = new Set(['final']);
 const assets = [manifest.final];
 for (const [i, subject] of manifest.subjects.entries()) {
-  assert.equal(subject.frames.length, manifest.styles.length);
-  assert(Number.isInteger(subjects[i].refrain) && subjects[i].refrain >= 0 && subjects[i].refrain < 14);
-  assets.push(...subject.frames);
-  for (const style of [10, 13]) {
-    assert.equal(subject.variants[style].length, 2);
-    assets.push(...subject.variants[style]);
-  }
+  assert.equal(subject.frames.length, 14);
+  assert.equal(ordered[i].order, i + 1);
+  assert.equal(cutTicks[i].length, 14);
+  assert.equal(cutTicks[i][0] % 6, 0, 'Subject entrances are on quarter notes');
+  subject.frames.forEach((editions, style) => {
+    assets.push(editions);
+    expected.add(i + '/' + style);
+  });
 }
-for (const variants of assets) {
-  for (const size of [720, 1080]) {
-    const {path, bytes, luminance} = variants[size];
-    assert.equal(statSync(new URL(path, publicRoot)).size, bytes, path);
+for (const editions of assets) {
+  for (const height of [720, 1080]) {
+    const {path, bytes, luminance} = editions[height];
+    assert.equal(statSync(new URL(path, root)).size, bytes, path);
     assert(luminance > 0 && luminance < 1, path);
   }
 }
+
 for (const still of [false, true]) {
-  const score = buildScore(cues, subjects, still);
-  for (const [index, event] of score.events.entries()) {
-    const next = score.events[index + 1];
+  const score = buildScore(cues, subjects, still, rhythm, cutTicks);
+  const seen = new Set();
+  for (const [i, event] of score.events.entries()) {
+    const next = score.events[i + 1];
+    if (next) assert(event.at + event.fade <= next.at);
+    assert.equal(event.hit, strokes.get(event.tick), 'Recording attack');
     assert.equal(stateAt(score, event.at).key, event.key);
-    if (next) {
-      assert(next.at > event.at);
-      assert(event.at + event.fade <= next.at + 1e-8);
+    if (event.fade) assert(Math.abs(stateAt(score, event.hit).mix - 0.5) < 1e-9, 'Acoustic midpoint');
+    assert(expected.has(event.key));
+    assert(!seen.has(event.key), 'Repeated image-style pairing: ' + event.key);
+    seen.add(event.key);
+    if (!still && i >= 3) {
+      const earlier = score.events[i - 3];
+      assert(event.at - (earlier.at + earlier.fade) > 1, 'Four transition envelopes within one second');
     }
-    if (event.key !== 'final') {
-      const [subject, style, variant] = event.key.split('/').map(Number);
-      const plates = manifest.subjects[subject];
-      assert(variant ? plates?.variants?.[style]?.[variant - 1] : plates?.frames[style], event.key);
-    }
+  }
+  if (still) {
+    assert.equal(seen.size, 96);
+    assert.equal(new Set(score.events.slice(0,-1).map(e => e.key.split('/')[0])).size, 95);
+  } else {
+    assert.deepEqual(seen, expected, 'Exactly one exposure of each subject in each medium');
+    assert.equal(stateAt(score, strokes.get(72)).key, '0/4', 'Flute entrance');
+    assert.equal(stateAt(score, strokes.get(5868)).key, '21/12', 'Modulation');
+    assert.equal(strokes.get(5886), score.events.find(e => e.tick === 5886).hit, 'One-bar hold');
+    assert.equal(score.events.at(-2).key, '21/13', 'Light cone dissolves into noise');
   }
   assert.equal(stateAt(score, 0).key, '0/0');
-  if (!still) {
-    assert.equal(stateAt(score, cues.statements[0]).key, '0/4');
-    assert.equal(new Set(score.events.map(e => e.key)).size, assets.length, 'Every impression is projected');
-    assert(score.events[1].at < 2, 'Movement begins in the snare introduction');
-    for (const [i, event] of score.events.entries()) {
-      if (i < 3) continue;
-      const earlier = score.events[i - 3];
-      assert(event.at - (earlier.at + earlier.fade) > 1, 'Four transition envelopes in one second');
-    }
-  }
-  assert.equal(stateAt(score, cues.modulation).key, '21/12');
-  assert.equal(stateAt(score, cues.final_crash).key, 'final');
+  assert.equal(stateAt(score, strokes.get(6102)).key, 'final');
   assert.equal(stateAt(score, cues.end + 4).opacity, 0);
   assert.equal(stateAt(score, cues.end + 8).replay, 1);
-  assert.equal(score.starts.length, 22);
-  console.log(still ? 'Still edition' : 'Moving edition', score.events.length, 'events verified');
+  console.log(still ? 'Still edition' : 'Moving edition', seen.size, 'distinct exposures');
 }
-assert.throws(() => buildScore({...cues, statements:cues.statements.slice(1)}, subjects));
-console.log(assets.length * 2, 'delivery assets verified');
+console.log(assets.length * 2, 'delivery files verified');

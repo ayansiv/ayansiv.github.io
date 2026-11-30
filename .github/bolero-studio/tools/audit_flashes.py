@@ -160,7 +160,7 @@ def audit(site, height, view_width, view_height, still):
     right = min(output_width, left + view_width)
     extent = (size, right-left, 3)
 
-    @lru_cache(maxsize=4)
+    @lru_cache(maxsize=8)
     def image(key):
         if key == "black":
             return np.zeros(extent, dtype=np.uint8)
@@ -186,11 +186,11 @@ def audit(site, height, view_width, view_height, still):
             neighbors[pair].add(previous)
             neighbors[previous].add(pair)
 
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=32)
     def packed_reach(pair):
         return np.packbits(red_reach(image(pair[0]), image(pair[1]), LOOKUP))
 
-    @lru_cache(maxsize=17)
+    @lru_cache(maxsize=8)
     def segment(a, b, samples):
         reach = np.bitwise_or.reduce([packed_reach(pair) for pair in neighbors[(a,b)]])
         relevant = np.unpackbits(reach, count=extent[0]*extent[1]).view(bool).reshape(extent[:2])
