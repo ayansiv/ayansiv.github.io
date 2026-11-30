@@ -44,9 +44,9 @@ try {
     if (r.ok() && r.url().includes('/24-quipu/14-noise.webp')) signalFiles.push(r.url());
   });
   const entry = await page.evaluate(async () => {
-    const {buildScore} = await import('./score.js?v=3');
+    const {buildScore} = await import('./score.js?v=4');
     const [cues, subjects, rhythm, rows] = await Promise.all(
-      ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=3', 'cut-ticks.json?v=3']
+      ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=4', 'cut-ticks.json?v=4']
         .map(async path => (await fetch(path)).json()));
     const signal = buildScore(cues, subjects, false, rhythm, rows).events.find(e => e.key === '23/13');
     return Number((signal.at + signal.fade + 0.01).toFixed(3));

@@ -44,16 +44,18 @@ try {
   await page.waitForFunction(t => document.querySelector('audio').currentTime >= t &&
     document.body.dataset.screen === 'playing', stop, {timeout: (stop - start + 40) * 1000});
   const samples = await page.evaluate(async ({start, stop}) => {
-    const read = async name => (await fetch(name + '.json?v=3')).json();
-    const {buildScore} = await import('./score.js?v=3');
+    const read = async name => (await fetch(name)).json();
+    const {buildScore} = await import('./score.js?v=4');
     const [cues, subjects, rhythm, ticks] = await Promise.all(
-      ['cues','subjects','rhythm','cut-ticks'].map(read));
+      ['cues.json','subjects.json?v=3','rhythm.json?v=4','cut-ticks.json?v=4'].map(read));
     const score = buildScore(cues, subjects, false, rhythm, ticks);
     const expected = score.events.filter(e => e.hit >= start + .5 && e.hit < stop - .25);
     return expected.map(event => {
-      const [subject, style] = event.key.split('/').map(Number);
-      const slug = subjects[subject].slug;
-      const segment = '-' + slug + '/' + String(style + 1).padStart(2,'0') + '-';
+      let segment = '/final-noise.webp';
+      if (event.key !== 'final') {
+        const [subject, style] = event.key.split('/').map(Number);
+        segment = '-' + subjects[subject].slug + '/' + String(style + 1).padStart(2,'0') + '-';
+      }
       const actual = window.projections.find(p => p.path.includes(segment));
       return {key: event.key, lag: actual ? (actual.at - event.hit) * 1000 : null};
     });

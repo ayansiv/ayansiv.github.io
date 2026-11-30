@@ -1,4 +1,4 @@
-"""Seat the visual score on the audible strokes of this recording of Boléro."""
+"""Fit an accelerating visual score to the rhythm of this recording of Boléro."""
 
 from bisect import bisect_left, bisect_right
 import json
@@ -6,10 +6,8 @@ from pathlib import Path
 
 
 SITE = Path(__file__).resolve().parents[3] / "bolero"
-# Number of objects per melodic statement. The last A/B pair shares one
-# continuous acceleration, followed by the modulation and the return to C.
-GROUPS = [4, 3, 3, 3, 3, 4, 4, 4, 6, 6, 5, 6, 7, 6, 7, 7, 14, 1, 2]
 E_MAJOR, RETURN_C, CRASH = 5868, 6012, 6102
+STYLES = 14
 # Repeated two-bar gestures, written in sixths of a quarter note. The extra
 # attacks in a busier cell belong mainly to the snare fill in its second bar.
 CELLS = {
@@ -25,16 +23,11 @@ CELLS = {
 }
 
 
-def phrase_targets(start, stop, count):
-    if start == E_MAJOR:
-        # The clear cone holds for one bar before the other objects reappear.
-        return [start] + [start + 18 + i * (stop - start - 18) / (count - 1)
-                          for i in range(count - 1)]
+def phrase_targets(start, stop, count_at):
     targets = []
     for left in range(start, stop, 36):
         length = min(36, stop - left)
-        total = round(count * (left + length - start) / (stop - start))
-        seats = total - len(targets)
+        seats = count_at(left + length) - count_at(left)
         if length == 36 and seats in CELLS:
             targets.extend(left + t for t in CELLS[seats])
         else:
@@ -42,30 +35,32 @@ def phrase_targets(start, stop, count):
     return targets
 
 
-def seat_phrase(start, stop, count, strokes, ticks, history):
-    targets = phrase_targets(start, stop, count) + [stop]
+def seat_phrase(start, stop, count_at, strokes, ticks, history):
+    targets = phrase_targets(start, stop, count_at) + [stop]
+    count = len(targets) - 1
     fixed = {0: start, count: stop}
-    # Give the solo entrances and the coda their actual recorded attacks.
-    for landmark in [12, *(72 + i * 324 for i in range(18)), E_MAJOR + 18]:
+    # The first phrase includes the opening drum gesture and the flute entrance.
+    for landmark in (12, 72):
         if start < landmark < stop:
             nearest = min(range(1, count), key=lambda i: abs(targets[i] - landmark))
             fixed[nearest] = landmark
     frontier = {tuple(history[-3:]): 0.0}
     trace = []
     for i, target in enumerate(targets):
+        entrance = (len(history) + i) % STYLES == 0
         if i in fixed:
             candidates = [fixed[i]]
         else:
             candidates = ticks[bisect_left(ticks, max(start + 1, target - 10)):
                                bisect_right(ticks, min(stop - 1, target + 10))]
-            if i % 14 == 0:
+            if entrance:
                 candidates = [tick for tick in candidates if tick % 6 == 0]
         following, parents = {}, {}
         for tick in candidates:
             stroke = strokes[tick]
             cost = ((tick - target) / 3) ** 2 + .65 * (1 - stroke["accent"])
             cost += 0 if tick % 6 == 0 else .3
-            if i % 14 == 0 and tick % 18:
+            if entrance and tick % 18:
                 cost += 1.5
             for past, previous_cost in frontier.items():
                 if past and tick - past[-1] < 2:
@@ -96,15 +91,26 @@ def main():
     rhythm = json.loads((SITE / "rhythm.json").read_text(encoding="utf8"))
     strokes = {event["tick"]: event for event in rhythm["events"]}
     ticks = sorted(strokes)
-    boundaries = [0, *(72 + i * 324 for i in range(1, 17)), E_MAJOR, RETURN_C, CRASH]
+    subjects = json.loads((SITE / "subjects.json").read_text(encoding="utf8"))
+    total = len(subjects) * STYLES
+    ticks_per_second = rhythm["bpm"] * rhythm["ticks_per_beat"] / 60
+    baseline = .95 * CRASH / ticks_per_second
+
+    def count_at(tick):
+        # Begin at .95 cuts/second. Distribute the remaining exposures using
+        # a rising pulse over the whole performance, including the coda.
+        elapsed = tick / CRASH
+        return round(baseline * elapsed + (total - baseline) * elapsed ** 2.35)
+
+    boundaries = [0, *(72 + i * 324 for i in range(1, 18)), E_MAJOR, RETURN_C, CRASH]
     selected = []
-    for start, stop, objects in zip(boundaries[:-1], boundaries[1:], GROUPS, strict=True):
-        selected.extend(seat_phrase(start, stop, 14 * objects, strokes, ticks, selected))
-    rows = [selected[i:i + 14] for i in range(0, len(selected), 14)]
-    assert len(rows) == len(json.loads((SITE / "subjects.json").read_text(encoding="utf8")))
+    for start, stop in zip(boundaries, boundaries[1:]):
+        selected.extend(seat_phrase(start, stop, count_at, strokes, ticks, selected))
+    assert len(selected) == total
+    rows = [selected[i:i + STYLES] for i in range(0, total, STYLES)]
     (SITE / "cut-ticks.json").write_text(
         "[\n" + ",\n".join("  " + json.dumps(row) for row in rows) + "\n]\n", encoding="utf8")
-    print(f"{len(selected)} attacks, {len(rows)} subject entrances")
+    print(f"{len(selected)} rhythmic cues, {len(rows)} subject entrances")
 
 
 if __name__ == "__main__":

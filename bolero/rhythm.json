@@ -1,4 +1,4 @@
-{"audio":"audio/bolero.m4a","sha256":"46d252394f044fcb6ebc6aa76468833a5931ffdaf1742cb8fa9afb674336ad5d","ticks_per_beat":6,"beats_per_bar":3,"bpm":72,"cell_ticks":[0,3,4,5,6,9,10,11,12,15,18,21,22,23,24,27,28,29,30,31,32,33,34,35],"cell_repeats":169,"closing_ticks":[0,3,13,14,15,16,17,18],
+{"audio":"audio/bolero.m4a","sha256":"46d252394f044fcb6ebc6aa76468833a5931ffdaf1742cb8fa9afb674336ad5d","ticks_per_beat":6,"beats_per_bar":3,"bpm":72,"cell_ticks":[0,3,4,5,6,9,10,11,12,15,18,21,22,23,24,27,28,29,30,31,32,33,34,35],"cell_repeats":169,"closing_ticks":[0,3,13,14,15,16,17,18],"metrical_ticks":[6090,6093,6096],
   "events":[
     {"tick":0,"at":0.013,"confidence":"measured","accent":1.0},
     {"tick":3,"at":0.445,"confidence":"measured","accent":0.78},
@@ -4058,6 +4058,9 @@
     {"tick":6083,"at":844.895,"confidence":"measured","accent":0.39},
     {"tick":6084,"at":845.001,"confidence":"measured","accent":0.71},
     {"tick":6087,"at":845.427,"confidence":"measured","accent":1.0},
+    {"tick":6090,"at":845.843,"source":"metrical","confidence":"interpolated","accent":0.0},
+    {"tick":6093,"at":846.258,"source":"metrical","confidence":"interpolated","accent":0.0},
+    {"tick":6096,"at":846.674,"source":"metrical","confidence":"interpolated","accent":0.0},
     {"tick":6097,"at":846.812,"confidence":"estimated","accent":0.0},
     {"tick":6098,"at":846.965,"confidence":"measured","accent":0.86},
     {"tick":6099,"at":847.103,"confidence":"measured","accent":0.14},

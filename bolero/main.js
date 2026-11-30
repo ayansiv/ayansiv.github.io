@@ -1,4 +1,4 @@
-import {buildScore, stateAt} from './score.js?v=3';
+import {buildScore, stateAt} from './score.js?v=4';
 import {FrameBank} from './frames.js?v=3';
 
 const $ = id => document.getElementById(id);
@@ -264,7 +264,7 @@ window.addEventListener('hashchange', () => {
 async function initialize() {
   let manifest;
   [cues, subjects, rhythm, cutTicks, manifest] = await Promise.all(
-    ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=3', 'cut-ticks.json?v=3', 'manifest.json?v=3'].map(json)
+    ['cues.json', 'subjects.json?v=3', 'rhythm.json?v=4', 'cut-ticks.json?v=4', 'manifest.json?v=3'].map(json)
   );
   if (subjects.length !== manifest.subjects.length || subjects.some((s, i) => manifest.subjects[i].slug !== s.slug)) {
     throw new Error('Frame manifest and subject score disagree.');

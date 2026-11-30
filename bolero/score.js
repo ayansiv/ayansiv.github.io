@@ -21,7 +21,8 @@ export function buildScore(cues, subjects, still, rhythm, cutTicks) {
   const ordered = [...subjects].sort((a, b) => a.order - b.order);
   const cone = ordered.at(-1);
   const modulationTick = 5868;
-  const modulationObject = ordered[cutTicks.findIndex(row => row[0] === modulationTick)];
+  const modulationRow = cutTicks.findIndex(row => row.includes(modulationTick));
+  const modulationObject = ordered[modulationRow];
   if (!modulationObject || cone.slug !== 'light-cone') throw new Error('Check the coda edit.');
   const events = [];
   const starts = [];
@@ -51,7 +52,7 @@ export function buildScore(cues, subjects, still, rhythm, cutTicks) {
       if (flute < 0) throw new Error('Missing flute entrance.');
       placeStyle(pass, 4, flute);
     }
-    if (subject === modulationObject) placeStyle(pass, 12, 0);
+    if (subject === modulationObject) placeStyle(pass, 12, row.indexOf(modulationTick));
     if (subject === cone) placeStyle(pass, 13, 13);
     for (const [j, tick] of row.entries()) {
       const style = pass[j];

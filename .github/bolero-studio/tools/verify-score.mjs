@@ -43,7 +43,7 @@ for (const still of [false, true]) {
   for (const [i, event] of score.events.entries()) {
     const next = score.events[i + 1];
     if (next) assert(event.at + event.fade <= next.at);
-    assert.equal(event.hit, strokes.get(event.tick), 'Recording attack');
+    assert.equal(event.hit, strokes.get(event.tick), 'Recording-specific rhythmic cue');
     assert.equal(stateAt(score, event.at).key, event.key);
     if (event.fade) assert(Math.abs(stateAt(score, event.hit).mix - 0.5) < 1e-9, 'Acoustic midpoint');
     assert(expected.has(event.key));
@@ -61,7 +61,22 @@ for (const still of [false, true]) {
     assert.deepEqual(seen, expected, 'Exactly one exposure of each subject in each medium');
     assert.equal(stateAt(score, strokes.get(72)).key, '0/4', 'Flute entrance');
     assert.equal(stateAt(score, strokes.get(5868)).key, '21/12', 'Modulation');
-    assert.equal(strokes.get(5886), score.events.find(e => e.tick === 5886).hit, 'One-bar hold');
+    // Phrase averages must keep falling, including both sides of each harmonic turn.
+    const landmarks = [0, ...cues.statements.slice(1).map(t => Math.round(t * rhythm.bpm / 60 * rhythm.ticks_per_beat)),
+      5868, 6012, 6102];
+    let previousInterval = Infinity;
+    for (const [i, tick] of landmarks.slice(1).entries()) {
+      const from = score.events.findIndex(e => e.tick === landmarks[i]);
+      const to = score.events.findIndex(e => e.tick === tick);
+      assert(from >= 0 && to > from, 'Missing phrase boundary at tick ' + tick);
+      const interval = (score.events[to].hit - score.events[from].hit) / (to - from);
+      assert(interval < previousInterval, 'Cadence slows in phrase ending at tick ' + tick);
+      previousInterval = interval;
+    }
+    const modulationIndex = score.events.findIndex(e => e.tick === 5868);
+    assert(score.events[modulationIndex + 1].hit - strokes.get(5868) < .5, 'The key change keeps its pulse');
+    const finalRun = score.events.filter(e => e.tick >= 6012);
+    assert(finalRun.slice(1).every((e, i) => e.hit - finalRun[i].hit < .65), 'The final run stalls');
     assert.equal(score.events.at(-2).key, '21/13', 'Light cone dissolves into noise');
   }
   assert.equal(stateAt(score, 0).key, '0/0');

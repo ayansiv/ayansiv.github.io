@@ -18,6 +18,7 @@ STEP = HOP / RATE
 BANDS = [(400, 1000), (1000, 2500), (2500, 5300), (5300, 9500), (9500, 14500)]
 CELL = [0,3,4,5,6,9,10,11,12,15,18,21,22,23,24,27,28,29,30,31,32,33,34,35]
 ENDING = [0,3,13,14,15,16,17,18]
+METRICAL_TICKS = [6090, 6093, 6096]
 SIXTHS_PER_SECOND = 72 / 60 * 6
 RELEASE_SHA256 = "46d252394f044fcb6ebc6aa76468833a5931ffdaf1742cb8fa9afb674336ad5d"
 
@@ -101,6 +102,21 @@ def locate(samples):
     return events
 
 
+def add_closing_pulse(snare):
+    """Continue the visual eighth-note pulse across the held orchestral chord."""
+    strokes = {event["tick"]: event for event in snare}
+    left, right = 6087, 6097
+    span = right - left
+    left_ms = round(strokes[left]["at"] * 1000)
+    duration_ms = round(strokes[right]["at"] * 1000) - left_ms
+    markers = []
+    for tick in METRICAL_TICKS:
+        offset_ms = (duration_ms * (tick-left) + span//2) // span
+        markers.append(dict(tick=tick, at=(left_ms + offset_ms)/1000,
+                            source="metrical", confidence="interpolated", accent=0.0))
+    return sorted([*snare, *markers], key=lambda event: event["tick"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ffmpeg", default="ffmpeg")
@@ -116,16 +132,19 @@ def main():
         subprocess.run([args.ffmpeg,"-hide_banner","-loglevel","error","-i",str(source),
                         "-t",str(cues["end"]),"-ar",str(RATE),"-ac","2","-f","f32le",str(pcm)],check=True)
         samples = np.memmap(pcm, dtype="<f4", mode="r").reshape(-1,2)
-        events = locate(samples)
+        snare = locate(samples)
         del samples
+    events = add_closing_pulse(snare)
     # One event per line keeps a specific hit easy to inspect in Git.
     header = dict(audio=cues["audio"], sha256=digest, ticks_per_beat=6, beats_per_bar=3,
-                  bpm=72, cell_ticks=CELL, cell_repeats=169, closing_ticks=ENDING)
+                  bpm=72, cell_ticks=CELL, cell_repeats=169, closing_ticks=ENDING,
+                  metrical_ticks=METRICAL_TICKS)
     fields = json.dumps(header, separators=(",",":"))[:-1]
     rows = ",\n".join("    "+json.dumps(e,separators=(",",":")) for e in events)
     (args.site/"rhythm.json").write_text(fields+',\n  "events":[\n'+rows+'\n  ]\n}\n',encoding="utf-8")
-    count = sum(e["confidence"]=="measured" for e in events)
-    print(f"{len(events)} attacks: {count} measured, {len(events)-count} locally estimated")
+    count = sum(e["confidence"]=="measured" for e in snare)
+    print(f"{len(snare)} snare attacks: {count} measured, {len(snare)-count} locally estimated; "
+          f"{len(METRICAL_TICKS)} interpolated metrical markers")
 
 
 if __name__ == "__main__":
