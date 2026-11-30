@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Your Compute: American Chips on American Terms · Ayan Sivaram</title>
+  <meta name="description" content="Policy should make knowing the customer the price that foreign data centers pay for American chips.">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../reader.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script src="../../menu.js" defer></script>
+  <script src="../reader.js" defer></script>
+</head>
+<body>
+  <header class="site-bar">
+    <a class="research-link" href="/research/"><span aria-hidden="true">←</span> Research</a>
+    <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
+      [M] <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <dialog id="site-menu" aria-label="Site menu" open>
+      <button class="menu-close" type="button" aria-label="Close menu">×</button>
+      <nav class="menu-pages" aria-label="Primary">
+        <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
+        <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
+        <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
+      </nav>
+      <div class="menu-contact">
+        <p>Contact</p>
+        <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
+        <div class="menu-profiles">
+          <a href="https://github.com/ayansiv">GitHub</a>
+          <a href="https://ayansivaram.substack.com/">Substack</a>
+          <a href="https://x.com/ayansiv">X</a>
+          <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="paper">
+    <header class="cover">
+      <div class="cover-title">
+        <h1>Know Your <em>Compute<span class="visually-hidden">: </span></em><span class="brief-subtitle">American Chips on American Terms</span></h1>
+        <p class="author">Ayan Sivaram <span>New York University</span></p>
+        <div class="publication"><span>Hoover Institution - <time datetime="2026-10-07">10/07/2026</time></span><div class="source-links"><a href="../Know%20Your%20Compute_%20American%20Chips%20on%20American%20Terms.pdf">PDF</a></div></div>
+      </div>
+      <figure class="cover-figure overview">
+          <div class="figure-top"><span id="claim-title">Remote access</span>
+            <fieldset class="segmented steps" aria-labelledby="claim-title">
+              <label><input type="radio" name="chapter" value="1" aria-label="Introduction" checked><span>1</span></label>
+              <label><input type="radio" name="chapter" value="2" aria-label="State of Affairs"><span>2</span></label>
+              <label><input type="radio" name="chapter" value="3" aria-label="Recommendation"><span>3</span></label>
+              <label><input type="radio" name="chapter" value="4" aria-label="Impact"><span>4</span></label>
+              <label><input type="radio" name="chapter" value="5" aria-label="Evaluation and Sunset"><span>5</span></label>
+              <label><input type="radio" name="chapter" value="6" aria-label="Conclusion"><span>6</span></label>
+            </fieldset>
+          </div>
+          <svg class="cover-map" viewBox="0 0 500 205" aria-hidden="true">
+            <defs>
+              <pattern id="wafer" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7M0 0V7" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1"/></pattern>
+              <g id="processor" stroke-linejoin="round">
+                <path d="M-109 15L-7 -41L111 15L10 74Z" class="chip-shadow"/>
+                <path d="M-109 0L-7 -56L111 0V11L9 69L-109 12Z" class="chip-side"/>
+                <path d="M-109 0L-7 -56L111 0L9 57Z" class="chip-face"/>
+                <path d="M-92 0L-7 -45L94 0L9 47Z" class="chip-inset"/>
+                <g transform="matrix(1 .47 -1 .55 -7 -36)">
+                  <rect width="77" height="77" fill="#f4e4cb" stroke="#84583c"/>
+                  <rect x="3" y="3" width="16" height="16" fill="#b65129"/><rect x="21" y="3" width="16" height="16" fill="#b65129"/><rect x="39" y="3" width="16" height="16" fill="#b65129"/><rect x="57" y="3" width="16" height="16" fill="#b65129"/><rect x="3" y="21" width="16" height="16" fill="#b65129"/><rect x="21" y="21" width="16" height="16" fill="#b65129"/><rect x="39" y="21" width="16" height="16" fill="#b65129"/><rect x="57" y="21" width="16" height="16" fill="#b65129"/><rect x="3" y="39" width="16" height="16" fill="#b65129"/><rect x="21" y="39" width="16" height="16" fill="#b65129"/><rect x="39" y="39" width="16" height="16" fill="#b65129"/><rect x="57" y="39" width="16" height="16" fill="#b65129"/><rect x="3" y="57" width="16" height="16" fill="#dddac7"/><rect x="21" y="57" width="16" height="16" fill="#dddac7"/><rect x="39" y="57" width="16" height="16" fill="#dddac7"/><rect x="57" y="57" width="16" height="16" fill="#dddac7"/>
+                  <rect width="77" height="77" fill="url(#wafer)"/>
+                </g>
+                <path d="M-101 16.0l-9 5 M18.0 64.0l9 5 M-93 19.8l-9 5 M25.5 59.7l9 5 M-85 23.5l-9 5 M33.0 55.5l9 5 M-77 27.3l-9 5 M40.5 51.2l9 5 M-69 31.0l-9 5 M48.0 46.9l9 5 M-61 34.8l-9 5 M55.5 42.6l9 5 M-53 38.6l-9 5 M63.0 38.4l9 5 M-45 42.3l-9 5 M70.5 34.1l9 5 M-37 46.1l-9 5 M78.0 29.8l9 5 M-29 49.8l-9 5 M85.5 25.5l9 5 M-21 53.6l-9 5 M93.0 21.3l9 5 M-13 57.4l-9 5 M100.5 17.0l9 5" fill="none" stroke="#605e4f" stroke-width="1.3"/>
+              </g>
+            </defs>
+            <g class="scene scene-1">
+              <path class="wires" d="M232 166l35-19v-13l28-15 M238 180l48-26v-13l25-14 M407 58l30-17h30 M423 66l33-18h24"/>
+              <use href="#processor" transform="translate(352 99)"/>
+              <text x="24" y="63" class="small-label">about</text>
+              <text x="22" y="121" class="cover-stat">75%</text>
+              <text x="25" y="150" class="small-label">of the world's</text>
+              <text x="25" y="169" class="small-label">AI computing power</text>
+            </g>
+            <g class="scene scene-2">
+              <path class="wire" d="M76 105H165L218 48H252 M165 105H252 M165 105L218 163H252"/>
+              <circle class="port" cx="70" cy="105" r="8"/>
+              <g class="port"><circle cx="255" cy="48" r="5"/><circle cx="255" cy="105" r="5"/><circle cx="255" cy="163" r="5"/></g>
+              <g class="small-label"><text x="274" y="45">US cloud service providers</text><text x="274" y="63">data centers in the US</text><text x="274" y="102">US providers</text><text x="274" y="120">data centers abroad</text><text x="274" y="160">international providers</text><text x="274" y="178">data centers abroad</text></g>
+            </g>
+            <g class="scene scene-3">
+              <path class="wire" d="M62 95H438"/>
+              <rect class="node" x="42" y="72" width="46" height="46" rx="2"/><text class="node-text" x="65" y="104">1</text><rect class="node" x="134" y="72" width="46" height="46" rx="2"/><text class="node-text" x="157" y="104">2</text><rect class="node" x="226" y="72" width="46" height="46" rx="2"/><text class="node-text" x="249" y="104">3</text><rect class="node" x="318" y="72" width="46" height="46" rx="2"/><text class="node-text" x="341" y="104">4</text><rect class="node" x="410" y="72" width="46" height="46" rx="2"/><text class="node-text" x="433" y="104">5</text>
+              <text x="250" y="159" text-anchor="middle" class="small-label">An effective rule should have five features.</text>
+            </g>
+            <g class="scene scene-4">
+              <rect x="191" y="51" width="275" height="100" rx="4" class="license-zone"/>
+              <path class="wire" d="M58 102H446"/>
+              <circle cx="91" cy="102" r="8" fill="#fff" stroke="#706f65" stroke-width="2"/><circle cx="265" cy="102" r="8" class="port"/><circle cx="399" cy="102" r="8" class="port"/>
+              <g class="small-label" text-anchor="middle"><text x="91" y="134">first channel</text><text x="265" y="134">second channel</text><text x="399" y="134">third channel</text><text x="327" y="77">export license</text></g>
+            </g>
+            <g class="scene scene-5">
+              <path class="wire" d="M81 45H62V159H81 M62 102H81 M404 45H436V159H404 M436 102H404"/>
+              <g class="metric-label" text-anchor="middle"><text x="250" y="51">effective coverage</text><text x="250" y="110">incremental detection</text><text x="250" y="168">displacement of demand</text></g>
+            </g>
+            <g class="scene scene-6">
+              <circle cx="327" cy="105" r="69" class="clock-face"/>
+              <path class="wire" d="M327 44V51 M388 105H381 M327 166V159 M266 105H273 M327 105V66 M327 105L359 122"/>
+              <circle class="port" cx="327" cy="105" r="4"/>
+              <text x="39" y="100" class="metric-label">American chips</text><text x="40" y="127" class="small-label">by the hour</text>
+            </g>
+          </svg>
+          <figcaption aria-live="polite">
+            <div class="claim-1"><a href="#introduction">Introduction <span aria-hidden="true">↘</span></a><p>Since the United States hosts about 75% of the world's AI computing power, winning runs through American chips.</p></div>
+            <div class="claim-2"><a href="#state-of-affairs">State of Affairs <span aria-hidden="true">↘</span></a><p>Chinese customers remotely access American chips through three channels</p></div>
+            <div class="claim-3"><a href="#recommendation">Recommendation <span aria-hidden="true">↘</span></a><p>An effective rule should have five features.</p></div>
+            <div class="claim-4"><a href="#impact">Impact <span aria-hidden="true">↘</span></a><p>The first channel, US providers’ domestic data centers, sits outside this rule.</p></div>
+            <div class="claim-5"><a href="#evaluation-and-sunset">Evaluation and Sunset <span aria-hidden="true">↘</span></a><p>Understanding where Chinese compute demand moves after a rule is implemented is critical in measuring its efficacy.</p></div>
+            <div class="claim-6"><a href="#conclusion">Conclusion <span aria-hidden="true">↘</span></a><p>Remote access may end up being one of the few bargaining chips Washington has left, and you cannot bargain with a chip that anyone can rent by the hour.</p></div>
+          </figcaption>
+        </figure>
+    </header>
+    <div class="reading-layout">
+      <aside class="reading-rail">
+        <nav aria-label="Know Your Compute: American Chips on American Terms">
+          <details class="contents" open>
+            <summary><span id="current-section">Introduction</span></summary>
+            <ol>
+              <li><a href="#introduction" aria-current="location"><span class="section-mark" aria-hidden="true">§1</span>Introduction</a></li>
+              <li><a href="#state-of-affairs"><span class="section-mark" aria-hidden="true">§2</span>State of Affairs</a></li>
+              <li><a href="#recommendation"><span class="section-mark" aria-hidden="true">§3</span>Recommendation</a></li>
+              <li><a href="#impact"><span class="section-mark" aria-hidden="true">§4</span>Impact</a></li>
+              <li><a href="#evaluation-and-sunset"><span class="section-mark" aria-hidden="true">§5</span>Evaluation and Sunset</a></li>
+              <li><a href="#conclusion"><span class="section-mark" aria-hidden="true">§6</span>Conclusion</a></li>
+            </ol>
+          </details>
+          <div class="reading-progress" aria-hidden="true"><span></span></div>
+        </nav>
+      </aside>
+      <article class="manuscript" aria-label="Know Your Compute: American Chips on American Terms">
+        <section id="introduction" aria-labelledby="introduction-title">
+          <h2 id="introduction-title"><span class="section-number" aria-hidden="true">§1</span>Introduction</h2>
+          <p class="source-paragraph">In January 2025, the Chinese chatbot DeepSeek briefly became the most downloaded app in America. Later that year, a senior State Department official <a class="cite" href="https://www.reuters.com/world/china/deepseek-aids-chinas-military-evaded-export-controls-us-official-says-2025-06-23/">accused DeepSeek of supporting China's military and intelligence services</a> and trying to rent American chips in Southeast Asian data centers to get around export controls. By the fall of that year, Reuters had found DeepSeek’s models in Chinese military plans for <a class="cite" href="https://www.reuters.com/world/asia-pacific/robot-dogs-ai-drone-swarms-how-china-could-use-deepseek-an-era-war-2025-10-27/">drone swarms and robot dogs.</a></p>
+          <p class="source-paragraph">Whoever wins AI, wins. For the past four years, export controls have been keeping the most advanced AI chips from China because of the immense dual-use capability across military modernization, weapons development, and surveillance. Since the United States hosts about 75% of the world's AI computing power, winning runs through American chips. Remote access, renting a chip’s computing time via a cloud service provider, allows China to sidestep export controls by getting the benefits of advanced chips without officially importing them.</p>
+          <p class="source-paragraph">According to research conducted by <a class="cite" href="https://www.chinatalk.media/p/how-many-chips-does-china-have">ChinaTalk</a>, Chinese companies rent somewhere between 600,000 and 1.8 million H100e (a unit of computing power used to standardize chips in terms of Nvidia’s H100), which represents about a third of China’s estimated total compute. Analysis from the <a class="cite" href="https://www.the-substrate.net/p/how-much-us-compute-is-china-renting">Institute for AI Policy and Strategy</a> corroborates this story, finding that China remotely accesses at least 670,000 H100e. This represents anywhere from $8 to $24 billion in annual rental revenue collected by intermediaries undercutting American national security.</p>
+          <figure class="plate estimate" aria-labelledby="estimate-title">
+            <div class="figure-top">
+              <span class="figure-title" id="estimate-title">Remote access</span>
+              <fieldset class="segmented" aria-labelledby="estimate-title">
+                <label><input type="radio" name="estimate" value="graph" checked><span>Graph</span></label>
+                <label><input type="radio" name="estimate" value="table"><span>Table</span></label>
+              </fieldset>
+            </div>
+            <div class="estimate-graph">
+              <div class="estimate-row">
+                <div class="estimate-label"><a href="https://www.chinatalk.media/p/how-many-chips-does-china-have">ChinaTalk</a><span>600,000 – 1.8 million H100e</span></div>
+                <div class="track" aria-hidden="true"><i class="interval"></i></div>
+              </div>
+              <div class="estimate-row">
+                <div class="estimate-label"><a href="https://www.the-substrate.net/p/how-much-us-compute-is-china-renting">Institute for AI Policy and Strategy</a><span>at least 670,000 H100e</span></div>
+                <div class="track" aria-hidden="true"><i class="bound"></i></div>
+              </div>
+              <div class="axis" aria-hidden="true"><span>0</span><span>600,000</span><span>1.2 million</span><span>1.8 million</span></div>
+            </div>
+            <div class="estimate-table">
+              <table aria-labelledby="estimate-title">
+                <thead><tr><th scope="col">Estimate</th><th scope="col">H100e</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a href="https://www.chinatalk.media/p/how-many-chips-does-china-have">ChinaTalk</a></th><td>somewhere between 600,000 and 1.8 million</td></tr>
+                  <tr><th scope="row"><a href="https://www.the-substrate.net/p/how-much-us-compute-is-china-renting">Institute for AI Policy and Strategy</a></th><td>at least 670,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="figure-note">H100e (a unit of computing power used to standardize chips in terms of Nvidia’s H100)</figcaption>
+          </figure>
+          <p class="source-paragraph">Datasection, a Japanese marketing solutions provider turned neocloud, alone holds contracts for more than $1.2 billion covering much of its fleet of 34,000 H100e. The Department of War designates Tencent a <a class="cite" href="https://www.war.gov/News/Releases/Release/Article/4511232/dow-releases-list-of-chinese-military-companies-in-accordance-with-section-1260/">Chinese Military Company</a>. The $7 billion deal between Oracle and Tencent for remote access to restricted Nvidia chips, <a class="cite" href="https://www.ft.com/content/8799b33d-f07c-4a03-82f0-bf5d3d1d29e9?syn-25a6b1a6=1">reported in September</a>, is not counted in either estimate and could add up to 230,000 H100e to China’s compute capacity.</p>
+          <p class="source-paragraph">The Department of Commerce has promised new chip export rules since May 2025. Policy should make knowing the customer the price that foreign data centers pay for American chips.</p>
+          <a class="next-section" rel="next" href="#state-of-affairs">State of Affairs <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="state-of-affairs" aria-labelledby="state-of-affairs-title">
+          <h2 id="state-of-affairs-title"><span class="section-number" aria-hidden="true">§2</span>State of Affairs</h2>
+          <p class="source-paragraph">Chinese customers remotely access American chips through three channels: US cloud service providers with data centers in the US, US providers with data centers abroad, and international providers with data centers abroad.</p>
+          <p class="source-paragraph">The Oracle deal falls under the second channel, a US company renting chips to China via data centers in Southeast Asia. The Datasection deal is prototypical of the third, hardest-to-monitor channel.</p>
+          <figure class="plate channels" aria-labelledby="channel-title">
+            <div class="figure-top">
+              <span class="figure-title" id="channel-title">Three channels</span>
+              <fieldset class="segmented" aria-labelledby="channel-title">
+                <label><input type="radio" name="channel" value="1" checked><span>first channel</span></label>
+                <label><input type="radio" name="channel" value="2"><span>second channel</span></label>
+                <label><input type="radio" name="channel" value="3"><span>third channel</span></label>
+              </fieldset>
+            </div>
+            <fieldset class="map-layers" aria-label="Remote access">
+              <label><input type="radio" name="layer" value="centers" checked><span>data centers</span></label>
+              <label><input type="radio" name="layer" value="providers"><span>cloud service providers</span></label>
+            </fieldset>
+            <div class="channel-panels" aria-live="polite">
+              <div class="route-1">
+                <div class="atlas">
+                  <div class="center-layer"><img src="geography.svg#center-us" width="720" height="280" alt=""><p>data centers in the US</p></div>
+                  <div class="provider-layer"><img src="geography.svg#operator-us" width="720" height="280" alt=""><p>US cloud service providers</p></div>
+                </div>
+                <div class="case-record"><p class="case-name">US providers’ domestic data centers</p><p class="case-quote">The first channel, US providers’ domestic data centers, sits outside this rule.</p><a class="case-source" href="#impact">Impact <span aria-hidden="true">↘</span></a></div>
+              </div>
+              <div class="route-2">
+                <div class="atlas">
+                  <div class="center-layer"><img src="geography.svg#center-sea" width="720" height="280" alt=""><p>data centers in Southeast Asia</p></div>
+                  <div class="provider-layer"><img src="geography.svg#operator-us" width="720" height="280" alt=""><p>US providers</p></div>
+                </div>
+                <div class="case-record"><p class="case-name">Oracle and Tencent</p>
+                  <dl><div><dt>deal between Oracle and Tencent</dt><dd>$7 billion</dd></div><div><dt>could add up to</dt><dd>230,000 <small>H100e</small></dd></div></dl>
+                  <p class="case-quote">The $7 billion deal between Oracle and Tencent for remote access to restricted Nvidia chips, <a href="https://www.ft.com/content/8799b33d-f07c-4a03-82f0-bf5d3d1d29e9?syn-25a6b1a6=1">reported in September</a>, is not counted in either estimate and could add up to 230,000 H100e to China’s compute capacity.</p>
+                </div>
+              </div>
+              <div class="route-3">
+                <div class="atlas">
+                  <div class="center-layer"><img src="geography.svg" width="720" height="280" alt=""><p>data centers abroad</p></div>
+                  <div class="provider-layer"><img src="geography.svg#operator-japan" width="720" height="280" alt=""><p>a Japanese marketing solutions provider turned neocloud</p></div>
+                </div>
+                <div class="case-record"><p class="case-name">Datasection</p>
+                  <dl><div><dt>contracts for more than</dt><dd>$1.2 billion</dd></div><div><dt>fleet of</dt><dd>34,000 <small>H100e</small></dd></div></dl>
+                  <p class="case-quote">Datasection, a Japanese marketing solutions provider turned neocloud, alone holds contracts for more than $1.2 billion covering much of its fleet of 34,000 H100e.</p>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="source-paragraph">In both of these channels, physical chips were exported. Taking advantage of this fact in January 2025, <a class="cite" href="https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion">the Department of Commerce</a> placed conditions on export licenses using the <a class="cite" href="https://www.rand.org/pubs/perspectives/PEA3776-1.html">AI Diffusion Rule.</a> Data center operators seeking its authorization had to certify they would not rent compute capable of training frontier models to parties outside of authorized countries. The Bureau of Industry and Security (BIS) would have enforced this by <a class="cite" href="https://www.csis.org/analysis/ai-diffusion-framework-securing-us-ai-leadership-while-preempting-strategic-drift">revoking authorizations, imposing penalties, or adding violators to the Entity List.</a></p>
+          <p class="source-paragraph">However, these conditions were never enforced. The Department of Commerce <a class="cite" href="https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens">suspended the rule via press release</a> in May 2025. One year later, the Government Accountability Office found the press release <a class="cite" href="https://www.gao.gov/products/b-337935">to be a rule never submitted to Congress.</a> Thus, the Diffusion Rule remains legally in force, but unenforced. The Department of Commerce has to replace it with a new published rule. That replacement, which has missed its own September target, is the opportunity to keep the customer conditions for remote access while discarding the contentious country tiers.</p>
+          <p class="source-paragraph">Today, in practice, anyone outside a few dozen countries of concern can buy American chips without a license and rent them to anyone while only being held liable if Washington can prove the operator knew of a prohibited end use. Meanwhile, the Department of Commerce is reportedly drafting a narrower rule that would bar Chinese AI firms from renting compute in third countries such as Thailand and Singapore. This came after President Trump’s Science and Technology Advisor, Michael Kratsios, found that Chinese lab Moonshot AI had remotely accessed restricted chips in Thailand to train Kimi K3, which US and UK government evaluators found the most cyber-capable open-weight model they had tested.</p>
+          <p class="source-paragraph">Congress has moved to respond as well, without success. The proposed Remote Access Security Act (RASA) would extend export controls to remote access. However, both the House and Senate versions of the bill have serious faults. The House text, which passed 369 to 22 in January 2026, reaches any foreign person remotely accessing any American technology. In principle, this would extend to a Belgian accountant using American spreadsheet software. This is far too broad.</p>
+          <p class="source-paragraph">On the other hand, the Senate text is far too narrow, only targeting bare cloud infrastructure and only after its use has demonstrated a serious risk. This version would miss many forms of remote access, such as managed platforms, and only gives authority after damage has been done.</p>
+          <p class="source-paragraph">Both versions of the text are stuck in committee and unlikely to pass.</p>
+          <a class="next-section" rel="next" href="#recommendation">Recommendation <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title"><span class="section-number" aria-hidden="true">§3</span>Recommendation</h2>
+          <p class="source-paragraph">There are three paths forward for the Department of Commerce. It can leave foreign data centers without oversight (which has enabled a designated Chinese military company to rent American chips at scale), play whack-a-mole, banning rentals wherever Chinese labs are caught next (as the reported draft would), or require data center operators who want American chips in volume to know who their customers are.</p>
+          <p class="source-paragraph">Country-by-country bans only push Chinese customers next door, and since renting out compute is not an export, their legal footing is weak. Know your customer (KYC) conditions on the chip export license avoid both problems: they follow customers across borders, and Commerce already attaches conditions to licenses. To bring cloud service providers along, the rule should offer something in return: Those who already need licenses would get faster, more predictable approval. Those who don't would face a new requirement, but once certified, they would keep their access even if their country is later restricted.</p>
+          <figure class="plate policy" aria-labelledby="policy-title">
+            <figcaption class="figure-title" id="policy-title">Three paths forward for the Department of Commerce</figcaption>
+            <div class="policy-body">
+              <fieldset class="policy-options" aria-labelledby="policy-title">
+                <label><input type="radio" name="policy" value="1"><span>without oversight</span></label>
+                <label><input type="radio" name="policy" value="2"><span>Country-by-country bans</span></label>
+                <label><input type="radio" name="policy" value="3" checked><span>Know your customer (KYC)</span></label>
+              </fieldset>
+              <div class="policy-panels" aria-live="polite">
+                <div class="policy-1"><p>“which has enabled a designated Chinese military company to rent American chips at scale”</p><a href="#state-of-affairs">State of Affairs <span aria-hidden="true">↗</span></a></div>
+                <div class="policy-2"><p>“Country-by-country bans only push Chinese customers next door, and since renting out compute is not an export, their legal footing is weak.”</p></div>
+                <div class="policy-3"><p>“they follow customers across borders, and Commerce already attaches conditions to licenses.”</p><a href="#features-title">An effective rule should have five features. <span aria-hidden="true">↘</span></a></div>
+              </div>
+            </div>
+          </figure>
+          <nav class="plate features" aria-labelledby="features-title">
+            <p class="figure-title" id="features-title">An effective rule should have five features.</p>
+            <a href="#coverage"><span class="ordinal">First</span><span>define its coverage concretely</span><span aria-hidden="true">↘</span></a>
+            <a href="#beneficial-ownership"><span class="ordinal">Second</span><span>verify beneficial ownership</span><span aria-hidden="true">↘</span></a>
+            <a href="#standing-authorization"><span class="ordinal">Third</span><span>standing authorization</span><span aria-hidden="true">↘</span></a>
+            <a href="#enforcement"><span class="ordinal">Fourth</span><span>the means to enforce it</span><span aria-hidden="true">↘</span></a>
+            <a href="#transparency"><span class="ordinal">Fifth</span><span>transparent and shared widely</span><span aria-hidden="true">↘</span></a>
+          </nav>
+          <p class="source-paragraph feature-text" id="coverage">First, the rule should define its coverage concretely. It should apply to chips used to train frontier models, regardless of commercial labelling. Both versions of RASA miss this. A volume threshold also plays an important role as it prevents unwanted burden on independent developers, startups, and ordinary enterprise buyers. The Diffusion Rule employed a 1,700 H100e floor to avoid distorting regular enterprise activity. The rule must also explicitly state who operators may serve as identifying the customer alone would not have stopped the Oracle lease; Oracle knew its customer was a Chinese military company. Serving China-linked customers above the threshold should require BIS approval, denying remote access to chips China cannot buy and counting rentals of approved chips against existing sales caps. Further, any designated Chinese Military Company should be refused outright.</p>
+          <p class="source-paragraph feature-text" id="beneficial-ownership">Second, covered cloud service providers must verify beneficial ownership, or who ultimately owns and controls a customer, rather than which company signs the contract. The Bank Secrecy Act is a useful precedent, requiring banks to uncover beneficial ownership to prevent shell companies from acting as proxies. BIS can aggregate data across providers to prevent Chinese labs from splitting demand to artificially remain below the threshold.</p>
+          <p class="source-paragraph feature-text" id="standing-authorization">Third, the rule should not burden compliant operators. Certified operators should receive a standing authorization to serve customers from non-blacklist countries, with good-faith adherence to procedure serving as a safe harbor. Without this protection, operators would over-refuse service.</p>
+          <p class="source-paragraph feature-text" id="enforcement">Fourth, the rule must give BIS the means to enforce it. Certified operators must keep careful records, be independently audited, and produce records upon request. As under the Diffusion Rule, noncompliant operators need not be prosecuted; the threat of no longer receiving hardware is sufficient. The Bank Secrecy Act treats foreign banks the same way, conditioning their access to American correspondent accounts on compliance. And because insiders already know who their customers are, something similar to the Senate-passed Stop Stealing Our Chips Act, which would pay whistleblowers 10% to 30% of resulting fines, is far cheaper than hiring officers, and as written would already reach breaches of license conditions.</p>
+          <p class="source-paragraph feature-text" id="transparency">Fifth, the rule must be transparent and shared widely. Beyond the published criteria, aggregate, anonymized statistics on license decisions, denials, and reconsiderations would help cloud service providers understand how the rule is enforced in practice, not just how its text might be read. The case against discretionary rules is not suspicion of malintent, but the difficulty for operators to plan around a standard they cannot observe.</p>
+          <a class="next-section" rel="next" href="#impact">Impact <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="impact" aria-labelledby="impact-title">
+          <h2 id="impact-title"><span class="section-number" aria-hidden="true">§4</span>Impact</h2>
+          <p class="source-paragraph">A rule with the above features would close the largest channel open to Beijing’s military-civil fusion apparatus. The rule’s KYC would also reveal, for the first time, who rents American chips abroad. At the same time, it would still keep American chips flowing abroad, powering ordinary enterprise use.</p>
+          <p class="source-paragraph">One important constraints is that the Department of Commerce’s leverage is the export license. The first channel, US providers’ domestic data centers, sits outside this rule. President Trump’s Executive Order 13984 aimed to close this channel in 2021 due to potential cyber threats, but the rule to implement it, proposed in 2024, was never finalized. A Congressional response may be a stronger basis for sustained oversight of domestic data centers.</p>
+          <p class="source-paragraph">Opponents of export controls often argue that cutting off China’s supply of American chips would simply accelerate the Chinese chip industry, but Beijing has already made that decision. China is sprinting toward self-sufficiency in AI chips, with Beijing restricting purchases of Nvidia chips that Washington has cleared for sale, despite pleading from Chinese labs, in order to guarantee demand for Huawei and other domestic chipmakers.</p>
+          <a class="next-section" rel="next" href="#evaluation-and-sunset">Evaluation and Sunset <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="evaluation-and-sunset" aria-labelledby="evaluation-and-sunset-title">
+          <h2 id="evaluation-and-sunset-title"><span class="section-number" aria-hidden="true">§5</span>Evaluation and Sunset</h2>
+          <p class="source-paragraph">To determine the efficacy of the rule, the effective coverage, incremental detection, and the displacement of demand should be carefully monitored.</p>
+          <figure class="plate evaluation" aria-labelledby="evaluation-title">
+            <figcaption class="figure-title" id="evaluation-title">Evaluation and Sunset</figcaption>
+            <div class="evaluation-body">
+              <fieldset class="metric-options" aria-labelledby="evaluation-title">
+                <label><input type="radio" name="metric" value="1" checked><span>effective coverage</span></label>
+                <label><input type="radio" name="metric" value="2"><span>incremental detection</span></label>
+                <label><input type="radio" name="metric" value="3"><span>displacement of demand</span></label>
+              </fieldset>
+              <div class="metric-panels" aria-live="polite">
+                <div class="metric-1"><ul><li>number of certified cloud service providers</li><li>completed independent audits</li><li>covered customer accounts</li></ul></div>
+                <div class="metric-2"><ul><li>violations surfaced by audits and whistleblower tips</li><li>the number and size of resulting fines and license revocations</li></ul></div>
+                <div class="metric-3"><ul><li>where Chinese compute demand moves</li><li>China’s compute capacity</li></ul></div>
+              </div>
+            </div>
+          </figure>
+          <p class="source-paragraph">The reported coverage will allow BIS to calibrate the rule and the volume threshold in the event either is too restrictive or too loose. Three relevant variables for monitoring the coverage are the number of certified cloud service providers, completed independent audits, and covered customer accounts.</p>
+          <p class="source-paragraph">The incremental detection from the rule is a critical indicator of performance. BIS should report violations surfaced by audits and whistleblower tips as well as the number and size of resulting fines and license revocations. Reporting should not conflate the number of incidents with success; relatively few fines and clean audits would be a success as opposed to few fines and continued journalist reports of remote access loopholes.</p>
+          <p class="source-paragraph">Understanding where Chinese compute demand moves after a rule is implemented is critical in measuring its efficacy. If the rule simply shifts demand without meaningfully reducing China’s compute capacity, the rule ought to be recalibrated to align the impact of the policy with the intent.</p>
+          <p class="source-paragraph">AI is quickly evolving. The risk for any policy is its quick obsolescence on the frontier and the lack of political incentive to clear malformed law. By baking in planned obsolescence, the rule can be forced back to the drawing board, which will in turn be informed by the evaluation described above.</p>
+          <a class="next-section" rel="next" href="#conclusion">Conclusion <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="conclusion" aria-labelledby="conclusion-title">
+          <h2 id="conclusion-title"><span class="section-number" aria-hidden="true">§6</span>Conclusion</h2>
+          <p class="source-paragraph">Secretary Bessent has moved toward dialogue with China to coordinate on shared risks from AI. Building diplomacy around these topics, among others, is critical. But the United States must be able to come to the negotiating table with a balanced book.</p>
+          <p class="source-paragraph">Remote access may end up being one of the few bargaining chips Washington has left, and you cannot bargain with a chip that anyone can rent by the hour.</p>
+        </section>
+      </article>
+    </div>
+    <footer class="paper-footer"><a href="/research/">← Research</a><div class="source-links"><a href="../Know%20Your%20Compute_%20American%20Chips%20on%20American%20Terms.pdf">PDF</a></div></footer>
+  </main>
+</body>
+</html>

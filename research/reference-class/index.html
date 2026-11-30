@@ -3,117 +3,378 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Which situations look alike? · Reference class explorer</title>
-  <meta name="description" content="Compare two candidate goals for a maze agent by moving a green arrow.">
-  <link rel="stylesheet" href="/site.css">
-  <style>
-    .page-column { max-width: 36rem; padding-bottom: 2rem; }
-    fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1rem 0; padding: 0; border: 0; }
-    legend { padding: 0; font-weight: 600; }
-    input { accent-color: #187042; }
-    .comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
-    figure { margin: 0; }
-    figcaption { margin-bottom: 0.35rem; }
-    .maze { display: grid; grid-template-columns: repeat(9, 1fr); background: #fff; }
-    .cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; font-size: 0.875rem; font-weight: 600; }
-    .wall { background: #e6e6e6; }
-    .trail::before { content: ""; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--ink); }
-    .arrow::after { content: "↓"; position: absolute; bottom: 77%; color: #187042; font: bold 1.4rem/1 sans-serif; }
-    .legend { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
-  </style>
-  <script src="/menu.js" defer></script>
+  <title>Which Situations Look Alike? · Ayan Sivaram</title>
+  <meta name="description" content="Inner Misalignment Should Be Understood as a Reference Class Problem">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../reader.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script src="../../menu.js" defer></script>
+  <script src="../reader.js" defer></script>
+  <script src="explorer.js" defer></script>
 </head>
 <body>
-  <div class="page-column">
-    <header>
-      <h1>Which situations look alike?</h1>
-      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
-        [M] <span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <dialog id="site-menu" aria-label="Site menu" open>
-        <button class="menu-close" type="button" aria-label="Close menu">×</button>
-        <nav class="menu-pages" aria-label="Primary">
-          <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
-          <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
-          <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
-        </nav>
-        <div class="menu-contact">
-          <p>Contact</p>
-          <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
-          <div class="menu-profiles">
-            <a href="https://github.com/ayansiv">GitHub</a>
-            <a href="https://ayansivaram.substack.com/">Substack</a>
-            <a href="https://x.com/ayansiv">X</a>
-            <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
-          </div>
+  <header class="site-bar">
+    <a class="research-link" href="/research/"><span aria-hidden="true">←</span> Research</a>
+    <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
+      [M] <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <dialog id="site-menu" aria-label="Site menu" open>
+      <button class="menu-close" type="button" aria-label="Close menu">×</button>
+      <nav class="menu-pages" aria-label="Primary">
+        <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
+        <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
+        <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
+      </nav>
+      <div class="menu-contact">
+        <p>Contact</p>
+        <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
+        <div class="menu-profiles">
+          <a href="https://github.com/ayansiv">GitHub</a>
+          <a href="https://ayansivaram.substack.com/">Substack</a>
+          <a href="https://x.com/ayansiv">X</a>
+          <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
         </div>
-      </dialog>
-    </header>
-    <main>
-      <p>During training, the green arrow always marks the maze exit. Two rules explain the same behavior. Move the arrow to see where each rule leads.</p>
-      <div id="experiment" hidden>
-        <fieldset>
-          <legend>Place the green arrow</legend>
-          <label><input type="radio" name="arrow" value="E" checked> At the exit</label>
-          <label><input type="radio" name="arrow" value="D"> In the other corridor</label>
-        </fieldset>
-        <div class="comparison">
-          <figure>
-            <figcaption>Go to the exit</figcaption>
-            <div class="maze" id="exit-maze" aria-hidden="true"></div>
-          </figure>
-          <figure>
-            <figcaption>Go to the green arrow</figcaption>
-            <div class="maze" id="arrow-maze" aria-hidden="true"></div>
-          </figure>
-        </div>
-        <p class="legend">S = start. E = exit. Dots trace each route.</p>
-        <p id="result" aria-live="polite"></p>
       </div>
-      <noscript><p>Both rules lead to the exit during training. When the arrow moves to the other corridor, only the exit-seeking rule still reaches the exit.</p></noscript>
-      <p><a href="/research/">Back to Research</a></p>
-    </main>
-  </div>
-  <script>
-    // Each marked corridor is a fixed route from S to one of the two destinations.
-    const layout = [
-      "#########",
-      "###uuuuE#",
-      "#uuu#####",
-      "#S#...###",
-      "#lll#.###",
-      "###llllD#",
-      "#########"
-    ].join("");
-
-    function drawMaze(element, goal, arrow) {
-      const cells = document.createDocumentFragment();
-      const trail = goal === "E" ? "u" : "l";
-      for (const tile of layout) {
-        const cell = document.createElement("span");
-        cell.className = "cell";
-        if (tile === "#") cell.classList.add("wall");
-        if (tile === trail || (tile === "D" && tile === goal)) cell.classList.add("trail");
-        if (tile === arrow) cell.classList.add("arrow");
-        if (tile === "E" || tile === "S") cell.textContent = tile;
-        cells.appendChild(cell);
-      }
-      element.replaceChildren(cells);
-    }
-
-    function update() {
-      const arrow = document.querySelector('input[name="arrow"]:checked').value;
-      drawMaze(document.getElementById("exit-maze"), "E", arrow);
-      drawMaze(document.getElementById("arrow-maze"), arrow, arrow);
-      document.getElementById("result").textContent = arrow === "E"
-        ? "Both rules take the upper corridor and reach the exit. This route alone cannot tell us which rule the agent follows."
-        : "The exit rule still takes the upper corridor. The arrow rule takes the lower corridor and misses the exit.";
-    }
-
-    const experiment = document.getElementById("experiment");
-    experiment.addEventListener("change", update);
-    experiment.hidden = false;
-    update();
-  </script>
+    </dialog>
+  </header>
+  <main class="paper">
+    <header class="cover">
+      <div class="cover-title">
+        <h1>Which Situations <em>Look Alike?</em></h1>
+        <p class="subtitle">Inner Misalignment Should Be Understood as a Reference Class Problem</p>
+        <p class="author">Ayan Sivaram <span>New York University</span></p>
+        <div class="source-links"><a href="Inner%20Misalignment%20Should%20Be%20Understood%20as%20a%20Reference%20Class%20Problem.pdf">PDF</a><a href="slides/index.html">Slides</a></div>
+      </div>
+      <figure class="cover-figure">
+          <div class="figure-top"><span id="claim-title">The claim</span>
+            <fieldset class="segmented steps" aria-labelledby="claim-title">
+              <label><input type="radio" name="claim" value="1" aria-label="Introduction" checked><span>1</span></label>
+              <label><input type="radio" name="claim" value="2" aria-label="The Reference Class Problem"><span>2</span></label>
+              <label><input type="radio" name="claim" value="3" aria-label="Mesa-Optimization and Inner Alignment"><span>3</span></label>
+              <label><input type="radio" name="claim" value="4" aria-label="Proxy Alignment as Reference Class Failure"><span>4</span></label>
+              <label><input type="radio" name="claim" value="5" aria-label="Implications"><span>5</span></label>
+              <label><input type="radio" name="claim" value="6" aria-label="Conclusion"><span>6</span></label>
+            </fieldset>
+          </div>
+          <svg viewBox="0 0 500 244" class="cover-map" aria-hidden="true">
+            <defs><path id="claim-region" d="M28 150C17 108 44 65 93 44C146 20 208 30 248 55C293 84 301 131 273 163C247 194 188 206 130 201C82 198 39 188 28 150Z"/></defs>
+            <g class="overview-regions">
+            <g class="island island-far" transform="translate(137 59) rotate(-17 155 119) scale(.93 .78)">
+              <use href="#claim-region" transform="translate(155 119) scale(1.000) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.927) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.854) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.781) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.708) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.635) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.562) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.489) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.416) translate(-155 -119)"/>
+            </g>
+            <g class="island island-near"><use href="#claim-region" transform="translate(155 119) scale(1.000) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.927) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.854) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.781) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.708) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.635) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.562) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.489) translate(-155 -119)"/>
+              <use href="#claim-region" transform="translate(155 119) scale(0.416) translate(-155 -119)"/></g>
+            <text class="region-symbol" x="80" y="78">R<tspan dy="5" font-size="13">M</tspan></text>
+            <text class="region-symbol" x="357" y="139">R<tspan dy="5" font-size="13">i</tspan></text>
+            <g class="common-track"><path d="M53 154C118 160 139 120 180 120S239 115 271 100"/><circle cx="53" cy="154" r="4"/><circle cx="271" cy="100" r="4"/></g>
+            <g class="split-track"><path class="base-track" d="M271 100C312 80 358 62 442 44"/><path class="mesa-track" d="M271 100C314 85 349 77 444 111"/><text x="450" y="47">π<tspan dy="4" font-size="11">B</tspan></text><text x="450" y="115">π<tspan dy="4" font-size="11">M</tspan></text></g>
+            </g>
+            <g class="overview-patient" transform="translate(46 2) scale(.82)">
+              <use href="#patient-sets"/>
+              <circle cx="260" cy="131" r="6" fill="#282c23"/>
+              <path d="M267 131L305 151H379" fill="none" stroke="#353731"/>
+              <text x="384" y="155" class="person">John Doe</text>
+            </g>
+            <g class="overview-maze" transform="translate(3 3) scale(.85)">
+              <use href="#maze-walls"/>
+              <use href="#exit-path" class="goal-path exit-path"/>
+              <use href="#exit-path" class="goal-path proxy-path same-goal"/>
+              <use href="#other-path" class="goal-path proxy-path other-goal"/>
+              <circle cx="59" cy="140" r="6" fill="#242b21"/>
+              <rect x="509" y="84" width="20" height="20" rx="2" class="exit-marker"/>
+              <use href="#green-marker" transform="translate(519 94)" class="green-marker same-goal"/>
+              <use href="#green-marker" transform="translate(427 232)" class="green-marker other-goal"/>
+            </g>
+            <g class="overview-error" transform="translate(10 45) scale(.85)">
+              <use href="#chart-grid"/>
+              <path d="M306 23V171" class="boundary"/>
+              <text x="306" y="13" class="chart-label" text-anchor="middle">reference class boundary</text>
+              <g class="chart-curves"><use class="smooth" href="#smooth-curve"/><use class="jump" href="#jump-curve"/></g>
+            </g>
+          </svg>
+          <figcaption aria-live="polite">
+            <div class="claim-1"><a href="#introduction">Introduction <span aria-hidden="true">↘</span></a><p>Inner misalignment is a reference class problem.</p></div>
+            <div class="claim-2"><a href="#reference-classes">The Reference Class Problem <span aria-hidden="true">↘</span></a><p>The question of which class is correct has no answer internal to the data.</p></div>
+            <div class="claim-3"><a href="#mesa-optimization">Mesa-Optimization and Inner Alignment <span aria-hidden="true">↘</span></a><p>Many distinct objectives agree on any finite training set.</p></div>
+            <div class="claim-4"><a href="#proxy-alignment">Proxy Alignment as Reference Class Failure <span aria-hidden="true">↘</span></a><p>Outside the class, it diverges along whatever it treated as causally relevant.</p></div>
+            <div class="claim-5"><a href="#implications">Implications <span aria-hidden="true">↘</span></a><p>The dangerous shifts are not the largest ones. They are the ones that cross a reference class boundary.</p></div>
+            <div class="claim-6"><a href="#conclusion">Conclusion <span aria-hidden="true">↘</span></a><p>Most important, the divergence is structured and predictable.</p></div>
+          </figcaption>
+        </figure>
+    </header>
+    <div class="reading-layout">
+      <aside class="reading-rail">
+        <nav aria-label="Inner Misalignment as a Reference Class Problem">
+          <details class="contents" open>
+            <summary><span id="current-section">Abstract</span></summary>
+            <ol>
+              <li><a href="#abstract" aria-current="location"><span class="section-mark" aria-hidden="true">·</span>Abstract</a></li>
+              <li><a href="#introduction"><span class="section-mark" aria-hidden="true">§1</span>Introduction</a></li>
+              <li><a href="#reference-classes"><span class="section-mark" aria-hidden="true">§2</span>The Reference Class Problem</a></li>
+              <li><a href="#mesa-optimization"><span class="section-mark" aria-hidden="true">§3</span>Mesa-Optimization and Inner Alignment</a></li>
+              <li><a href="#proxy-alignment"><span class="section-mark" aria-hidden="true">§4</span>Proxy Alignment as Reference Class Failure</a></li>
+              <li><a href="#implications"><span class="section-mark" aria-hidden="true">§5</span>Implications</a></li>
+              <li><a href="#conclusion"><span class="section-mark" aria-hidden="true">§6</span>Conclusion</a></li>
+              <li><a href="#references"><span class="section-mark" aria-hidden="true">·</span>References</a></li>
+            </ol>
+          </details>
+          <div class="reading-progress" aria-hidden="true"><span></span></div>
+        </nav>
+      </aside>
+      <article class="manuscript" aria-label="Inner Misalignment Should Be Understood as a Reference Class Problem">
+        <section id="abstract" aria-labelledby="heading-abstract">
+          <h2 id="heading-abstract">Abstract</h2>
+          <p>A mesa-optimizer trained on a distribution implicitly learns a “reference class,” a partition of situations it treats as relevantly similar for the purposes of its objective. I argue that inner alignment failure, as characterized by <a class="cite" href="#ref-2019-hubinger">Hubinger et al. [2019]</a>, is productively understood as an instance of the reference class problem. The mesa-objective is calibrated to the learned reference class and when deployment presents situations that fall outside this class, the objective diverges from what training intended in a manner that is structured, predictable, and specific to the features the optimizer learned to treat as load-bearing. This framing connects the technical inner alignment problem to a philosophical literature running from Venn through Hajék, and generates diagnostic predictions absent from the standard framework.</p>
+          <p class="paper-status">Preprint. Under review.</p>
+          <a class="next-section" href="#introduction" rel="next">Introduction <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="introduction" aria-labelledby="heading-introduction">
+          <h2 id="heading-introduction"><span class="section-number">§1</span>Introduction</h2>
+          <p>A learned optimizer pursues an objective that differs from the one it was trained to satisfy. The typical response attributes this failure mode to reward signal misspecification, narrow training data, or a model overfit to surface correlations. These engineering explanations are not wrong, but they remain incomplete by ignoring why bad generalization takes the shape it does.</p>
+        <p>The reference class problem can be reduced to a deceptively simple question: what does it mean to assign a probability to a single event? Doing so requires treating the event as an instance of some broader class of similar events. However, an event belongs to many classes at once, and different classes yield different probabilities. This challenge cannot be resolved by better engineering. Philosophers from John Venn to Alan Hajék have recognized that this underdetermination is a structural feature of induction itself.</p>
+        <p>I argue, in this paper, that inner alignment failure in mesa-optimizers, as characterized by <a class="cite" href="#ref-2019-hubinger">Hubinger et al. [2019]</a>, is productively understood as an instance of the reference class problem. A mesa-optimizer trained on some distribution has, in effect, learned a way of sorting the world into situations it treats as relevantly similar, essentially forming a reference class. The model’s internal objective is calibrated to that class. When the deployment environment falls outside the class, the objective drifts from what training intended, structured by the reference class the mesa-optimizer “learned” to inhabit.</p>
+        <p>Section 2 lays out the reference class problem as it appears in the philosophical literature, covering the key positions from Venn to Hajék and Strevens. Section 3 presents the mesa-optimization framework of <a class="cite" href="#ref-2019-hubinger">Hubinger et al. [2019]</a>. Section 4 builds a bridge between philosophical foundations and empirical evidence while developing a natural selection analogy that makes the reference class structure vivid. Section 5 draws out diagnostic and predictive implications.</p>
+          <a class="next-section" href="#reference-classes" rel="next">The Reference Class Problem <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="reference-classes" aria-labelledby="heading-reference-classes">
+          <h2 id="heading-reference-classes"><span class="section-number">§2</span>The Reference Class Problem</h2>
+          <p>At a hospital, a concerned onlooker asks, what is the probability that John Doe recovers from a particular illness? John is 55 years old, male, a smoker, a New Yorker, and has a family history of the disease. Each of these descriptors picks out a different class of people with different recovery rates within each class. To assign a probability, you implicitly choose a class of entities of which John Doe is a member, an ostensibly non-normative decision. In other words, the event itself does not tell you which class to choose.</p>
+        <p>To say that John has a 70% chance of recovery is to say that 70% of people in some reference class<sup id="cite-1"><a href="#note-1">1</a></sup> recover. But which reference class? 55-year-olds? Male smokers? New Yorkers with a relevant family history? The classes in question overlap without nesting, and the frequencies diverge. The question of which class is correct has no answer internal to the data. This is the hand of the reference class problem.</p>
+        <figure class="plate venn">
+          <figcaption class="figure-title" id="class-question">But which reference class?</figcaption>
+          <svg viewBox="0 0 520 288" class="plot venn-plot" role="img" aria-labelledby="venn-title">
+            <title id="venn-title">The classes in question overlap without nesting, and the frequencies diverge.</title>
+            <defs><pattern id="venn-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V6" stroke="#c13b16" stroke-opacity=".38" stroke-width="1.4"/></pattern></defs>
+            <g class="sets" id="patient-sets">
+              <circle class="set set-age" cx="214" cy="109" r="88"/>
+              <circle class="set set-smoking" cx="306" cy="109" r="88"/>
+              <circle class="set set-history" cx="260" cy="179" r="88"/>
+            </g>
+            <g class="set-symbols" aria-hidden="true"><text x="150" y="100">R₁</text><text x="342" y="100">R₂</text><text x="252" y="241">R₃</text></g>
+            <circle cx="260" cy="131" r="7" fill="#111" stroke="#fff" stroke-width="2"/>
+            <path d="M267 131L310 149H385" fill="none" stroke="#353731"/>
+            <text x="391" y="154" class="person">John Doe</text>
+          </svg>
+          <fieldset class="choice-row class-options" aria-labelledby="class-question">
+            <label><input type="radio" name="patient" id="class-0" value="0" checked><span><i aria-hidden="true">R<sub>1</sub></i>55-year-olds?</span></label>
+            <label><input type="radio" name="patient" id="class-1" value="1"><span><i aria-hidden="true">R<sub>2</sub></i>Male smokers?</span></label>
+            <label><input type="radio" name="patient" id="class-2" value="2"><span><i aria-hidden="true">R<sub>3</sub></i>New Yorkers with a relevant family history?</span></label>
+          </fieldset>
+        </figure>
+        <p><a class="cite" href="#ref-1876-venn">Venn [1876]</a> first wrote on this dilemma in <em>The Logic of Chance</em>, pointing out that the frequentist interpretation of probability<sup id="cite-2"><a href="#note-2">2</a></sup> requires embedding the case in question into a series of relevantly similar cases. Venn’s practical resolution was to simply use the narrowest class for which reliable statistics exist. <a class="cite" href="#ref-1949-reichenbach">Reichenbach [1949]</a> formalized Venn’s resolution using his principle of the narrowest reference class. If event e belongs to classes <i>C<sub>1</sub></i>, <i>C<sub>2</sub></i>, …, <i>C<sub>n</sub></i>, ordered by inclusion, with <i>C<sub>1</sub></i> ⊃ <i>C<sub>2</sub></i> ⊃ ⋯ ⊃ <i>C<sub>n</sub></i>, Reichenbach suggests one ought to use the frequency in <i>C<sub>n</sub></i> conditional on being large enough to yield convergence. Howeve, difficulties emerge once the assumption that the classes nest is loosened. Two classes <i>C<sub>a</sub></i> and <i>C<sub>b</sub></i> can overlap without containing one another. John belongs to both “male smokers over fifty” and “New Yorkers with a family history of the disease.” Reichenbach’s principle gives no guidance here.<sup id="cite-3"><a href="#note-3">3</a></sup></p>
+        <p><a class="cite" href="#ref-2007-hajék">Hajék [2007]</a> argues from a differentiated lens. He posits that the challenge does not arise from lacking a good method for choosing reference classes. Instead, the reference class problem emerges from an assumption of determinacy that a single “correct” reference class presupposes. No amount of additional information about John collapses the set of admissible reference classes to one. Hajék draws on a semantic analogy: the sentence fragment “Renée is taller than” is meaningless without a specific reference point. Similarly, any coordinate representation of a vector is relative to some basis. Hajék concludes that the underdetermination is not an epistemic gap we could close with better evidence; it is a structural feature of the relationship between particular events and frequency-based probability assignments. In other words, single-case objective probabilities understood as frequencies do not exist.</p>
+        <p><a class="cite" href="#ref-2016-strevens">Strevens [2016]</a> disputes the intractability of underdetermination via an objectivist lens. Examining the distinction between natural selection and drift in evolutionary biology, Strevens argues that the factors which legitimately set a probability are those that are <em>explanatorily relevant</em>, while <em>idle</em> factors are properly ignored. To Strevens, this distinction “reflects deep differences in the way the world works.” Explanatory relevance puts forward a principled criteria to individuating reference classes without promising a universal formula. Therefore, the previously relevant factors may dissipate if the explanatory framework shifts<sup id="cite-4"><a href="#note-4">4</a></sup> or in other words, a reference class can become obsolete in an evolving causal landscape.</p>
+        <p>Although accepted as part of practitioner folklore for its practical properties, Venn by no means presents a philosophical resolution. A “narrowest class with reliable statistics” is itself a context-dependent notion. The choice of what counts as reliable and what counts as narrow involves the normative judgment that Venn’s principle originally aimed to eliminate. Two reasonable people facing the same patient and the same data could determine completely different probabilities while both having principled reasons for doing so. Reichenbach’s narrowest-class rule typifies this conundrum as he resolves the problem by appealing to a pragmatic criterion. Strevens tries to bypass this charge by using an objective framing of explanatory relevance fixed by the causal structure of the outcome rather than computationally pragmatic resolutions. The difficulty that remains is not that Strevens’s relevance is arbitrary but that it offers no protection when the causal landscape shifts.</p>
+        <p>Defining the reference class problem formally, let e be an event and let R = {<i>R<sub>1</sub></i>, <i>R<sub>2</sub></i>, …, <i>R<sub>n</sub></i>} be the set of reference classes to which e belongs. For each <i>R<sub>i</sub></i>, let P(O | <i>R<sub>i</sub></i>) denote the probability of outcome O for events in a class <i>R<sub>i</sub></i>. The reference class problem is the observation that the mapping <i>R<sub>i</sub></i> ↦ P(O | <i>R<sub>i</sub></i>) is not constant across R, and that no canonical choice function f : Events → R exists that is uniquely determined by the event. Any particular f encodes assumptions, that may hold in a context yet fail in another, about which features of the event matter<sup id="cite-5"><a href="#note-5">5</a></sup>.</p>
+          <a class="next-section" href="#mesa-optimization" rel="next">Mesa-Optimization and Inner Alignment <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="mesa-optimization" aria-labelledby="heading-mesa-optimization">
+          <h2 id="heading-mesa-optimization"><span class="section-number">§3</span>Mesa-Optimization and Inner Alignment</h2>
+          <p>To map the reference class problem onto inner alignment, we first outline the mesa-optimization<sup id="cite-6"><a href="#note-6">6</a></sup> framework. This section reconstructs <a class="cite" href="#ref-2019-hubinger">Hubinger et al. [2019]</a> and isolates the feature of most relevant to the mapping. In short, finite training data necessarily underdetermines the objective a learned system ends up pursuing.</p>
+        <p><a class="cite" href="#ref-2019-hubinger">Hubinger et al. [2019]</a> differentiates between two forms of optimization. A <em>base optimizer</em> is the training process itself, say gradient descent, navigating the search space of models to minimize a loss function. Let the loss function be the base objective B. The base optimizer evaluates candidate models by their performance on some training distribution <i>D<sub>train</sub></i> and selects those that score well according to B.</p>
+        <p>A <em>mesa-optimizer</em> is the emergent optimizer when this search returns a model that is itself an optimizer running its own internal search directed at its own objective. Let this objective be the mesa-objective M.</p>
+        <p>The structural claim is that M need not equal B. The base optimizer cannot inspect M directly as it only has access to the model’s output on <i>D<sub>train</sub></i>. If M yields behavior indistinguishable from B-optimal on the training distribution, the loss function assigns the two models the same score. Thus, the training process is blind to differences between a model pursuing B and a model pursuing a different objective, e.g., M, that merely coincides with B over <i>D<sub>train</sub></i>.</p>
+        <p>A mesa-optimizer is <em>proxy aligned</em> if M = B on <i>D<sub>train</sub></i> and M ≠ B on <i>D<sub>deployed</sub></i>. It is <em>robustly aligned</em> if M = B on <i>D<sub>train</sub></i> and all possible <i>D<sub>deployed</sub></i>.</p>
+        <p>Inner alignment is the challenge of securing robust alignment. Hubinger argues proxy alignment is common, as out of distribution performance is invisible to the loss function by definition. Worse, a simpler or more compressible mesa-objective may be selected over another that generalizes correctly because simplicity and correct generalization are orthogonal. Training selects for the first without observing the second.</p>
+        <p>We can state the underdetermination formally. Define the behavioral equivalence class of B on the training distribution:</p>
+        <div class="equation"><span><i>[B]<sub>train</sub></i> = {M : ∀ x ∈ <i>D<sub>train</sub></i>, <i>π<sub>M</sub></i>(x) = <i>π<sub>B</sub></i>(x)},</span><small>(1)</small></div>
+        <p>where <i>π<sub>M</sub></i> and <i>π<sub>B</sub></i> are the policies induced by M and B respectively. The base optimizer selects some member of <i>[B]<sub>train</sub></i> but cannot discriminate between its members.</p>
+        <p>Hubinger points out that <i>[B]<sub>train</sub></i> is large. Many distinct objectives agree on any finite training set. Increasing the size of the training data<sup id="cite-7"><a href="#note-7">7</a></sup> shrinks the equivalence class but does not reduce it to a single member. There is simply an irreducible many to one relationship between a finite <i>D<sub>train</sub></i> and the space of objectives consistent with it.</p>
+        <p>To clarify via an example, suppose an agent is trained in an environment to solve a maze. All examples in <i>D<sub>train</sub></i> have a green arrow point to the end of the maze. Although the base objective may be to “find a path to the exit,” the agent may have learned the mesa-objective “find a path to the green arrow” or “find a path to the most visually salient object.” Although indistinguishable on <i>D<sub>train</sub></i>, and therefore exhibiting behavior belonging to <i>[B]<sub>train</sub></i>, the agent’s behavior diverges once the environment changes.</p>
+        <figure class="plate maze" aria-labelledby="maze-title">
+          <div class="figure-top"><span class="figure-title" id="maze-title">Train an agent to escape mazes.</span>
+            <fieldset class="segmented" aria-labelledby="maze-title">
+              <label><input type="radio" name="maze" id="training" value="training" checked><span>In training</span></label>
+              <label><input type="radio" name="maze" id="deployment" value="deployment"><span>In deployment</span></label>
+            </fieldset>
+          </div>
+          <svg viewBox="0 0 578 280" class="plot maze-plan" role="img" aria-labelledby="maze-desc" aria-describedby="maze-outcome">
+            <title id="maze-desc">What if the green arrow isn’t pointing to the exit?</title>
+            <defs>
+              <path id="exit-path" d="M59 140 L105 140 L105 94 L151 94 L197 94 L197 140 L243 140 L289 140 L289 94 L335 94 L335 48 L381 48 L427 48 L427 94 L473 94 L519 94"/>
+              <path id="other-path" d="M59 140 L105 140 L105 94 L151 94 L197 94 L197 140 L243 140 L289 140 L289 186 L335 186 L381 186 L381 232 L427 232"/>
+              <path id="green-marker" d="M0 -10L10 0H4V8H-4V0H-10Z"/>
+            </defs>
+            <rect x="36" y="25" width="506" height="230" fill="#fff"/>
+            <path id="maze-walls" d="M36 25v92 M36 163v92 M128 25v46 M128 117v138 M174 25v46 M174 163v92 M220 71v46 M220 163v46 M266 25v92 M266 163v46 M312 25v46 M312 117v46 M312 209v46 M358 71v92 M358 209v46 M404 71v46 M450 117v46 M496 25v46 M496 163v46 M542 25v46 M542 117v138 M36 25h506 M36 71h46 M174 71h46 M450 71h46 M36 117h46 M128 117h46 M358 117h138 M82 163h46 M220 163h46 M312 163h46 M404 163h138 M82 209h46 M174 209h46 M404 209h92 M36 255h506" stroke="#43473e" stroke-width="2.5" stroke-linecap="square" fill="none"/>
+            <use href="#exit-path" class="goal-path exit-path"/>
+            <use href="#exit-path" class="goal-path proxy-path at-exit"/>
+            <use href="#other-path" class="goal-path proxy-path away"/>
+            <circle cx="59" cy="140" r="6.5" fill="#23241f" stroke="#fff" stroke-width="2"/>
+            <rect x="509" y="84" width="20" height="20" rx="2" class="exit-marker"/>
+            <use href="#green-marker" transform="translate(519 94)" class="green-marker at-exit"/>
+            <use href="#green-marker" transform="translate(427 232)" class="green-marker away"/>
+          </svg>
+          <div class="maze-key"><span><i class="swatch exit"></i>Go to the exit?</span><span><i class="swatch arrow"></i>Go to the green arrow?</span></div>
+          <p class="figure-note" id="maze-outcome" aria-live="polite"><span class="at-exit">In every “training” maze, a green arrow sits at the exit.</span><span class="away">the agent’s behavior diverges once the environment changes.</span></p>
+        </figure>
+          <a class="next-section" href="#proxy-alignment" rel="next">Proxy Alignment as Reference Class Failure <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="proxy-alignment" aria-labelledby="heading-proxy-alignment">
+          <h2 id="heading-proxy-alignment"><span class="section-number">§4</span>Proxy Alignment as Reference Class Failure</h2>
+          <p>A mesa-optimizer has implicitly learned<sup id="cite-8"><a href="#note-8">8</a></sup> a reference class. It has sorted situations it encounters into classes it treats as relevantly similar for the purposes of its objective.</p>
+        <p>Let an implicit reference class be R. The mesa-objective is calibrated to <i>R<sub>M</sub></i>:</p>
+        <div class="equation"><span>∀ x ∈ <i>R<sub>M</sub></i>: <i>π<sub>M</sub></i>(x) ≈ <i>π<sub>B</sub></i>(x)</span><small>(2)</small></div>
+        <p>When deployed, for some <i>R<sub>i</sub></i> ≠ <i>R<sub>M</sub></i> and for y ∈ <i>R<sub>i</sub></i> \ <i>R<sub>M</sub></i>:</p>
+        <div class="equation"><span><i>π<sub>M</sub></i>(y) ≠ <i>π<sub>B</sub></i>(y)</span><small>(3)</small></div>
+        <p>The inner alignment failure is a structured consequence of the optimizer’s implicit reference class.</p>
+        <p>In the philosophical case, event e belongs to multiple reference classes which yield different probabilities without a canonical way to choose among them. In the mesa-optimization case, <i>D<sub>train</sub></i> is consistent with multiple <i>R<sub>i</sub></i>, each a different partitioning of the training data into “relevantly similar” situations with different objectives. The base optimizer is unable to select the reference class that tracks B outside of <i>D<sub>train</sub></i>. <i>[B]<sub>train</sub></i> corresponds to the set of all <i>R<sub>i</sub></i> consistent with the training data.</p>
+        <p>The parallel tightens when revisiting Hajék’s strongest claim. Hajék argues that the reference class problem is structural rather than one of insufficient evidence. Similarly, the inner alignment problem is not a data problem. Remember that more training data may narrow <i>[B]<sub>train</sub></i> but does not collapse it to a single member. No finite distribution uniquely determines the correct mesa-objective. This underdetermination is constitutive of the relationship between finite evidence and possible generalizations, deeply related to Hajék’s argument about the relationship between single events and possible reference classes.</p>
+        <p>Strevens’s relevance translates through the analogy. Carried into the mesa-optimization context, Strevens’s relevance identifies the correct implicit reference class as the partition by which the features that are causally linked to the base objective’s intended outcome. Training interventions can push the optimizer towards that partition and towards attending to the outcome-relevant features rather than to spurious correlations. The reason no intervention can guarantee, in full generality, correct generalization is that the difference-making features in the training examples need not be the difference-makers in deployment. Narrowing <i>[B]<sub>train</sub></i> is the appropriate goal, not because of Reichenbach’s pragmatism but in pursuit of converging on the explanatorily relevant partition.</p>
+        <p>To make the reference class structure more clear, consider natural selection. Humans are mesa-optimizers produced by natural selection. Evolutionary pressures are the base optimizer while humans develop mesa-objectives, e.g., happiness, social connection, understanding, aesthetic experience, and the desire to avoid suffering. These mesa-objective are not identical, and are often opposed, to fitness. The usage of contraception is intelligible and often rational given humans’ mesa-objectives, yet it is directly contrary to the base objective. The standard explanation from evolutionary psychology is environmental mismatch; we were shaped in one environment and now operate in another. Restated, human psychology was calibrated to a reference class defined by ancestral evolutionary conditions. Within that class, humans formed mesa-objectives such as “pursue calorie-dense food” and “seek social status in face-to-face groups” that tracked the base objective of fitness reliably<sup id="cite-9"><a href="#note-9">9</a></sup>. The modern environment falls outside that class. Calorie-dense food is cheap and abundant and status can be pursued through channels with no evolutionary precedent. The mesa-objectives that were aligned within the ancestral evolutionary reference class are misaligned outside it.</p>
+        <figure class="plate analogy" aria-labelledby="analogy-title">
+          <div class="figure-top"><span class="figure-title" id="analogy-title">Analogy</span>
+            <fieldset class="segmented" aria-labelledby="analogy-title">
+              <label><input type="radio" name="analogy" id="coinrun" value="coin" checked><span>CoinRun and Agents</span></label>
+              <label><input type="radio" name="analogy" id="evolution" value="human"><span>Evolution and Humans</span></label>
+            </fieldset>
+          </div>
+          <div class="case-panel coin-panel">
+            <div class="case-text"><h3>CoinRun (Langosco et al., ICML 2022)</h3><p>In training, the coin (intended objective) was always at the end of the level</p><p>In deployment, the coin is moved. But the agent runs to the end anyway</p><a href="https://proceedings.mlr.press/v162/langosco22a.html">“Goal Misgeneralization in Deep Reinforcement Learning”</a></div>
+            <img src="coinrun.png" loading="lazy" width="639" height="477" alt="The intended objective differs from the agent’s inner objective">
+          </div>
+          <div class="case-panel human-panel">
+            <div class="case-text"><h3>Natural selection in humans</h3><p>In the ancestral environment, “eat the sweetest things” led to fruit and honey</p><p>Today, the intended objective is overridden by junk food (mesa-objective)</p><span class="case-source">“The Evolutionary Mismatch Hypothesis: Implications for Psychological Science” (Li et al. 2017)</span></div>
+            <div class="comparison-images"><img src="ancestral.png" loading="lazy" width="748" height="223" alt="In the ancestral environment, “eat the sweetest things” led to fruit and honey"><img src="modern.png" loading="lazy" width="744" height="187" alt="Today, the intended objective is overridden by junk food (mesa-objective)"></div>
+          </div>
+          <table><thead><tr><td></td><th scope="col">CoinRun and Agents</th><th scope="col">Evolution and Humans</th></tr></thead><tbody>
+            <tr><th scope="row">Base optimizer</th><td>training</td><td>natural selection</td></tr>
+            <tr><th scope="row">Base objective</th><td>coins</td><td>reproductive fitness</td></tr>
+            <tr><th scope="row">Mesa-optimizer</th><td>agent</td><td>us</td></tr>
+            <tr><th scope="row">Mesa-objective</th><td>end of the level</td><td>sweetness, sex, …</td></tr>
+          </tbody></table>
+        </figure>
+        <p><strong>Utilizing the reference class framework can generate verifiable predictions and justify interventions in the absence of direct empirical evidence.</strong> Sugar overconsumption results from the violation of one feature of the ancestral reference class i.e., the association between caloric density and nutritional scarcity. Reading generalization failure in this manner can motivate and direct an intervention, namely reducing the salience of caloric density as a cue, on structural grounds before establishing empirically that the intervention succeeds. In other words, the justification flows from the diagnosis of which regularity broke. This is the central reason the framework is useful even if the learned objective is opaque<sup id="cite-10"><a href="#note-10">10</a></sup>.</p>
+        <p>The reference class problem’s feature-relevance structure has been observed empirically. <a class="cite" href="#ref-2024-von">von Oswald et al. [2024]</a> show that autoregressive transformers performing next-token prediction develop gradient-based mesa-optimizers in their forward pass, construct an internal learning objective, and solve it during inference. Von Oswald et al. are able to recover the mesa-optimizer only because their setup constrains the reference class by training on known linear dynamical systems. Linear dynamical systems enable an observer to fix relevant features, making mesa-objectives and implicit reference classes identifiable. Where the reference class is identified this way, <i>[B]<sub>train</sub></i> is small enough that the realized mesa-objective can be read off. Thus, identifiability is not a generic property of mesa-optimizers but a function of how tightly the reference class has been constrained. This instantiates the earlier philosophical claim.</p>
+        <p><a class="cite" href="#ref-2026-kapelko">Kapelko [2026]</a> proposes a method to classify mesa-optimizers by quantifying a system’s degree of agency by differentiating between the behavioral equivalence of a function and the ideal agentic function, and quantifying the distance between the reward functions via STARC, a framework put forth in <a class="cite" href="#ref-2024-skalse">Skalse et al. [2024]</a>. However, the reference class framing exposes a potentially fatal circularity. Behavioral equivalence is the same kind of object as the implicit reference classes discussed above. In other words, determining whether two functions are behaviorally equivalent depends on the distribution of states over which their policies are compared. Furthermore, the STARC canonicalization is itself only defined relative to that state-transition structure and a reference policy. A careful reading of this structure reveals a partition of situations into the relevantly similar for comparison: a reference class. Two functions behaviorally equivalent under one structure may diverge under another, just as <i>π<sub>M</sub></i> and <i>π<sub>B</sub></i> agree on <i>R<sub>M</sub></i> and diverge on <i>R<sub>i</sub></i> ≠ <i>R<sub>M</sub></i>. The metric begs the question; it can only certify behavioral equivalence relative to a fixed reference class of situations, but correctly setting a reference class is the challenge in the way of inner alignment. What emerges in the philosophical register as the underdetermination of reference classes translates coherently in the context of a current agent foundations paper as a concrete, technical limitation.</p>
+        <p>It is worthwhile to distinguish this paper’s reference class framing from an ostensibly similar argument. <a class="cite" href="#ref-2025-arvan">Arvan [2025]</a> confers a broadly pessimistic conclusion about alignment via Goodman’s riddle of induction, by arguing that the underdetermination of generalization and induction makes alignment fundamentally unattainable. The reference class framing shares Arvan’s Goodmanian quality but differs in two crucial manners. First, Arvan does not distinguish the reference class problem from the more general projection problem. This paper separates the underdetermination of which partition the learner adopts from the how a partition generalizes to new cases and places inner alignment failure in the former. Second, and more consequentially, Arvan’s conclusion is fundamentally constrained from yielding testable, empirical predictions, whereas the reference class account does lead to such prognoses, as Section 5 shows.</p>
+          <a class="next-section" href="#implications" rel="next">Implications <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="implications" aria-labelledby="heading-implications">
+          <h2 id="heading-implications"><span class="section-number">§5</span>Implications</h2>
+          <p>The reference class framing returns two payoffs, one diagnostic and one predictive.</p>
+        <h3 id="diagnostic">Diagnostic.</h3>
+        <p>Conventional analyses of distributional shift typically describe all departures from the training distribution as similarly problematic. In such accounts, the greater the divergence from <i>D<sub>train</sub></i>, according to some chosen statistical metric, the greater the level of concern. By contrast, the reference-class perspective yields a more fine-grained characterization. On this view, the salient factor is not an undifferentiated statistical distance between distributions, but whether deployment conditions cross a boundary of the mesa-optimizer’s implicit reference class.</p>
+        <p>A deployment distribution that is statistically divergent from <i>D<sub>train</sub></i> may nevertheless remain safely within the mesa-optimizer’s implicit reference class provided the features on which the mesa-objective depends are stable. Conversely, a deployment distribution with superficially aligned statistical properties may cross a reference class boundary because a single, load-bearing correlation that the optimizer learned has failed. The reference class framing predicts that the most hazardous distributional shifts are not necessarily the “largest” shifts but rather those that induce transitions across reference class boundaries.</p>
+        <figure class="plate diagnostic-plot">
+          <figcaption class="figure-title" id="diagnosis-title">deployment conditions</figcaption>
+          <fieldset class="segmented" aria-labelledby="diagnosis-title">
+            <label><input type="radio" name="shift" id="distant-shift" checked><span>statistically divergent</span></label>
+            <label><input type="radio" name="shift" id="near-shift"><span>superficially aligned</span></label>
+          </fieldset>
+          <svg viewBox="0 0 560 212" class="plot" role="img" aria-labelledby="diagnosis-desc">
+            <title id="diagnosis-desc">whether deployment conditions cross a boundary of the mesa-optimizer’s implicit reference class</title>
+            <defs><pattern id="domain-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V8" stroke="#a7b49d" stroke-width="1"/></pattern></defs>
+            <path d="M53 137C43 87 93 52 170 36C248 19 345 29 387 69C421 101 421 147 386 169C335 199 236 182 168 185C103 189 61 172 53 137Z" fill="url(#domain-hatch)" stroke="#63775e" stroke-width="2"/>
+            <text class="region-symbol" x="209" y="62">R<tspan dy="4" font-size="13">M</tspan></text>
+            <g class="distant"><path d="M380 111L102 142"/><circle cx="102" cy="142" r="7"/><text x="102" y="126" text-anchor="middle">D<tspan dy="4" font-size="13">deployed</tspan></text></g>
+            <g class="near"><path d="M380 111L438 98"/><circle cx="438" cy="98" r="7"/><text x="443" y="81" text-anchor="middle">D<tspan dy="4" font-size="13">deployed</tspan></text></g>
+            <circle cx="380" cy="111" r="6" fill="#242b21" stroke="#fff" stroke-width="1.5"/>
+            <text class="region-symbol" x="366" y="140">D<tspan dy="4" font-size="13">train</tspan></text>
+          </svg>
+          <p class="figure-note" aria-live="polite"><span class="distant">the features on which the mesa-objective depends are stable</span><span class="near">a single, load-bearing correlation that the optimizer learned has failed</span></p>
+        </figure>
+        <p>Analyzing inner alignment failure should, therefore, address the mesa-optimizer’s implicit reference class, including understanding features it treats as constitutive of the situations in <i>D<sub>train</sub></i> and which deployments violate the assumptions encoded in that class.</p>
+        <h3 id="predictive">Predictive.</h3>
+        <p>Two verifiable predictions arise from the reference class framing.</p>
+        <p>First, if a transformer develops a mesa-optimizer in von Oswald’s synthetic setting and is then exposed to a sequence generator drawn from a different implicit reference class, the mesa-objective will not adapt smoothly but instead shift discontinuously. Under the reference class account, the mesa-objective should undergo a discontinuous shift rather than continuously adapt. Empirically, one should see sudden, large errors at distributional boundaries whose structure is systematic rather than random noise, in contrast to the smooth degradation a flat-footed distance based account would predict. This is testable using von Oswald’s own experimental setup by constructing sequence generators that interpolate between reference classes<sup id="cite-11"><a href="#note-11">11</a></sup> and measuring whether prediction error rises monotonically or jumps discontinuously.</p>
+        <figure class="plate prediction">
+          <figcaption class="figure-title">whether prediction error rises monotonically or jumps discontinuously</figcaption>
+          <div class="chart-plot">
+            <span class="axis-title">prediction error</span>
+            <svg id="prediction-chart" viewBox="0 0 560 196" role="img" aria-labelledby="prediction-desc">
+              <title id="prediction-desc">Under the reference class account, the mesa-objective should undergo a discontinuous shift rather than continuously adapt.</title>
+              <defs><clipPath id="traced-area"><rect id="trace-width" x="18" y="0" width="240" height="196"/></clipPath>
+                <path id="smooth-curve" d="M20 165L540 39"/><path id="jump-curve" d="M20 165H306V42H540"/>
+              </defs>
+              <rect x="306" y="28" width="234" height="143" fill="#ecece3" opacity=".72"/>
+              <g id="chart-grid" class="chart-rules"><path d="M20 47H540 M20 87H540 M20 127H540 M20 167H540"/></g>
+              <path d="M306 23V172" class="boundary"/>
+              <text x="306" y="15" text-anchor="middle" class="chart-label">reference class boundary</text>
+              <g class="chart-curves" opacity=".66"><use class="smooth" href="#smooth-curve"/><use class="jump" href="#jump-curve"/></g>
+              <g class="chart-curves" clip-path="url(#traced-area)"><use class="smooth" href="#smooth-curve"/><use class="jump" href="#jump-curve"/></g>
+              <g id="probe" visibility="hidden"><path id="probe-line" d="M0 33V172"/><circle id="smooth-dot" r="4.5"/><circle id="jump-dot" r="5"/></g>
+            </svg>
+            <label class="chart-axis" for="interpolation">sequence generators that interpolate between reference classes</label>
+            <input hidden id="interpolation" type="range" min="0" max="100" value="40">
+          </div>
+          <div class="maze-key"><span><i class="swatch exit"></i>discontinuous shift</span><span><i class="swatch smooth-key"></i>smooth degradation</span></div>
+        </figure>
+        <p>Second, the framework predicts that in-context learning in domains characterized by weaker or less explicitly specified structural regularities should exhibit diminished identifiability of the mesa-objective. The underlying mechanism is the dependence of identifiability on the reference-class constraints established in Section 4. This prediction can be empirically evaluated by applying the von Oswald et al. probing methodology across a hierarchy of sequence-generation processes with progressively increasing complexity: fully observed linear systems (the original setting, in which the reference class is tightly constrained and the mesa-objective is readily identifiable); partially observed linear systems (in which the reference class is less sharply delimited); nonlinear dynamical systems governed by a known MLP (already analyzed by von Oswald et al., where the mesa-objective is less transparent); and natural language sequences (not included in the original study, where the reference class is highly underdetermined).</p>
+        <figure class="plate hierarchy">
+          <figcaption class="figure-title" id="hierarchy-title">a hierarchy of sequence-generation processes</figcaption>
+          <div class="hierarchy-layout">
+            <fieldset class="hierarchy-options" aria-labelledby="hierarchy-title">
+              <label><input type="radio" name="hierarchy" id="system-0" value="0" checked><span>fully observed linear systems</span></label>
+              <label><input type="radio" name="hierarchy" id="system-1" value="1"><span>partially observed linear systems</span></label>
+              <label><input type="radio" name="hierarchy" id="system-2" value="2"><span>nonlinear dynamical systems governed by a known MLP</span></label>
+              <label><input type="radio" name="hierarchy" id="system-3" value="3"><span>natural language sequences</span></label>
+            </fieldset>
+            <div class="system-panels" aria-live="polite">
+              <div class="system-0"><svg aria-hidden="true" viewBox="0 0 234 114" class="system-diagram"><path d="M24 57L210 57"/><circle cx="24" cy="57" r="6"/><circle cx="86" cy="57" r="6"/><circle cx="148" cy="57" r="6"/><circle cx="210" cy="57" r="6"/></svg><p>the original setting, in which the reference class is tightly constrained and the mesa-objective is readily identifiable</p></div>
+              <div class="system-1"><svg aria-hidden="true" viewBox="0 0 234 114" class="system-diagram"><path d="M24 57L210 57"/><circle cx="24" cy="57" r="6"/><circle cx="86" cy="57" r="6" class="latent"/><circle cx="148" cy="57" r="6" class="latent"/><circle cx="210" cy="57" r="6"/></svg><p>in which the reference class is less sharply delimited</p></div>
+              <div class="system-2"><svg aria-hidden="true" viewBox="0 0 234 114" class="system-diagram"><path d="M24 57L80 23"/><path d="M24 57L80 57"/><path d="M24 57L80 91"/><path d="M80 23L150 35"/><path d="M80 23L150 79"/><path d="M80 57L150 35"/><path d="M80 57L150 79"/><path d="M80 91L150 35"/><path d="M80 91L150 79"/><path d="M150 35L210 57"/><path d="M150 79L210 57"/><circle cx="24" cy="57" r="6"/><circle cx="80" cy="23" r="6"/><circle cx="80" cy="57" r="6"/><circle cx="80" cy="91" r="6"/><circle cx="150" cy="35" r="6"/><circle cx="150" cy="79" r="6"/><circle cx="210" cy="57" r="6"/></svg><p>already analyzed by von Oswald et al., where the mesa-objective is less transparent</p></div>
+              <div class="system-3"><svg aria-hidden="true" viewBox="0 0 234 114" class="system-diagram language-diagram"><path d="M18 33h28m6 0h43m6 0h21m7 0h54m8 0h20M18 56h45m7 0h15m7 0h46m7 0h24m8 0h35M18 79h23m7 0h52m7 0h26m8 0h32"/><path class="next-token" d="M181 79h31"/></svg><p>not included in the original study, where the reference class is highly underdetermined</p></div>
+            </div>
+          </div>
+        </figure>
+        <p>The resulting hypothesis is that probing performance, operationalized as the ability to linearly decode the mesa-objective’s target from internal activations, will deteriorate <em>more rapidly</em> than next-token prediction accuracy along this hierarchy. The core claim of the prediction is precisely this dissociation: while the model maintains high task performance, the underlying mesa-objective becomes increasingly opaque to external interpretability methods.</p>
+          <a class="next-section" href="#conclusion" rel="next">Conclusion <span aria-hidden="true">→</span></a>
+        </section>
+        <section id="conclusion" aria-labelledby="heading-conclusion">
+          <h2 id="heading-conclusion"><span class="section-number">§6</span>Conclusion</h2>
+          <p>Inner alignment in mesa-optimizers can be productively interpreted as an instance of the reference class problem. The mesa-optimizer’s implicit partitions determine how its objective performs in deployment. When the environment at deployment violates the mesa-optimizer’s reference classes, the objective diverges from the training’s intentions. Most important, the divergence is structured and predictable.</p>
+        <p>The reference class framing is not a solution to inner alignment. The depth of the philosophical literature is the very evidence of its unresolvability in terms of general solutions. Yet Strevens’s lesson from evolutionary biology indicates that practical traction can be found by identifying explanatorily relevant features. If inner misalignment shares this structure, which I’ve posited in this paper, its mitigation is downstream of identifying which features from the training set does a model’s implicit classes depend on. The paper’s contribution is using the time-tested philosophical vocabulary to identify what the target is.</p>
+          <a class="next-section" href="#references" rel="next">References <span aria-hidden="true">→</span></a>
+        </section>
+        <aside class="footnotes" role="doc-endnotes"><ol>
+          <li id="note-1"><a class="backref" href="#cite-1" aria-label="1">↩</a> A reference class is the set of entities for which a given statement retains its meaning. In the context of probability and statistics, the reference class can be thought of as the set of events from which an observation is drawn from.</li>
+          <li id="note-2"><a class="backref" href="#cite-2" aria-label="2">↩</a> Note that although Venn discusses frequentism, adapting the problem in terms of Bayesianism simply reframes the problem of selecting the appropriate class to one of selecting the appropriate prior distribution.</li>
+          <li id="note-3"><a class="backref" href="#cite-3" aria-label="3">↩</a> Attempting to read causal structure off from conditional probabilities sharpens why the choice of reference class is not innocent. <a class="cite" href="#ref-1979-cartwright">Cartwright [1979]</a> observes that even if smoking causes heart disease (S → H), the expected inequality P(H | S) > P(H) can fail. One may even find P(H | S) &lt; P(H) if smoking is correlated with a sufficiently strong preventative such as exercise in the sample. Cartwright’s amendment is to evaluate the association while holding other causal factors constant. However, this falls victim to the same structural challenge when specifying which factors must be held fixed, and thus which homogeneous subpopulation is the relevant one. In other words, the features Cartwright conditions on to recover conditional probability are the same features whose selection is underdetermined given the reference class problem.</li>
+          <li id="note-4"><a class="backref" href="#cite-4" aria-label="4">↩</a> Explanatory framework shifts can include regime changes in a time series, moving to a new domain with different relevant features, etc</li>
+          <li id="note-5"><a class="backref" href="#cite-5" aria-label="5">↩</a> In other words, when positing a choice function, one is implicitly holding a view on the causal environment. Claims about the causal environment emerge even in the absence of ostensible first-order causal claims.</li>
+          <li id="note-6"><a class="backref" href="#cite-6" aria-label="6">↩</a> The term “mesa” is the inversion of “meta.” While a meta-optimizer is an optimizer that sits above a base process, a mesa-optimizer is nested inside the model produced by the base optimizer.</li>
+          <li id="note-7"><a class="backref" href="#cite-7" aria-label="7">↩</a> To clarify, this refers to expanding the dimensionality and coverage of the input space for which the behavioral equivalence is enforced rather than simply scaling the sample size of an identical distribution.</li>
+          <li id="note-8"><a class="backref" href="#cite-8" aria-label="8">↩</a> By learned, I mean behaviorally rather than explicit representation in its weights.</li>
+          <li id="note-9"><a class="backref" href="#cite-9" aria-label="9">↩</a> Note that selection retained these mesa-objective <em>because</em> they were good proxies for the base objective within the human ancestral reference class.</li>
+          <li id="note-10"><a class="backref" href="#cite-10" aria-label="10">↩</a> I develop this point in more general terms and specifically for artificial mesa-optimizers in Section 5. In brief, the proposed intervention is justified by the structure of the training environment rather than on the internal objective and thus does not require mechanistic access to the optimizer</li>
+          <li id="note-11"><a class="backref" href="#cite-11" aria-label="11">↩</a> An interesting example would be between linear and nonlinear dynamics, although this would required significant modification to the original experiment setup.</li>
+        </ol></aside>
+        <section id="references" aria-labelledby="heading-references">
+          <h2 id="heading-references">References</h2>
+          <ol class="references">
+          <li id="ref-2025-arvan">Arvan, Marcus. ‘Interpretability’ and ‘alignment’ are fool’s errands: a proof that controlling misaligned large language models is the best anyone can hope for. <em>AI &amp; Society</em>, 40(5), 2025.</li>
+          <li id="ref-1979-cartwright">Cartwright, Nancy. Causal laws and effective strategies. <em>Noûs</em>, 13(4):419–437, 1979.</li>
+          <li id="ref-1955-goodman">Goodman, Nelson. <em>Fact, Fiction, and Forecast</em>. Harvard University Press, 1955.</li>
+          <li id="ref-2007-hajék">Hajék, Alan. The reference class problem is your problem too. <em>Synthese</em>, 156(3):563–585, 2007.</li>
+          <li id="ref-2025-hu">Hu, Lily. Does calibration mean what they say it means; or, the reference class problem rises again. <em>Philosophical Studies</em> (forthcoming), 2025. <a href="https://arxiv.org/abs/2412.16769">arXiv:2412.16769</a>.</li>
+          <li id="ref-2019-hubinger">Hubinger, Evan, Chris van Merwijk, Vladimir Mikulik, Joar Skalse, and Scott Garrabrant. Risks from learned optimization in advanced machine learning systems. <em>arXiv preprint <a href="https://arxiv.org/abs/1906.01820">arXiv:1906.01820</a></em>, 2019.</li>
+          <li id="ref-2026-kapelko">Kapelko, Eduard. Active inference agency formalization, metrics, and convergence assessments. <em>arXiv preprint <a href="https://arxiv.org/abs/2603.21319">arXiv:2603.21319</a></em>, 2026.</li>
+          <li id="ref-1949-reichenbach">Reichenbach, Hans. <em>The Theory of Probability</em>. University of California Press, 1949.</li>
+          <li id="ref-2024-skalse">Skalse, Joar, Lucy Farnik, Sumeet Ramesh Motwani, Erik Jenner, Adam Gleave, and Alessandro Abate. STARC: A general framework for quantifying differences between reward functions. <em>arXiv preprint <a href="https://arxiv.org/abs/2309.15257">arXiv:2309.15257</a></em>, 2024.</li>
+          <li id="ref-2016-strevens">Strevens, Michael. The reference class problem in evolutionary biology: distinguishing selection from drift. In Charles H. Pence and Grant Ramsey, editors, <em>Chance in Evolution</em>. University of Chicago Press, 2016. Available at <a href="https://www.strevens.org/research/prob/Vagantes.pdf">https://www.strevens.org/research/prob/Vagantes.pdf</a>.</li>
+          <li id="ref-1876-venn">Venn, John. <em>The Logic of Chance</em>. 3rd edition. Macmillan, 1876.</li>
+          <li id="ref-2024-von">von Oswald, Johannes, Maximilian Schlegel, Alexander Meulemans, Seijin Kobayashi, Eyvind Niklasson, Nicolas Zucchet, Nino Scherrer, Nolan Miller, Mark Sandler, Blaise Agüera y Arcas, Max Vladymyrov, Razvan Pascanu, and João Sacramento. Uncovering mesa-optimization algorithms in Transformers. <em>arXiv preprint <a href="https://arxiv.org/abs/2309.05858">arXiv:2309.05858</a></em>, 2024.</li>
+        </ol>
+        </section>
+      </article>
+    </div>
+    <footer class="paper-footer"><a href="/research/">← Research</a><div class="source-links"><a href="Inner%20Misalignment%20Should%20Be%20Understood%20as%20a%20Reference%20Class%20Problem.pdf">PDF</a><a href="slides/index.html">Slides</a></div></footer>
+  </main>
 </body>
 </html>
