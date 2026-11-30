@@ -1,5 +1,5 @@
-import {buildScore, stateAt} from './score.js';
-import {FrameBank} from './frames.js';
+import {buildScore, stateAt} from './score.js?v=2';
+import {FrameBank} from './frames.js?v=2';
 
 const $ = id => document.getElementById(id);
 const theater = $('theater');
@@ -11,7 +11,7 @@ const still = $('still');
 still.checked = motion.matches;
 let userChoseMotion = false;
 let cues, subjects, score, bank, phase = 'start', wake;
-let raf = 0, prepared = -1, lastDraw = '', controlTimer, startAt = 0;
+let raf = 0, prepared = -1, lastDraw = '', controlTimer, startAt = 0, entryAt = 0;
 let canStart = false, starting = false, mediaFailed = false;
 
 function setPhase(value) {
@@ -113,7 +113,7 @@ function tick() {
   const state = stateAt(score, phase === 'start' ? startAt : audio.currentTime);
   prepare(state.index);
   if (phase === 'start') {
-    canStart = Boolean(bank.get(state.key));
+    canStart = Boolean(bank.get(state.key) && (state.mix === 1 || bank.get(state.previous)));
     $('play').disabled = starting || !canStart;
     if (!starting && !mediaFailed) {
       const message = canStart ? '' : bank.failed(state.key) ? 'Reconnecting…' : 'Loading…';
@@ -139,6 +139,10 @@ function selectEdition() {
   score = buildScore(cues, subjects, still.checked);
   prepared = -1;
   lastDraw = '';
+  if (phase === 'start') {
+    canStart = false;
+    $('play').disabled = true;
+  }
   queue();
 }
 
@@ -159,7 +163,7 @@ function play(fromGate = false) {
   starting = true;
   if (mediaFailed) { mediaFailed = false; audio.load(); }
   if (fromGate || phase === 'replay') {
-    if (phase === 'replay') startAt = cues.excerpt_start ?? 0;
+    if (phase === 'replay') startAt = entryAt;
     if (audio.currentTime !== startAt) audio.currentTime = startAt;
     $('play').disabled = true;
     $('status').textContent = 'Starting…';
@@ -241,14 +245,31 @@ async function json(path) {
   return response.json();
 }
 
+function linkedEntry() {
+  const fragment = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
+  const linkedTime = fragment ? Number(fragment[1]) : NaN;
+  return linkedTime >= 0 && linkedTime < cues.end ? linkedTime : (cues.excerpt_start ?? 0);
+}
+
+window.addEventListener('hashchange', () => {
+  if (!bank) return;
+  entryAt = startAt = linkedEntry();
+  audio.pause();
+  setPhase('start');
+  canStart = false;
+  $('play').disabled = true;
+  queue();
+});
+
 async function initialize() {
-  const data = await Promise.all(['cues.json', 'subjects.json', 'manifest.json'].map(json));
+  const data = await Promise.all(['cues.json', 'subjects.json?v=2', 'manifest.json?v=2'].map(json));
   const manifest = data[2];
   if (data[1].some((s, i) => manifest.subjects[i]?.slug !== s.slug)) {
     throw new Error('Frame manifest and subject score disagree.');
   }
   [cues, subjects] = data;
-  startAt = cues.excerpt_start ?? 0;
+  entryAt = linkedEntry();
+  startAt = entryAt;
   if (!Number.isFinite(startAt) || startAt < 0 || startAt >= cues.end) throw new Error('Invalid excerpt start.');
   selectEdition();
   const rasterHeight = Math.min(innerWidth, innerHeight) * (devicePixelRatio || 1);

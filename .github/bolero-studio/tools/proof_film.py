@@ -3,6 +3,7 @@
 import argparse
 import functools
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -44,12 +45,19 @@ def frame_paths(site, height):
         paths = {f"{i}/{j}": site / frame[str(height)]["path"]
                  for i, subject in enumerate(manifest["subjects"])
                  for j, frame in enumerate(subject["frames"])}
+        for i, subject in enumerate(manifest["subjects"]):
+            for style, variants in subject.get("variants", {}).items():
+                for number, frame in enumerate(variants, 1):
+                    paths[f"{i}/{style}/{number}"] = site / frame[str(height)]["path"]
         paths["final"] = site / manifest["final"][str(height)]["path"]
         return paths
     directory = site / "frames" / str(height)
     paths = {"final": directory / "final-noise.webp"}
     for image in directory.glob("[0-9][0-9]-*/[0-9][0-9]-*.webp"):
         key = f"{int(image.parent.name[:2]) - 1}/{int(image.name[:2]) - 1}"
+        variant = re.search(r"-v(\d+)$", image.stem)
+        if variant:
+            key += "/" + variant.group(1)
         paths[key] = image
     return paths
 

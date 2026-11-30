@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from treatments import LANCZOS, Plate, STYLES, diffusion, render
+from treatments import LANCZOS, Plate, STYLES, frozen_noise, render
 
 STUDIO = Path(__file__).resolve().parent
 SITE = STUDIO.parents[1] / "bolero"
@@ -21,6 +21,7 @@ WEIGHTS = np.array([.2126, .7152, .0722])
 SRGB = np.arange(256) / 255
 LINEAR = np.where(SRGB <= .04045, SRGB / 12.92, ((SRGB + .055) / 1.055) ** 2.4)
 PRINTS = {"woodcut", "engraving", "chrome", "dream"}
+SIGNALS = {"glitch", "noise"}
 
 
 def luminance_histogram(image):
@@ -109,14 +110,14 @@ def encode(image, quality, budget):
     return encode(softened, 42, budget)
 
 
-def write_edition(image, path, height, target, quality):
+def write_edition(image, path, height, target, quality, budget=None):
     if image.size != SIZES[height]:
         image = image.resize(SIZES[height], LANCZOS)
     base = image
     adjustment = target
     for _ in range(4):
         image = expose(base, adjustment)
-        data = encode(image, quality, CAP[height])
+        data = encode(image, quality, budget or CAP[height])
         with Image.open(io.BytesIO(data)) as delivered:
             measured = luminance(delivered.convert("RGB"))
         if target * .955 <= measured <= target * 1.045:
@@ -128,6 +129,11 @@ def write_edition(image, path, height, target, quality):
     temp = path.with_suffix(".tmp")
     temp.write_bytes(data)
     temp.replace(path)
+
+
+def plate_path(output, height, slug, index, style, variant):
+    suffix = f"-v{variant}" if variant else ""
+    return output / "frames" / str(height) / slug / f"{index:02}-{style}{suffix}.webp"
 
 
 def subject(source, output, overrides):
@@ -143,16 +149,21 @@ def subject(source, output, overrides):
     target = luminance(image)
     for i, style in enumerate(STYLES, start=1):
         replacement = overrides / source.stem / (style + ".png")
-        if style in PRINTS and replacement.is_file():
-            with Image.open(replacement) as print_image:
-                art = register(print_image.convert("RGB"), image, str(replacement))
-        else:
-            rng = np.random.default_rng([1928, number, i])
-            art = render(plate, style, rng)
-        for height in SIZES:
-            path = output / "frames" / str(height) / source.stem / f"{i:02}-{style}.webp"
-            quality = (75 if height == 1080 else 70) - (7 if style in {"glitch", "noise"} else 0)
-            write_edition(art, path, height, target, quality)
+        for variant in range(3 if style in SIGNALS else 1):
+            if style in PRINTS and replacement.is_file():
+                with Image.open(replacement) as print_image:
+                    art = register(print_image.convert("RGB"), image, str(replacement))
+            else:
+                seed = [1928, number, i] + ([variant] if variant else [])
+                art = render(plate, style, np.random.default_rng(seed), subject=number, variant=variant)
+            for height in SIZES:
+                path = plate_path(output, height, source.stem, i, style, variant)
+                quality = 75 if height == 1080 else 70
+                # Give tightly spaced type and fine interference lines room in
+                # the encoder. The full edition still has a shared 60 MB limit.
+                detailed = style == "ascii" or style in SIGNALS
+                budget = int(CAP[height] * 1.6) if detailed else CAP[height]
+                write_edition(art, path, height, target, quality + 8 * detailed, budget)
     print(f"Printed {source.stem}", flush=True)
 
 
@@ -166,21 +177,26 @@ def metadata(output, path):
 def finish(sources, output):
     subjects, report = [], {style: {h: 0 for h in SIZES} for style in (*STYLES, "final")}
     for source in sources:
-        frames = []
+        frames, variants = [], {}
         for i, style in enumerate(STYLES, start=1):
-            versions = {}
-            for height in SIZES:
-                path = output / "frames" / str(height) / source.stem / f"{i:02}-{style}.webp"
-                info = metadata(output, path)
-                versions[height] = info
-                report[style][height] += info["bytes"]
-            frames.append(versions)
-        subjects.append({"slug": source.stem[3:], "frames": frames})
+            impressions = []
+            for variant in range(3 if style in SIGNALS else 1):
+                editions = {}
+                for height in SIZES:
+                    path = plate_path(output, height, source.stem, i, style, variant)
+                    info = metadata(output, path)
+                    editions[height] = info
+                    report[style][height] += info["bytes"]
+                impressions.append(editions)
+            frames.append(impressions[0])
+            if style in SIGNALS:
+                variants[str(i - 1)] = impressions[1:]
+        subjects.append({"slug": source.stem[3:], "frames": frames, "variants": variants})
 
     with Image.open(sources[-1]) as master:
         image = master.convert("RGB").resize(SIZES[1080], LANCZOS)
     rng = np.random.default_rng([1928, 0])
-    art = diffusion(Plate(image), rng, pure=True)
+    art = frozen_noise(image.size, rng)
     final = {}
     for height in SIZES:
         path = output / "frames" / str(height) / "final-noise.webp"
@@ -197,11 +213,11 @@ def finish(sources, output):
         raise ValueError("1080p edition exceeds its 60 MB budget")
 
     poster_subject = next(s for s in subjects if s["slug"] == "llull-volvelle")
-    poster_source = output / poster_subject["frames"][12][1080]["path"]
+    poster_source = output / poster_subject["frames"][13][1080]["path"]
     with Image.open(poster_source) as hero:
         hero = hero.convert("RGB").resize((1200, 675), LANCZOS)
         hero.crop((0, 22, 1200, 652)).save(output / "poster.jpg", quality=88, optimize=True)
-    manifest = {"version": 1, "styles": STYLES, "sizes": list(SIZES), "subjects": subjects, "final": final}
+    manifest = {"version": 2, "styles": STYLES, "sizes": list(SIZES), "subjects": subjects, "final": final}
     temp = output / "manifest.tmp"
     temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(output / "manifest.json")

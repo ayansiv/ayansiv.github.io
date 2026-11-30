@@ -39,8 +39,26 @@ try {
   await page.locator('#replay').tap();
   await phase('playing');
   assert(await page.locator('audio').evaluate(a => a.currentTime < 2 && !a.paused));
+  const signalFiles = [];
+  page.on('response', r => {
+    if (r.ok() && /-v[12]\.webp/.test(r.url())) signalFiles.push(r.url());
+  });
+  const entry = await page.evaluate(async () => {
+    const {buildScore} = await import('./score.js?v=2');
+    const data = await Promise.all(['cues.json', 'subjects.json?v=2'].map(async path => (await fetch(path)).json()));
+    const signal = buildScore(...data).events.find(e => e.key.endsWith('/13/1'));
+    return Number((signal.at + signal.fade + 0.01).toFixed(3));
+  });
+  await page.evaluate(t => { location.hash = 't=' + t; }, entry);
+  await phase('start');
+  await page.locator('#still').uncheck();
+  await page.locator('#play').tap();
+  await phase('playing');
+  const position = await page.locator('audio').evaluate(a => a.currentTime);
+  assert(position >= entry - 0.1 && position < entry + 2);
+  assert(signalFiles.length, 'An alternate signal plate was delivered');
   assert.deepEqual(errors, []);
-  console.log(engine + ' touch playback and silent-tail replay passed.');
+  console.log(engine + ' touch playback, silent-tail replay, linked entry and alternate plates passed.');
 } finally {
   await browser.close();
 }

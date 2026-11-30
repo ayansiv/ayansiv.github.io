@@ -8,6 +8,7 @@ from collections import defaultdict, deque
 from functools import lru_cache
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 from numba import get_num_threads, njit, prange, set_num_threads
@@ -130,6 +131,24 @@ def maximum_area(mask):
     return float(counts.max())/(width*height)
 
 
+@njit(parallel=True)
+def general_bounds(begin, end, table):
+    """Enclose each pixel's linear luminance over a complete sRGB tween."""
+    rows, cols, _ = begin.shape
+    lo = np.empty((rows, cols), dtype=np.float32)
+    hi = np.empty((rows, cols), dtype=np.float32)
+    for row in prange(rows):
+        for col in range(cols):
+            floor, ceiling = 0., 0.
+            for channel, weight in enumerate((.2126,.7152,.0722)):
+                first = begin[row,col,channel]
+                last = end[row,col,channel]
+                floor += weight * table[min(first,last)]
+                ceiling += weight * table[max(first,last)]
+            lo[row,col], hi[row,col] = floor, ceiling
+    return lo, hi
+
+
 def audit(site, height, view_width, view_height, still):
     cues = json.loads((site / "cues.json").read_text(encoding="utf-8"))
     events = score(site, still)["events"]
@@ -177,8 +196,13 @@ def audit(site, height, view_width, view_height, still):
         relevant = np.unpackbits(reach, count=extent[0]*extent[1]).view(bool).reshape(extent[:2])
         return transition(image(a), image(b), samples, LOOKUP, relevant)
 
+    @lru_cache(maxsize=8)
+    def luma_bounds(a, b):
+        return general_bounds(image(a), image(b), LOOKUP)
+
     active = deque()
     most_envelopes, max_area, max_area_at, reviews = 0, 0., 0., 0
+    max_general_area, general_peak_at, general_reviews = 0., 0., 0
     for start, fade, a, b in intervals:
         # Test the one-second window ending when each new tween enters it.
         # The set of intersected full tweens can only shrink until the next one.
@@ -188,6 +212,18 @@ def audit(site, height, view_width, view_height, still):
         travel, red = segment(a, b, samples)
         active.append((start + fade, travel, red, a, b, samples))
         most_envelopes = max(most_envelopes, len(active))
+        if len(active) > 3:
+            # No assumption about synchrony, direction, spatial overlap between
+            # flashes, or transient luminance dips inside a crossfade. Include
+            # every location that could change enough even once in this window.
+            ranges = [luma_bounds(previous, current) for _,_,_,previous,current,_ in active]
+            low = np.minimum.reduce([bounds[0] for bounds in ranges])
+            high = np.maximum.reduce([bounds[1] for bounds in ranges])
+            # Widen the bounds for the float32 storage of linear-light values.
+            general = maximum_area((low < .800001) & (high-low >= .099999))
+            general_reviews += 1
+            if general > max_general_area:
+                max_general_area, general_peak_at = general, start
         # Four completed flashes require six qualifying traversals AFTER the
         # first completion. Pool all chromaticity travel, including that first
         # flash, portions outside the second, and travel in unrelated directions.
@@ -213,12 +249,16 @@ def audit(site, height, view_width, view_height, still):
             max_area, max_area_at = fraction, start
     return dict(edition=height, viewport=[view_width,view_height], still=still,
                 max_transition_envelopes=most_envelopes,
+                general_area_windows=general_reviews,
+                max_candidate_general_field_fraction=round(max_general_area,5),
+                general_peak_at=round(general_peak_at,2),
                 max_candidate_red_field_fraction=round(max_area,5), red_peak_at=round(max_area_at,2),
                 refined_windows=reviews)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, default=SITE)
     parser.add_argument("--height", type=int, choices=[720,1080], default=1080)
     parser.add_argument("--width", type=int, default=1024)
     parser.add_argument("--screen-height", type=int, default=576)
@@ -227,9 +267,9 @@ def main():
     set_num_threads(min(3,get_num_threads()))
     if args.width < 1 or args.screen_height < 1:
         parser.error("Viewport dimensions must be positive.")
-    result = audit(SITE, args.height, args.width, args.screen_height, args.still)
+    result = audit(args.site, args.height, args.width, args.screen_height, args.still)
     print(json.dumps(result), flush=True)
-    if result["max_transition_envelopes"] > 3 or result["max_candidate_red_field_fraction"] > .25:
+    if max(result["max_candidate_general_field_fraction"],result["max_candidate_red_field_fraction"]) > .25:
         raise SystemExit("Investigate this score/viewport combination.")
 
 
