@@ -1,0 +1,3843 @@
+{
+  "version": 1,
+  "styles": [
+    "woodcut",
+    "engraving",
+    "woven",
+    "typewriter",
+    "ascii",
+    "plotter",
+    "phosphor",
+    "dither",
+    "pixel",
+    "chrome",
+    "glitch",
+    "dream",
+    "photoreal",
+    "noise"
+  ],
+  "sizes": [
+    1080,
+    720
+  ],
+  "subjects": [
+    {
+      "slug": "llull-volvelle",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/01-woodcut.webp",
+            "bytes": 153868,
+            "luminance": 0.0765777
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/01-woodcut.webp",
+            "bytes": 74312,
+            "luminance": 0.0769695
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/02-engraving.webp",
+            "bytes": 176600,
+            "luminance": 0.0767111
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/02-engraving.webp",
+            "bytes": 108698,
+            "luminance": 0.0766611
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/03-woven.webp",
+            "bytes": 93434,
+            "luminance": 0.0767994
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/03-woven.webp",
+            "bytes": 74988,
+            "luminance": 0.0769122
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/04-typewriter.webp",
+            "bytes": 145798,
+            "luminance": 0.0760655
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/04-typewriter.webp",
+            "bytes": 85764,
+            "luminance": 0.076066
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/05-ascii.webp",
+            "bytes": 152144,
+            "luminance": 0.0761031
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/05-ascii.webp",
+            "bytes": 98752,
+            "luminance": 0.0752259
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/06-plotter.webp",
+            "bytes": 182124,
+            "luminance": 0.0768196
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/06-plotter.webp",
+            "bytes": 94860,
+            "luminance": 0.0769861
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/07-phosphor.webp",
+            "bytes": 67176,
+            "luminance": 0.0771318
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/07-phosphor.webp",
+            "bytes": 33156,
+            "luminance": 0.0768874
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/08-dither.webp",
+            "bytes": 117440,
+            "luminance": 0.0772581
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/08-dither.webp",
+            "bytes": 76198,
+            "luminance": 0.0768921
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/09-pixel.webp",
+            "bytes": 16786,
+            "luminance": 0.0764412
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/09-pixel.webp",
+            "bytes": 7312,
+            "luminance": 0.0760148
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/10-chrome.webp",
+            "bytes": 78702,
+            "luminance": 0.0767199
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/10-chrome.webp",
+            "bytes": 37540,
+            "luminance": 0.0767107
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/11-glitch.webp",
+            "bytes": 79114,
+            "luminance": 0.0769461
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/11-glitch.webp",
+            "bytes": 41070,
+            "luminance": 0.076819
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/12-dream.webp",
+            "bytes": 132952,
+            "luminance": 0.0764492
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/12-dream.webp",
+            "bytes": 58060,
+            "luminance": 0.0764202
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/13-photoreal.webp",
+            "bytes": 125724,
+            "luminance": 0.0769113
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/13-photoreal.webp",
+            "bytes": 55754,
+            "luminance": 0.0766108
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/01-llull-volvelle/14-noise.webp",
+            "bytes": 181074,
+            "luminance": 0.0769079
+          },
+          "720": {
+            "path": "frames/720/01-llull-volvelle/14-noise.webp",
+            "bytes": 111750,
+            "luminance": 0.0769095
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bayes-table",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/01-woodcut.webp",
+            "bytes": 69322,
+            "luminance": 0.0141916
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/01-woodcut.webp",
+            "bytes": 32678,
+            "luminance": 0.0141398
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/02-engraving.webp",
+            "bytes": 135184,
+            "luminance": 0.0143127
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/02-engraving.webp",
+            "bytes": 54838,
+            "luminance": 0.014244
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/03-woven.webp",
+            "bytes": 34758,
+            "luminance": 0.0141031
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/03-woven.webp",
+            "bytes": 22150,
+            "luminance": 0.0142177
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/04-typewriter.webp",
+            "bytes": 50364,
+            "luminance": 0.0138729
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/04-typewriter.webp",
+            "bytes": 29020,
+            "luminance": 0.014204
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/05-ascii.webp",
+            "bytes": 47642,
+            "luminance": 0.0141392
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/05-ascii.webp",
+            "bytes": 30194,
+            "luminance": 0.0141926
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/06-plotter.webp",
+            "bytes": 58564,
+            "luminance": 0.014112
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/06-plotter.webp",
+            "bytes": 31574,
+            "luminance": 0.0140687
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/07-phosphor.webp",
+            "bytes": 33610,
+            "luminance": 0.01385
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/07-phosphor.webp",
+            "bytes": 17036,
+            "luminance": 0.0138337
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/08-dither.webp",
+            "bytes": 95144,
+            "luminance": 0.0140621
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/08-dither.webp",
+            "bytes": 57978,
+            "luminance": 0.0140638
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/09-pixel.webp",
+            "bytes": 11592,
+            "luminance": 0.0141337
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/09-pixel.webp",
+            "bytes": 4976,
+            "luminance": 0.0140724
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/10-chrome.webp",
+            "bytes": 28958,
+            "luminance": 0.0142909
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/10-chrome.webp",
+            "bytes": 14492,
+            "luminance": 0.0142782
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/11-glitch.webp",
+            "bytes": 33416,
+            "luminance": 0.0141292
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/11-glitch.webp",
+            "bytes": 17884,
+            "luminance": 0.0141227
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/12-dream.webp",
+            "bytes": 42878,
+            "luminance": 0.0140739
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/12-dream.webp",
+            "bytes": 19066,
+            "luminance": 0.0140629
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/13-photoreal.webp",
+            "bytes": 46370,
+            "luminance": 0.0141571
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/13-photoreal.webp",
+            "bytes": 20146,
+            "luminance": 0.014068
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/02-bayes-table/14-noise.webp",
+            "bytes": 133604,
+            "luminance": 0.0140736
+          },
+          "720": {
+            "path": "frames/720/02-bayes-table/14-noise.webp",
+            "bytes": 78866,
+            "luminance": 0.0140862
+          }
+        }
+      ]
+    },
+    {
+      "slug": "jacquard-card",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/01-woodcut.webp",
+            "bytes": 115022,
+            "luminance": 0.0468226
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/01-woodcut.webp",
+            "bytes": 56314,
+            "luminance": 0.0468727
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/02-engraving.webp",
+            "bytes": 185538,
+            "luminance": 0.0467025
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/02-engraving.webp",
+            "bytes": 97244,
+            "luminance": 0.0467708
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/03-woven.webp",
+            "bytes": 63512,
+            "luminance": 0.0468439
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/03-woven.webp",
+            "bytes": 46814,
+            "luminance": 0.0468175
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/04-typewriter.webp",
+            "bytes": 107100,
+            "luminance": 0.046247
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/04-typewriter.webp",
+            "bytes": 62536,
+            "luminance": 0.0464255
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/05-ascii.webp",
+            "bytes": 95152,
+            "luminance": 0.0463091
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/05-ascii.webp",
+            "bytes": 61638,
+            "luminance": 0.046235
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/06-plotter.webp",
+            "bytes": 128960,
+            "luminance": 0.0467359
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/06-plotter.webp",
+            "bytes": 68388,
+            "luminance": 0.0466749
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/07-phosphor.webp",
+            "bytes": 63716,
+            "luminance": 0.0463397
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/07-phosphor.webp",
+            "bytes": 33062,
+            "luminance": 0.0466244
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/08-dither.webp",
+            "bytes": 117840,
+            "luminance": 0.0476458
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/08-dither.webp",
+            "bytes": 78516,
+            "luminance": 0.047011
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/09-pixel.webp",
+            "bytes": 13734,
+            "luminance": 0.0468664
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/09-pixel.webp",
+            "bytes": 6004,
+            "luminance": 0.0464773
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/10-chrome.webp",
+            "bytes": 54822,
+            "luminance": 0.0467446
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/10-chrome.webp",
+            "bytes": 25806,
+            "luminance": 0.0468871
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/11-glitch.webp",
+            "bytes": 61126,
+            "luminance": 0.0468243
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/11-glitch.webp",
+            "bytes": 31930,
+            "luminance": 0.0467687
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/12-dream.webp",
+            "bytes": 95026,
+            "luminance": 0.0467372
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/12-dream.webp",
+            "bytes": 41040,
+            "luminance": 0.0464953
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/13-photoreal.webp",
+            "bytes": 94676,
+            "luminance": 0.0468543
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/13-photoreal.webp",
+            "bytes": 41920,
+            "luminance": 0.0465727
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/03-jacquard-card/14-noise.webp",
+            "bytes": 180270,
+            "luminance": 0.0469114
+          },
+          "720": {
+            "path": "frames/720/03-jacquard-card/14-noise.webp",
+            "bytes": 112200,
+            "luminance": 0.0469069
+          }
+        }
+      ]
+    },
+    {
+      "slug": "babbage-gear",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/01-woodcut.webp",
+            "bytes": 79646,
+            "luminance": 0.019273
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/01-woodcut.webp",
+            "bytes": 38484,
+            "luminance": 0.0192585
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/02-engraving.webp",
+            "bytes": 139888,
+            "luminance": 0.0194183
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/02-engraving.webp",
+            "bytes": 58708,
+            "luminance": 0.0193543
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/03-woven.webp",
+            "bytes": 36272,
+            "luminance": 0.0193582
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/03-woven.webp",
+            "bytes": 24956,
+            "luminance": 0.019383
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/04-typewriter.webp",
+            "bytes": 60140,
+            "luminance": 0.0193585
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/04-typewriter.webp",
+            "bytes": 34750,
+            "luminance": 0.0191585
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/05-ascii.webp",
+            "bytes": 51426,
+            "luminance": 0.019493
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/05-ascii.webp",
+            "bytes": 33152,
+            "luminance": 0.0192344
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/06-plotter.webp",
+            "bytes": 82894,
+            "luminance": 0.0193094
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/06-plotter.webp",
+            "bytes": 42612,
+            "luminance": 0.0192965
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/07-phosphor.webp",
+            "bytes": 33238,
+            "luminance": 0.0193203
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/07-phosphor.webp",
+            "bytes": 16584,
+            "luminance": 0.0191679
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/08-dither.webp",
+            "bytes": 86072,
+            "luminance": 0.0192625
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/08-dither.webp",
+            "bytes": 55504,
+            "luminance": 0.0193151
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/09-pixel.webp",
+            "bytes": 13836,
+            "luminance": 0.0189357
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/09-pixel.webp",
+            "bytes": 5746,
+            "luminance": 0.01865
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/10-chrome.webp",
+            "bytes": 40108,
+            "luminance": 0.0193169
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/10-chrome.webp",
+            "bytes": 19376,
+            "luminance": 0.019329
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/11-glitch.webp",
+            "bytes": 50572,
+            "luminance": 0.0191924
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/11-glitch.webp",
+            "bytes": 27584,
+            "luminance": 0.0191733
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/12-dream.webp",
+            "bytes": 65060,
+            "luminance": 0.019145
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/12-dream.webp",
+            "bytes": 29632,
+            "luminance": 0.0191408
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/13-photoreal.webp",
+            "bytes": 64932,
+            "luminance": 0.0192763
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/13-photoreal.webp",
+            "bytes": 30430,
+            "luminance": 0.0192463
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/04-babbage-gear/14-noise.webp",
+            "bytes": 147044,
+            "luminance": 0.0192434
+          },
+          "720": {
+            "path": "frames/720/04-babbage-gear/14-noise.webp",
+            "bytes": 88838,
+            "luminance": 0.0193006
+          }
+        }
+      ]
+    },
+    {
+      "slug": "galton-board",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/01-woodcut.webp",
+            "bytes": 116444,
+            "luminance": 0.0220484
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/01-woodcut.webp",
+            "bytes": 55988,
+            "luminance": 0.0219877
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/02-engraving.webp",
+            "bytes": 180636,
+            "luminance": 0.0220153
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/02-engraving.webp",
+            "bytes": 93212,
+            "luminance": 0.0219302
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/03-woven.webp",
+            "bytes": 54032,
+            "luminance": 0.0219919
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/03-woven.webp",
+            "bytes": 36846,
+            "luminance": 0.0220288
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/04-typewriter.webp",
+            "bytes": 80622,
+            "luminance": 0.0220867
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/04-typewriter.webp",
+            "bytes": 49178,
+            "luminance": 0.0219149
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/05-ascii.webp",
+            "bytes": 76848,
+            "luminance": 0.0218421
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/05-ascii.webp",
+            "bytes": 50748,
+            "luminance": 0.0219606
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/06-plotter.webp",
+            "bytes": 96006,
+            "luminance": 0.0220381
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/06-plotter.webp",
+            "bytes": 52616,
+            "luminance": 0.022081
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/07-phosphor.webp",
+            "bytes": 39110,
+            "luminance": 0.0216301
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/07-phosphor.webp",
+            "bytes": 20024,
+            "luminance": 0.0216511
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/08-dither.webp",
+            "bytes": 185678,
+            "luminance": 0.0219826
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/08-dither.webp",
+            "bytes": 111202,
+            "luminance": 0.021944
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/09-pixel.webp",
+            "bytes": 16566,
+            "luminance": 0.0219304
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/09-pixel.webp",
+            "bytes": 6796,
+            "luminance": 0.0216192
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/10-chrome.webp",
+            "bytes": 41166,
+            "luminance": 0.0221079
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/10-chrome.webp",
+            "bytes": 20366,
+            "luminance": 0.0221022
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/11-glitch.webp",
+            "bytes": 61904,
+            "luminance": 0.021913
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/11-glitch.webp",
+            "bytes": 33956,
+            "luminance": 0.0219401
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/12-dream.webp",
+            "bytes": 69702,
+            "luminance": 0.0218127
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/12-dream.webp",
+            "bytes": 32314,
+            "luminance": 0.021792
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/13-photoreal.webp",
+            "bytes": 66980,
+            "luminance": 0.021981
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/13-photoreal.webp",
+            "bytes": 31720,
+            "luminance": 0.0219177
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/05-galton-board/14-noise.webp",
+            "bytes": 155370,
+            "luminance": 0.022014
+          },
+          "720": {
+            "path": "frames/720/05-galton-board/14-noise.webp",
+            "bytes": 92806,
+            "luminance": 0.0220094
+          }
+        }
+      ]
+    },
+    {
+      "slug": "turing-tape",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/01-woodcut.webp",
+            "bytes": 109136,
+            "luminance": 0.0315929
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/01-woodcut.webp",
+            "bytes": 53406,
+            "luminance": 0.0316921
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/02-engraving.webp",
+            "bytes": 185990,
+            "luminance": 0.0316381
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/02-engraving.webp",
+            "bytes": 89738,
+            "luminance": 0.0315674
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/03-woven.webp",
+            "bytes": 54804,
+            "luminance": 0.0317814
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/03-woven.webp",
+            "bytes": 39136,
+            "luminance": 0.0317577
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/04-typewriter.webp",
+            "bytes": 82052,
+            "luminance": 0.0314821
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/04-typewriter.webp",
+            "bytes": 48208,
+            "luminance": 0.0314462
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/05-ascii.webp",
+            "bytes": 76170,
+            "luminance": 0.0311233
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/05-ascii.webp",
+            "bytes": 48556,
+            "luminance": 0.0315249
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/06-plotter.webp",
+            "bytes": 98942,
+            "luminance": 0.0316072
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/06-plotter.webp",
+            "bytes": 54518,
+            "luminance": 0.0315835
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/07-phosphor.webp",
+            "bytes": 62726,
+            "luminance": 0.0312955
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/07-phosphor.webp",
+            "bytes": 33544,
+            "luminance": 0.0312332
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/08-dither.webp",
+            "bytes": 135490,
+            "luminance": 0.0312468
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/08-dither.webp",
+            "bytes": 89288,
+            "luminance": 0.0315734
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/09-pixel.webp",
+            "bytes": 15446,
+            "luminance": 0.0314373
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/09-pixel.webp",
+            "bytes": 6650,
+            "luminance": 0.0312766
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/10-chrome.webp",
+            "bytes": 51182,
+            "luminance": 0.0317144
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/10-chrome.webp",
+            "bytes": 25042,
+            "luminance": 0.0317033
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/11-glitch.webp",
+            "bytes": 59908,
+            "luminance": 0.0315717
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/11-glitch.webp",
+            "bytes": 32246,
+            "luminance": 0.0315725
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/12-dream.webp",
+            "bytes": 66680,
+            "luminance": 0.0316032
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/12-dream.webp",
+            "bytes": 31082,
+            "luminance": 0.0315807
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/13-photoreal.webp",
+            "bytes": 65842,
+            "luminance": 0.031771
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/13-photoreal.webp",
+            "bytes": 30470,
+            "luminance": 0.031536
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/06-turing-tape/14-noise.webp",
+            "bytes": 171064,
+            "luminance": 0.0317723
+          },
+          "720": {
+            "path": "frames/720/06-turing-tape/14-noise.webp",
+            "bytes": 102380,
+            "luminance": 0.0317815
+          }
+        }
+      ]
+    },
+    {
+      "slug": "enigma-rotor",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/01-woodcut.webp",
+            "bytes": 82194,
+            "luminance": 0.009486
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/01-woodcut.webp",
+            "bytes": 39190,
+            "luminance": 0.0094811
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/02-engraving.webp",
+            "bytes": 153812,
+            "luminance": 0.0094907
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/02-engraving.webp",
+            "bytes": 64782,
+            "luminance": 0.009439
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/03-woven.webp",
+            "bytes": 37790,
+            "luminance": 0.0093847
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/03-woven.webp",
+            "bytes": 24234,
+            "luminance": 0.0094157
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/04-typewriter.webp",
+            "bytes": 53166,
+            "luminance": 0.0094497
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/04-typewriter.webp",
+            "bytes": 33564,
+            "luminance": 0.0094533
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/05-ascii.webp",
+            "bytes": 53702,
+            "luminance": 0.0092885
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/05-ascii.webp",
+            "bytes": 33302,
+            "luminance": 0.0093686
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/06-plotter.webp",
+            "bytes": 79542,
+            "luminance": 0.0093379
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/06-plotter.webp",
+            "bytes": 42450,
+            "luminance": 0.0093226
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/07-phosphor.webp",
+            "bytes": 39304,
+            "luminance": 0.0093901
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/07-phosphor.webp",
+            "bytes": 19760,
+            "luminance": 0.0092933
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/08-dither.webp",
+            "bytes": 148610,
+            "luminance": 0.0092973
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/08-dither.webp",
+            "bytes": 88772,
+            "luminance": 0.0093575
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/09-pixel.webp",
+            "bytes": 14614,
+            "luminance": 0.0092636
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/09-pixel.webp",
+            "bytes": 6096,
+            "luminance": 0.0091042
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/10-chrome.webp",
+            "bytes": 31258,
+            "luminance": 0.0093388
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/10-chrome.webp",
+            "bytes": 15866,
+            "luminance": 0.0093434
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/11-glitch.webp",
+            "bytes": 50894,
+            "luminance": 0.0092884
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/11-glitch.webp",
+            "bytes": 27458,
+            "luminance": 0.0092869
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/12-dream.webp",
+            "bytes": 61406,
+            "luminance": 0.0092789
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/12-dream.webp",
+            "bytes": 27122,
+            "luminance": 0.0092738
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/13-photoreal.webp",
+            "bytes": 69766,
+            "luminance": 0.0093725
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/13-photoreal.webp",
+            "bytes": 31758,
+            "luminance": 0.0093005
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/07-enigma-rotor/14-noise.webp",
+            "bytes": 115980,
+            "luminance": 0.0093397
+          },
+          "720": {
+            "path": "frames/720/07-enigma-rotor/14-noise.webp",
+            "bytes": 66218,
+            "luminance": 0.009328
+          }
+        }
+      ]
+    },
+    {
+      "slug": "trinitite",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/01-woodcut.webp",
+            "bytes": 71818,
+            "luminance": 0.0140069
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/01-woodcut.webp",
+            "bytes": 34098,
+            "luminance": 0.0139397
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/02-engraving.webp",
+            "bytes": 132994,
+            "luminance": 0.0139295
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/02-engraving.webp",
+            "bytes": 56712,
+            "luminance": 0.0140679
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/03-woven.webp",
+            "bytes": 34010,
+            "luminance": 0.0139462
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/03-woven.webp",
+            "bytes": 22182,
+            "luminance": 0.0140123
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/04-typewriter.webp",
+            "bytes": 48348,
+            "luminance": 0.0135846
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/04-typewriter.webp",
+            "bytes": 29292,
+            "luminance": 0.0140203
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/05-ascii.webp",
+            "bytes": 46972,
+            "luminance": 0.013953
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/05-ascii.webp",
+            "bytes": 29768,
+            "luminance": 0.014066
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/06-plotter.webp",
+            "bytes": 81370,
+            "luminance": 0.0139521
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/06-plotter.webp",
+            "bytes": 42028,
+            "luminance": 0.0140327
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/07-phosphor.webp",
+            "bytes": 29040,
+            "luminance": 0.0138291
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/07-phosphor.webp",
+            "bytes": 14332,
+            "luminance": 0.013807
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/08-dither.webp",
+            "bytes": 109306,
+            "luminance": 0.0138627
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/08-dither.webp",
+            "bytes": 67074,
+            "luminance": 0.013825
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/09-pixel.webp",
+            "bytes": 12832,
+            "luminance": 0.0137094
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/09-pixel.webp",
+            "bytes": 5256,
+            "luminance": 0.0135573
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/10-chrome.webp",
+            "bytes": 32042,
+            "luminance": 0.0137442
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/10-chrome.webp",
+            "bytes": 15202,
+            "luminance": 0.0137554
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/11-glitch.webp",
+            "bytes": 47740,
+            "luminance": 0.0138771
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/11-glitch.webp",
+            "bytes": 24904,
+            "luminance": 0.0138665
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/12-dream.webp",
+            "bytes": 78998,
+            "luminance": 0.0137785
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/12-dream.webp",
+            "bytes": 34796,
+            "luminance": 0.0137941
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/13-photoreal.webp",
+            "bytes": 84818,
+            "luminance": 0.013902
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/13-photoreal.webp",
+            "bytes": 38318,
+            "luminance": 0.0139069
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/08-trinitite/14-noise.webp",
+            "bytes": 133116,
+            "luminance": 0.0138414
+          },
+          "720": {
+            "path": "frames/720/08-trinitite/14-noise.webp",
+            "bytes": 76990,
+            "luminance": 0.0138508
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dna",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/01-woodcut.webp",
+            "bytes": 48564,
+            "luminance": 0.0132533
+          },
+          "720": {
+            "path": "frames/720/09-dna/01-woodcut.webp",
+            "bytes": 23256,
+            "luminance": 0.0131429
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/02-engraving.webp",
+            "bytes": 127490,
+            "luminance": 0.0130318
+          },
+          "720": {
+            "path": "frames/720/09-dna/02-engraving.webp",
+            "bytes": 54606,
+            "luminance": 0.0129816
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/03-woven.webp",
+            "bytes": 31856,
+            "luminance": 0.0130638
+          },
+          "720": {
+            "path": "frames/720/09-dna/03-woven.webp",
+            "bytes": 19324,
+            "luminance": 0.0130838
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/04-typewriter.webp",
+            "bytes": 38882,
+            "luminance": 0.012717
+          },
+          "720": {
+            "path": "frames/720/09-dna/04-typewriter.webp",
+            "bytes": 23126,
+            "luminance": 0.0130336
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/05-ascii.webp",
+            "bytes": 35906,
+            "luminance": 0.0131351
+          },
+          "720": {
+            "path": "frames/720/09-dna/05-ascii.webp",
+            "bytes": 22330,
+            "luminance": 0.0128243
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/06-plotter.webp",
+            "bytes": 54228,
+            "luminance": 0.0130769
+          },
+          "720": {
+            "path": "frames/720/09-dna/06-plotter.webp",
+            "bytes": 28358,
+            "luminance": 0.0130306
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/07-phosphor.webp",
+            "bytes": 25352,
+            "luminance": 0.0127859
+          },
+          "720": {
+            "path": "frames/720/09-dna/07-phosphor.webp",
+            "bytes": 12604,
+            "luminance": 0.0127342
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/08-dither.webp",
+            "bytes": 84426,
+            "luminance": 0.0131687
+          },
+          "720": {
+            "path": "frames/720/09-dna/08-dither.webp",
+            "bytes": 55280,
+            "luminance": 0.0130748
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/09-pixel.webp",
+            "bytes": 10794,
+            "luminance": 0.0128276
+          },
+          "720": {
+            "path": "frames/720/09-dna/09-pixel.webp",
+            "bytes": 4632,
+            "luminance": 0.0126233
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/10-chrome.webp",
+            "bytes": 30600,
+            "luminance": 0.0130893
+          },
+          "720": {
+            "path": "frames/720/09-dna/10-chrome.webp",
+            "bytes": 14830,
+            "luminance": 0.0130812
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/11-glitch.webp",
+            "bytes": 37672,
+            "luminance": 0.0129536
+          },
+          "720": {
+            "path": "frames/720/09-dna/11-glitch.webp",
+            "bytes": 20526,
+            "luminance": 0.0129053
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/12-dream.webp",
+            "bytes": 40270,
+            "luminance": 0.0128869
+          },
+          "720": {
+            "path": "frames/720/09-dna/12-dream.webp",
+            "bytes": 19202,
+            "luminance": 0.0128939
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/13-photoreal.webp",
+            "bytes": 35826,
+            "luminance": 0.0130446
+          },
+          "720": {
+            "path": "frames/720/09-dna/13-photoreal.webp",
+            "bytes": 18238,
+            "luminance": 0.0129541
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/09-dna/14-noise.webp",
+            "bytes": 130298,
+            "luminance": 0.0128451
+          },
+          "720": {
+            "path": "frames/720/09-dna/14-noise.webp",
+            "bytes": 77430,
+            "luminance": 0.0128792
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cryonics-dewar",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/01-woodcut.webp",
+            "bytes": 100146,
+            "luminance": 0.0292345
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/01-woodcut.webp",
+            "bytes": 47256,
+            "luminance": 0.0290652
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/02-engraving.webp",
+            "bytes": 170320,
+            "luminance": 0.0290353
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/02-engraving.webp",
+            "bytes": 69308,
+            "luminance": 0.0289634
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/03-woven.webp",
+            "bytes": 45072,
+            "luminance": 0.0289558
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/03-woven.webp",
+            "bytes": 30834,
+            "luminance": 0.0289656
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/04-typewriter.webp",
+            "bytes": 68584,
+            "luminance": 0.0286335
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/04-typewriter.webp",
+            "bytes": 41136,
+            "luminance": 0.0286255
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/05-ascii.webp",
+            "bytes": 64160,
+            "luminance": 0.0291504
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/05-ascii.webp",
+            "bytes": 42108,
+            "luminance": 0.0282733
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/06-plotter.webp",
+            "bytes": 93222,
+            "luminance": 0.0294048
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/06-plotter.webp",
+            "bytes": 49508,
+            "luminance": 0.0293412
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/07-phosphor.webp",
+            "bytes": 36668,
+            "luminance": 0.0288067
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/07-phosphor.webp",
+            "bytes": 18502,
+            "luminance": 0.0287486
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/08-dither.webp",
+            "bytes": 109688,
+            "luminance": 0.02895
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/08-dither.webp",
+            "bytes": 67030,
+            "luminance": 0.0288671
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/09-pixel.webp",
+            "bytes": 12736,
+            "luminance": 0.0288708
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/09-pixel.webp",
+            "bytes": 5358,
+            "luminance": 0.0287895
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/10-chrome.webp",
+            "bytes": 32486,
+            "luminance": 0.0291421
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/10-chrome.webp",
+            "bytes": 15188,
+            "luminance": 0.0291446
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/11-glitch.webp",
+            "bytes": 38860,
+            "luminance": 0.0290064
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/11-glitch.webp",
+            "bytes": 21320,
+            "luminance": 0.0290471
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/12-dream.webp",
+            "bytes": 82028,
+            "luminance": 0.0288926
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/12-dream.webp",
+            "bytes": 33742,
+            "luminance": 0.0289119
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/13-photoreal.webp",
+            "bytes": 84646,
+            "luminance": 0.0290999
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/13-photoreal.webp",
+            "bytes": 34668,
+            "luminance": 0.0290707
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/10-cryonics-dewar/14-noise.webp",
+            "bytes": 167552,
+            "luminance": 0.0290721
+          },
+          "720": {
+            "path": "frames/720/10-cryonics-dewar/14-noise.webp",
+            "bytes": 96190,
+            "luminance": 0.0290592
+          }
+        }
+      ]
+    },
+    {
+      "slug": "connectome",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/01-woodcut.webp",
+            "bytes": 120812,
+            "luminance": 0.016368
+          },
+          "720": {
+            "path": "frames/720/11-connectome/01-woodcut.webp",
+            "bytes": 57802,
+            "luminance": 0.0164927
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/02-engraving.webp",
+            "bytes": 178646,
+            "luminance": 0.0166451
+          },
+          "720": {
+            "path": "frames/720/11-connectome/02-engraving.webp",
+            "bytes": 78864,
+            "luminance": 0.016576
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/03-woven.webp",
+            "bytes": 46100,
+            "luminance": 0.0163739
+          },
+          "720": {
+            "path": "frames/720/11-connectome/03-woven.webp",
+            "bytes": 30580,
+            "luminance": 0.0164658
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/04-typewriter.webp",
+            "bytes": 83342,
+            "luminance": 0.0165588
+          },
+          "720": {
+            "path": "frames/720/11-connectome/04-typewriter.webp",
+            "bytes": 49604,
+            "luminance": 0.0164691
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/05-ascii.webp",
+            "bytes": 70754,
+            "luminance": 0.0164969
+          },
+          "720": {
+            "path": "frames/720/11-connectome/05-ascii.webp",
+            "bytes": 49092,
+            "luminance": 0.0163825
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/06-plotter.webp",
+            "bytes": 113768,
+            "luminance": 0.0165235
+          },
+          "720": {
+            "path": "frames/720/11-connectome/06-plotter.webp",
+            "bytes": 59066,
+            "luminance": 0.0164698
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/07-phosphor.webp",
+            "bytes": 35106,
+            "luminance": 0.0165257
+          },
+          "720": {
+            "path": "frames/720/11-connectome/07-phosphor.webp",
+            "bytes": 17780,
+            "luminance": 0.0165297
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/08-dither.webp",
+            "bytes": 163224,
+            "luminance": 0.0163259
+          },
+          "720": {
+            "path": "frames/720/11-connectome/08-dither.webp",
+            "bytes": 97902,
+            "luminance": 0.0165159
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/09-pixel.webp",
+            "bytes": 20326,
+            "luminance": 0.0164097
+          },
+          "720": {
+            "path": "frames/720/11-connectome/09-pixel.webp",
+            "bytes": 8046,
+            "luminance": 0.0161043
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/10-chrome.webp",
+            "bytes": 43610,
+            "luminance": 0.0165169
+          },
+          "720": {
+            "path": "frames/720/11-connectome/10-chrome.webp",
+            "bytes": 20602,
+            "luminance": 0.0165058
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/11-glitch.webp",
+            "bytes": 89832,
+            "luminance": 0.0163653
+          },
+          "720": {
+            "path": "frames/720/11-connectome/11-glitch.webp",
+            "bytes": 46878,
+            "luminance": 0.0163562
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/12-dream.webp",
+            "bytes": 121044,
+            "luminance": 0.016197
+          },
+          "720": {
+            "path": "frames/720/11-connectome/12-dream.webp",
+            "bytes": 56372,
+            "luminance": 0.01627
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/13-photoreal.webp",
+            "bytes": 148768,
+            "luminance": 0.0163022
+          },
+          "720": {
+            "path": "frames/720/11-connectome/13-photoreal.webp",
+            "bytes": 70578,
+            "luminance": 0.0162925
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/11-connectome/14-noise.webp",
+            "bytes": 151436,
+            "luminance": 0.0164563
+          },
+          "720": {
+            "path": "frames/720/11-connectome/14-noise.webp",
+            "bytes": 85352,
+            "luminance": 0.0164244
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dyson-sphere",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/01-woodcut.webp",
+            "bytes": 116098,
+            "luminance": 0.0228429
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/01-woodcut.webp",
+            "bytes": 56092,
+            "luminance": 0.0227597
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/02-engraving.webp",
+            "bytes": 183412,
+            "luminance": 0.0225827
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/02-engraving.webp",
+            "bytes": 77516,
+            "luminance": 0.0225243
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/03-woven.webp",
+            "bytes": 44788,
+            "luminance": 0.0227261
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/03-woven.webp",
+            "bytes": 31448,
+            "luminance": 0.0227602
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/04-typewriter.webp",
+            "bytes": 68420,
+            "luminance": 0.0223785
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/04-typewriter.webp",
+            "bytes": 42758,
+            "luminance": 0.0222404
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/05-ascii.webp",
+            "bytes": 63144,
+            "luminance": 0.0226813
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/05-ascii.webp",
+            "bytes": 42028,
+            "luminance": 0.0224747
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/06-plotter.webp",
+            "bytes": 115480,
+            "luminance": 0.0227024
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/06-plotter.webp",
+            "bytes": 61214,
+            "luminance": 0.022715
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/07-phosphor.webp",
+            "bytes": 57350,
+            "luminance": 0.0223387
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/07-phosphor.webp",
+            "bytes": 29216,
+            "luminance": 0.0223769
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/08-dither.webp",
+            "bytes": 130038,
+            "luminance": 0.0225811
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/08-dither.webp",
+            "bytes": 82990,
+            "luminance": 0.0227055
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/09-pixel.webp",
+            "bytes": 17782,
+            "luminance": 0.0223052
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/09-pixel.webp",
+            "bytes": 7472,
+            "luminance": 0.0219983
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/10-chrome.webp",
+            "bytes": 48308,
+            "luminance": 0.0227391
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/10-chrome.webp",
+            "bytes": 23320,
+            "luminance": 0.0227074
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/11-glitch.webp",
+            "bytes": 75600,
+            "luminance": 0.0225764
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/11-glitch.webp",
+            "bytes": 39676,
+            "luminance": 0.0225284
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/12-dream.webp",
+            "bytes": 88466,
+            "luminance": 0.0224555
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/12-dream.webp",
+            "bytes": 41786,
+            "luminance": 0.0225147
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/13-photoreal.webp",
+            "bytes": 97478,
+            "luminance": 0.0225992
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/13-photoreal.webp",
+            "bytes": 47530,
+            "luminance": 0.0225441
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/12-dyson-sphere/14-noise.webp",
+            "bytes": 160148,
+            "luminance": 0.0226773
+          },
+          "720": {
+            "path": "frames/720/12-dyson-sphere/14-noise.webp",
+            "bytes": 93662,
+            "luminance": 0.0226979
+          }
+        }
+      ]
+    },
+    {
+      "slug": "map-territory",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/01-woodcut.webp",
+            "bytes": 141920,
+            "luminance": 0.0537533
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/01-woodcut.webp",
+            "bytes": 67608,
+            "luminance": 0.053735
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/02-engraving.webp",
+            "bytes": 177618,
+            "luminance": 0.0534359
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/02-engraving.webp",
+            "bytes": 104040,
+            "luminance": 0.0536068
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/03-woven.webp",
+            "bytes": 71284,
+            "luminance": 0.0537387
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/03-woven.webp",
+            "bytes": 53006,
+            "luminance": 0.0537259
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/04-typewriter.webp",
+            "bytes": 119658,
+            "luminance": 0.0528788
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/04-typewriter.webp",
+            "bytes": 70972,
+            "luminance": 0.053178
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/05-ascii.webp",
+            "bytes": 109044,
+            "luminance": 0.0531599
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/05-ascii.webp",
+            "bytes": 72620,
+            "luminance": 0.0525947
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/06-plotter.webp",
+            "bytes": 153334,
+            "luminance": 0.0537112
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/06-plotter.webp",
+            "bytes": 77908,
+            "luminance": 0.0536563
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/07-phosphor.webp",
+            "bytes": 37542,
+            "luminance": 0.0542747
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/07-phosphor.webp",
+            "bytes": 18372,
+            "luminance": 0.0537157
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/08-dither.webp",
+            "bytes": 141448,
+            "luminance": 0.05327
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/08-dither.webp",
+            "bytes": 91794,
+            "luminance": 0.0538722
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/09-pixel.webp",
+            "bytes": 20408,
+            "luminance": 0.0532369
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/09-pixel.webp",
+            "bytes": 8142,
+            "luminance": 0.0529381
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/10-chrome.webp",
+            "bytes": 73404,
+            "luminance": 0.0537019
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/10-chrome.webp",
+            "bytes": 33560,
+            "luminance": 0.0536868
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/11-glitch.webp",
+            "bytes": 93466,
+            "luminance": 0.0534794
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/11-glitch.webp",
+            "bytes": 48522,
+            "luminance": 0.0534225
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/12-dream.webp",
+            "bytes": 159148,
+            "luminance": 0.0532345
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/12-dream.webp",
+            "bytes": 68148,
+            "luminance": 0.0532727
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/13-photoreal.webp",
+            "bytes": 162880,
+            "luminance": 0.0536697
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/13-photoreal.webp",
+            "bytes": 71976,
+            "luminance": 0.0536802
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/13-map-territory/14-noise.webp",
+            "bytes": 179802,
+            "luminance": 0.0536699
+          },
+          "720": {
+            "path": "frames/720/13-map-territory/14-noise.webp",
+            "bytes": 114446,
+            "luminance": 0.053662
+          }
+        }
+      ]
+    },
+    {
+      "slug": "newcomb-boxes",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/01-woodcut.webp",
+            "bytes": 54426,
+            "luminance": 0.0080891
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/01-woodcut.webp",
+            "bytes": 26162,
+            "luminance": 0.00807
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/02-engraving.webp",
+            "bytes": 102174,
+            "luminance": 0.0079831
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/02-engraving.webp",
+            "bytes": 42604,
+            "luminance": 0.0082178
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/03-woven.webp",
+            "bytes": 27336,
+            "luminance": 0.0079818
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/03-woven.webp",
+            "bytes": 17000,
+            "luminance": 0.007966
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/04-typewriter.webp",
+            "bytes": 36360,
+            "luminance": 0.0080502
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/04-typewriter.webp",
+            "bytes": 22514,
+            "luminance": 0.0082554
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/05-ascii.webp",
+            "bytes": 37748,
+            "luminance": 0.0079672
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/05-ascii.webp",
+            "bytes": 23348,
+            "luminance": 0.0080313
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/06-plotter.webp",
+            "bytes": 45756,
+            "luminance": 0.0080397
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/06-plotter.webp",
+            "bytes": 24964,
+            "luminance": 0.0081213
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/07-phosphor.webp",
+            "bytes": 21556,
+            "luminance": 0.0079632
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/07-phosphor.webp",
+            "bytes": 10956,
+            "luminance": 0.0078759
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/08-dither.webp",
+            "bytes": 100104,
+            "luminance": 0.0079369
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/08-dither.webp",
+            "bytes": 59174,
+            "luminance": 0.0078925
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/09-pixel.webp",
+            "bytes": 9924,
+            "luminance": 0.0080523
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/09-pixel.webp",
+            "bytes": 4300,
+            "luminance": 0.0080505
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/10-chrome.webp",
+            "bytes": 20788,
+            "luminance": 0.0080418
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/10-chrome.webp",
+            "bytes": 10410,
+            "luminance": 0.0080293
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/11-glitch.webp",
+            "bytes": 29076,
+            "luminance": 0.0079841
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/11-glitch.webp",
+            "bytes": 15860,
+            "luminance": 0.0080099
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/12-dream.webp",
+            "bytes": 39046,
+            "luminance": 0.0079688
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/12-dream.webp",
+            "bytes": 17006,
+            "luminance": 0.0079689
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/13-photoreal.webp",
+            "bytes": 41768,
+            "luminance": 0.0080285
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/13-photoreal.webp",
+            "bytes": 17974,
+            "luminance": 0.0080152
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/14-newcomb-boxes/14-noise.webp",
+            "bytes": 105264,
+            "luminance": 0.0079483
+          },
+          "720": {
+            "path": "frames/720/14-newcomb-boxes/14-noise.webp",
+            "bytes": 61090,
+            "luminance": 0.0079794
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dust-speck",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/01-woodcut.webp",
+            "bytes": 31066,
+            "luminance": 0.0064465
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/01-woodcut.webp",
+            "bytes": 14774,
+            "luminance": 0.0064661
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/02-engraving.webp",
+            "bytes": 62116,
+            "luminance": 0.0067559
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/02-engraving.webp",
+            "bytes": 25264,
+            "luminance": 0.0067146
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/03-woven.webp",
+            "bytes": 17724,
+            "luminance": 0.0066072
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/03-woven.webp",
+            "bytes": 10892,
+            "luminance": 0.0066126
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/04-typewriter.webp",
+            "bytes": 24492,
+            "luminance": 0.0066323
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/04-typewriter.webp",
+            "bytes": 13822,
+            "luminance": 0.0065254
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/05-ascii.webp",
+            "bytes": 24666,
+            "luminance": 0.0065012
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/05-ascii.webp",
+            "bytes": 14142,
+            "luminance": 0.0065124
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/06-plotter.webp",
+            "bytes": 26324,
+            "luminance": 0.0064861
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/06-plotter.webp",
+            "bytes": 14092,
+            "luminance": 0.0064766
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/07-phosphor.webp",
+            "bytes": 9312,
+            "luminance": 0.0065171
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/07-phosphor.webp",
+            "bytes": 4760,
+            "luminance": 0.006506
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/08-dither.webp",
+            "bytes": 56096,
+            "luminance": 0.0065622
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/08-dither.webp",
+            "bytes": 33828,
+            "luminance": 0.0065066
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/09-pixel.webp",
+            "bytes": 7168,
+            "luminance": 0.0064273
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/09-pixel.webp",
+            "bytes": 3278,
+            "luminance": 0.006398
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/10-chrome.webp",
+            "bytes": 12372,
+            "luminance": 0.0064909
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/10-chrome.webp",
+            "bytes": 6092,
+            "luminance": 0.0064854
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/11-glitch.webp",
+            "bytes": 16808,
+            "luminance": 0.0064844
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/11-glitch.webp",
+            "bytes": 9070,
+            "luminance": 0.0064886
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/12-dream.webp",
+            "bytes": 22348,
+            "luminance": 0.0064546
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/12-dream.webp",
+            "bytes": 10098,
+            "luminance": 0.0064583
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/13-photoreal.webp",
+            "bytes": 20838,
+            "luminance": 0.0064961
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/13-photoreal.webp",
+            "bytes": 9444,
+            "luminance": 0.0064909
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/15-dust-speck/14-noise.webp",
+            "bytes": 98282,
+            "luminance": 0.0063865
+          },
+          "720": {
+            "path": "frames/720/15-dust-speck/14-noise.webp",
+            "bytes": 53820,
+            "luminance": 0.0064032
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wager-purse",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/01-woodcut.webp",
+            "bytes": 83650,
+            "luminance": 0.0118062
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/01-woodcut.webp",
+            "bytes": 39512,
+            "luminance": 0.0118045
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/02-engraving.webp",
+            "bytes": 152766,
+            "luminance": 0.0119239
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/02-engraving.webp",
+            "bytes": 64312,
+            "luminance": 0.011863
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/03-woven.webp",
+            "bytes": 40090,
+            "luminance": 0.0118828
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/03-woven.webp",
+            "bytes": 27502,
+            "luminance": 0.0119149
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/04-typewriter.webp",
+            "bytes": 60648,
+            "luminance": 0.0119221
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/04-typewriter.webp",
+            "bytes": 37366,
+            "luminance": 0.0118363
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/05-ascii.webp",
+            "bytes": 60338,
+            "luminance": 0.0117387
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/05-ascii.webp",
+            "bytes": 38032,
+            "luminance": 0.0117509
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/06-plotter.webp",
+            "bytes": 81920,
+            "luminance": 0.0118204
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/06-plotter.webp",
+            "bytes": 41886,
+            "luminance": 0.0117997
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/07-phosphor.webp",
+            "bytes": 27236,
+            "luminance": 0.0119461
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/07-phosphor.webp",
+            "bytes": 13996,
+            "luminance": 0.0119236
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/08-dither.webp",
+            "bytes": 132364,
+            "luminance": 0.0118759
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/08-dither.webp",
+            "bytes": 79018,
+            "luminance": 0.0117235
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/09-pixel.webp",
+            "bytes": 14656,
+            "luminance": 0.0117082
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/09-pixel.webp",
+            "bytes": 6102,
+            "luminance": 0.0117796
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/10-chrome.webp",
+            "bytes": 35366,
+            "luminance": 0.0118423
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/10-chrome.webp",
+            "bytes": 17102,
+            "luminance": 0.0118417
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/11-glitch.webp",
+            "bytes": 44512,
+            "luminance": 0.0117879
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/11-glitch.webp",
+            "bytes": 24266,
+            "luminance": 0.0117509
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/12-dream.webp",
+            "bytes": 79362,
+            "luminance": 0.0116991
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/12-dream.webp",
+            "bytes": 32314,
+            "luminance": 0.0116756
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/13-photoreal.webp",
+            "bytes": 91052,
+            "luminance": 0.0117967
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/13-photoreal.webp",
+            "bytes": 38726,
+            "luminance": 0.0117882
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/16-wager-purse/14-noise.webp",
+            "bytes": 125064,
+            "luminance": 0.0117673
+          },
+          "720": {
+            "path": "frames/720/16-wager-purse/14-noise.webp",
+            "bytes": 69442,
+            "luminance": 0.0117982
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ai-box",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/01-woodcut.webp",
+            "bytes": 87488,
+            "luminance": 0.0089784
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/01-woodcut.webp",
+            "bytes": 40882,
+            "luminance": 0.0089567
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/02-engraving.webp",
+            "bytes": 146044,
+            "luminance": 0.0088841
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/02-engraving.webp",
+            "bytes": 58414,
+            "luminance": 0.0090732
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/03-woven.webp",
+            "bytes": 37220,
+            "luminance": 0.0089534
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/03-woven.webp",
+            "bytes": 24838,
+            "luminance": 0.0089879
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/04-typewriter.webp",
+            "bytes": 58208,
+            "luminance": 0.0090538
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/04-typewriter.webp",
+            "bytes": 38126,
+            "luminance": 0.0093341
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/05-ascii.webp",
+            "bytes": 61058,
+            "luminance": 0.0090047
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/05-ascii.webp",
+            "bytes": 39206,
+            "luminance": 0.0088657
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/06-plotter.webp",
+            "bytes": 46104,
+            "luminance": 0.0089791
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/06-plotter.webp",
+            "bytes": 26162,
+            "luminance": 0.0090771
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/07-phosphor.webp",
+            "bytes": 21920,
+            "luminance": 0.0087958
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/07-phosphor.webp",
+            "bytes": 11556,
+            "luminance": 0.0087218
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/08-dither.webp",
+            "bytes": 148486,
+            "luminance": 0.0090868
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/08-dither.webp",
+            "bytes": 83308,
+            "luminance": 0.0089745
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/09-pixel.webp",
+            "bytes": 9978,
+            "luminance": 0.0089086
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/09-pixel.webp",
+            "bytes": 4526,
+            "luminance": 0.0088698
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/10-chrome.webp",
+            "bytes": 19710,
+            "luminance": 0.0089758
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/10-chrome.webp",
+            "bytes": 10036,
+            "luminance": 0.0089745
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/11-glitch.webp",
+            "bytes": 22352,
+            "luminance": 0.0089496
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/11-glitch.webp",
+            "bytes": 12338,
+            "luminance": 0.0090176
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/12-dream.webp",
+            "bytes": 37166,
+            "luminance": 0.0089299
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/12-dream.webp",
+            "bytes": 15932,
+            "luminance": 0.0089421
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/13-photoreal.webp",
+            "bytes": 41288,
+            "luminance": 0.0089947
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/13-photoreal.webp",
+            "bytes": 15498,
+            "luminance": 0.0089494
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/17-ai-box/14-noise.webp",
+            "bytes": 111960,
+            "luminance": 0.0089149
+          },
+          "720": {
+            "path": "frames/720/17-ai-box/14-noise.webp",
+            "bytes": 63604,
+            "luminance": 0.0089549
+          }
+        }
+      ]
+    },
+    {
+      "slug": "paperclips",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/01-woodcut.webp",
+            "bytes": 105490,
+            "luminance": 0.022647
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/01-woodcut.webp",
+            "bytes": 50976,
+            "luminance": 0.0224948
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/02-engraving.webp",
+            "bytes": 185590,
+            "luminance": 0.0223462
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/02-engraving.webp",
+            "bytes": 79960,
+            "luminance": 0.0222754
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/03-woven.webp",
+            "bytes": 42308,
+            "luminance": 0.0225341
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/03-woven.webp",
+            "bytes": 27852,
+            "luminance": 0.0226151
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/04-typewriter.webp",
+            "bytes": 62176,
+            "luminance": 0.0228542
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/04-typewriter.webp",
+            "bytes": 37728,
+            "luminance": 0.0226328
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/05-ascii.webp",
+            "bytes": 52368,
+            "luminance": 0.022475
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/05-ascii.webp",
+            "bytes": 35450,
+            "luminance": 0.022177
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/06-plotter.webp",
+            "bytes": 103686,
+            "luminance": 0.0224489
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/06-plotter.webp",
+            "bytes": 52922,
+            "luminance": 0.0224757
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/07-phosphor.webp",
+            "bytes": 36568,
+            "luminance": 0.0224809
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/07-phosphor.webp",
+            "bytes": 18462,
+            "luminance": 0.0223549
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/08-dither.webp",
+            "bytes": 131026,
+            "luminance": 0.0222271
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/08-dither.webp",
+            "bytes": 85478,
+            "luminance": 0.0222551
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/09-pixel.webp",
+            "bytes": 20632,
+            "luminance": 0.0216518
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/09-pixel.webp",
+            "bytes": 7778,
+            "luminance": 0.0226465
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/10-chrome.webp",
+            "bytes": 48564,
+            "luminance": 0.0225858
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/10-chrome.webp",
+            "bytes": 22966,
+            "luminance": 0.0225713
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/11-glitch.webp",
+            "bytes": 105792,
+            "luminance": 0.0222211
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/11-glitch.webp",
+            "bytes": 52092,
+            "luminance": 0.0221677
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/12-dream.webp",
+            "bytes": 106376,
+            "luminance": 0.0221252
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/12-dream.webp",
+            "bytes": 51930,
+            "luminance": 0.0221235
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/13-photoreal.webp",
+            "bytes": 107356,
+            "luminance": 0.0223664
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/13-photoreal.webp",
+            "bytes": 54440,
+            "luminance": 0.0223403
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/18-paperclips/14-noise.webp",
+            "bytes": 163400,
+            "luminance": 0.0224185
+          },
+          "720": {
+            "path": "frames/720/18-paperclips/14-noise.webp",
+            "bytes": 96346,
+            "luminance": 0.0224328
+          }
+        }
+      ]
+    },
+    {
+      "slug": "moloch",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/01-woodcut.webp",
+            "bytes": 91750,
+            "luminance": 0.0106227
+          },
+          "720": {
+            "path": "frames/720/19-moloch/01-woodcut.webp",
+            "bytes": 42876,
+            "luminance": 0.0105501
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/02-engraving.webp",
+            "bytes": 148666,
+            "luminance": 0.0104547
+          },
+          "720": {
+            "path": "frames/720/19-moloch/02-engraving.webp",
+            "bytes": 61582,
+            "luminance": 0.0106358
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/03-woven.webp",
+            "bytes": 37316,
+            "luminance": 0.0105218
+          },
+          "720": {
+            "path": "frames/720/19-moloch/03-woven.webp",
+            "bytes": 24656,
+            "luminance": 0.0105729
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/04-typewriter.webp",
+            "bytes": 61136,
+            "luminance": 0.0106393
+          },
+          "720": {
+            "path": "frames/720/19-moloch/04-typewriter.webp",
+            "bytes": 37328,
+            "luminance": 0.0105726
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/05-ascii.webp",
+            "bytes": 58332,
+            "luminance": 0.0104189
+          },
+          "720": {
+            "path": "frames/720/19-moloch/05-ascii.webp",
+            "bytes": 38362,
+            "luminance": 0.0103355
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/06-plotter.webp",
+            "bytes": 96636,
+            "luminance": 0.0104905
+          },
+          "720": {
+            "path": "frames/720/19-moloch/06-plotter.webp",
+            "bytes": 48688,
+            "luminance": 0.0104599
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/07-phosphor.webp",
+            "bytes": 30294,
+            "luminance": 0.010564
+          },
+          "720": {
+            "path": "frames/720/19-moloch/07-phosphor.webp",
+            "bytes": 15198,
+            "luminance": 0.010583
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/08-dither.webp",
+            "bytes": 133992,
+            "luminance": 0.0106516
+          },
+          "720": {
+            "path": "frames/720/19-moloch/08-dither.webp",
+            "bytes": 78158,
+            "luminance": 0.010483
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/09-pixel.webp",
+            "bytes": 14416,
+            "luminance": 0.0104697
+          },
+          "720": {
+            "path": "frames/720/19-moloch/09-pixel.webp",
+            "bytes": 6170,
+            "luminance": 0.0104891
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/10-chrome.webp",
+            "bytes": 32546,
+            "luminance": 0.0105805
+          },
+          "720": {
+            "path": "frames/720/19-moloch/10-chrome.webp",
+            "bytes": 16004,
+            "luminance": 0.0105829
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/11-glitch.webp",
+            "bytes": 54780,
+            "luminance": 0.0104614
+          },
+          "720": {
+            "path": "frames/720/19-moloch/11-glitch.webp",
+            "bytes": 29536,
+            "luminance": 0.0104329
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/12-dream.webp",
+            "bytes": 93766,
+            "luminance": 0.0103794
+          },
+          "720": {
+            "path": "frames/720/19-moloch/12-dream.webp",
+            "bytes": 38814,
+            "luminance": 0.0104188
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/13-photoreal.webp",
+            "bytes": 118380,
+            "luminance": 0.0104743
+          },
+          "720": {
+            "path": "frames/720/19-moloch/13-photoreal.webp",
+            "bytes": 50486,
+            "luminance": 0.0104445
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/19-moloch/14-noise.webp",
+            "bytes": 124972,
+            "luminance": 0.0104893
+          },
+          "720": {
+            "path": "frames/720/19-moloch/14-noise.webp",
+            "bytes": 69110,
+            "luminance": 0.010486
+          }
+        }
+      ]
+    },
+    {
+      "slug": "basilisk",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/01-woodcut.webp",
+            "bytes": 69194,
+            "luminance": 0.0128702
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/01-woodcut.webp",
+            "bytes": 32598,
+            "luminance": 0.0127584
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/02-engraving.webp",
+            "bytes": 114304,
+            "luminance": 0.0129256
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/02-engraving.webp",
+            "bytes": 49230,
+            "luminance": 0.0128071
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/03-woven.webp",
+            "bytes": 29096,
+            "luminance": 0.0127531
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/03-woven.webp",
+            "bytes": 19132,
+            "luminance": 0.0127719
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/04-typewriter.webp",
+            "bytes": 45072,
+            "luminance": 0.0128568
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/04-typewriter.webp",
+            "bytes": 27168,
+            "luminance": 0.012774
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/05-ascii.webp",
+            "bytes": 41278,
+            "luminance": 0.0128783
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/05-ascii.webp",
+            "bytes": 26848,
+            "luminance": 0.0125332
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/06-plotter.webp",
+            "bytes": 77530,
+            "luminance": 0.0125807
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/06-plotter.webp",
+            "bytes": 39314,
+            "luminance": 0.0125643
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/07-phosphor.webp",
+            "bytes": 26598,
+            "luminance": 0.0127695
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/07-phosphor.webp",
+            "bytes": 13412,
+            "luminance": 0.0127227
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/08-dither.webp",
+            "bytes": 91976,
+            "luminance": 0.0126146
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/08-dither.webp",
+            "bytes": 56600,
+            "luminance": 0.0125644
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/09-pixel.webp",
+            "bytes": 13988,
+            "luminance": 0.0124887
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/09-pixel.webp",
+            "bytes": 5658,
+            "luminance": 0.0122999
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/10-chrome.webp",
+            "bytes": 32426,
+            "luminance": 0.0127424
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/10-chrome.webp",
+            "bytes": 16006,
+            "luminance": 0.0127587
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/11-glitch.webp",
+            "bytes": 57084,
+            "luminance": 0.0126877
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/11-glitch.webp",
+            "bytes": 29414,
+            "luminance": 0.0126609
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/12-dream.webp",
+            "bytes": 75574,
+            "luminance": 0.0125611
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/12-dream.webp",
+            "bytes": 35500,
+            "luminance": 0.0125864
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/13-photoreal.webp",
+            "bytes": 80746,
+            "luminance": 0.0126746
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/13-photoreal.webp",
+            "bytes": 39656,
+            "luminance": 0.0126612
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/20-basilisk/14-noise.webp",
+            "bytes": 132522,
+            "luminance": 0.0127735
+          },
+          "720": {
+            "path": "frames/720/20-basilisk/14-noise.webp",
+            "bytes": 74924,
+            "luminance": 0.012766
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mask",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/01-woodcut.webp",
+            "bytes": 79000,
+            "luminance": 0.0207894
+          },
+          "720": {
+            "path": "frames/720/21-mask/01-woodcut.webp",
+            "bytes": 37742,
+            "luminance": 0.0207379
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/02-engraving.webp",
+            "bytes": 158298,
+            "luminance": 0.0208142
+          },
+          "720": {
+            "path": "frames/720/21-mask/02-engraving.webp",
+            "bytes": 66862,
+            "luminance": 0.0207581
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/03-woven.webp",
+            "bytes": 41744,
+            "luminance": 0.0205148
+          },
+          "720": {
+            "path": "frames/720/21-mask/03-woven.webp",
+            "bytes": 29354,
+            "luminance": 0.0205294
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/04-typewriter.webp",
+            "bytes": 57936,
+            "luminance": 0.0207004
+          },
+          "720": {
+            "path": "frames/720/21-mask/04-typewriter.webp",
+            "bytes": 33252,
+            "luminance": 0.020641
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/05-ascii.webp",
+            "bytes": 58112,
+            "luminance": 0.0200756
+          },
+          "720": {
+            "path": "frames/720/21-mask/05-ascii.webp",
+            "bytes": 35382,
+            "luminance": 0.0200748
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/06-plotter.webp",
+            "bytes": 88798,
+            "luminance": 0.0207274
+          },
+          "720": {
+            "path": "frames/720/21-mask/06-plotter.webp",
+            "bytes": 47538,
+            "luminance": 0.0206847
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/07-phosphor.webp",
+            "bytes": 44420,
+            "luminance": 0.0206229
+          },
+          "720": {
+            "path": "frames/720/21-mask/07-phosphor.webp",
+            "bytes": 23098,
+            "luminance": 0.0205812
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/08-dither.webp",
+            "bytes": 84686,
+            "luminance": 0.0207792
+          },
+          "720": {
+            "path": "frames/720/21-mask/08-dither.webp",
+            "bytes": 56538,
+            "luminance": 0.0207432
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/09-pixel.webp",
+            "bytes": 11910,
+            "luminance": 0.0206124
+          },
+          "720": {
+            "path": "frames/720/21-mask/09-pixel.webp",
+            "bytes": 5074,
+            "luminance": 0.020526
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/10-chrome.webp",
+            "bytes": 29564,
+            "luminance": 0.0207393
+          },
+          "720": {
+            "path": "frames/720/21-mask/10-chrome.webp",
+            "bytes": 14252,
+            "luminance": 0.020731
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/11-glitch.webp",
+            "bytes": 43230,
+            "luminance": 0.0206513
+          },
+          "720": {
+            "path": "frames/720/21-mask/11-glitch.webp",
+            "bytes": 23336,
+            "luminance": 0.0207233
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/12-dream.webp",
+            "bytes": 68592,
+            "luminance": 0.0206252
+          },
+          "720": {
+            "path": "frames/720/21-mask/12-dream.webp",
+            "bytes": 31718,
+            "luminance": 0.0206392
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/13-photoreal.webp",
+            "bytes": 70244,
+            "luminance": 0.0207486
+          },
+          "720": {
+            "path": "frames/720/21-mask/13-photoreal.webp",
+            "bytes": 31852,
+            "luminance": 0.0207733
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/21-mask/14-noise.webp",
+            "bytes": 153726,
+            "luminance": 0.0207275
+          },
+          "720": {
+            "path": "frames/720/21-mask/14-noise.webp",
+            "bytes": 87178,
+            "luminance": 0.0206906
+          }
+        }
+      ]
+    },
+    {
+      "slug": "light-cone",
+      "frames": [
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/01-woodcut.webp",
+            "bytes": 69810,
+            "luminance": 0.0124177
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/01-woodcut.webp",
+            "bytes": 32900,
+            "luminance": 0.0123288
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/02-engraving.webp",
+            "bytes": 105924,
+            "luminance": 0.0124072
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/02-engraving.webp",
+            "bytes": 43838,
+            "luminance": 0.0123526
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/03-woven.webp",
+            "bytes": 27420,
+            "luminance": 0.0122601
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/03-woven.webp",
+            "bytes": 18122,
+            "luminance": 0.0122901
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/04-typewriter.webp",
+            "bytes": 44710,
+            "luminance": 0.0124195
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/04-typewriter.webp",
+            "bytes": 27134,
+            "luminance": 0.0120819
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/05-ascii.webp",
+            "bytes": 42546,
+            "luminance": 0.0124124
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/05-ascii.webp",
+            "bytes": 27142,
+            "luminance": 0.0124842
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/06-plotter.webp",
+            "bytes": 53504,
+            "luminance": 0.0123406
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/06-plotter.webp",
+            "bytes": 29258,
+            "luminance": 0.0123215
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/07-phosphor.webp",
+            "bytes": 29124,
+            "luminance": 0.0120304
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/07-phosphor.webp",
+            "bytes": 15150,
+            "luminance": 0.0119982
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/08-dither.webp",
+            "bytes": 88044,
+            "luminance": 0.0124839
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/08-dither.webp",
+            "bytes": 53110,
+            "luminance": 0.0122735
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/09-pixel.webp",
+            "bytes": 11194,
+            "luminance": 0.01219
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/09-pixel.webp",
+            "bytes": 4824,
+            "luminance": 0.0120914
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/10-chrome.webp",
+            "bytes": 22976,
+            "luminance": 0.0124547
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/10-chrome.webp",
+            "bytes": 11158,
+            "luminance": 0.0124398
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/11-glitch.webp",
+            "bytes": 33148,
+            "luminance": 0.0122934
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/11-glitch.webp",
+            "bytes": 17508,
+            "luminance": 0.0122791
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/12-dream.webp",
+            "bytes": 45366,
+            "luminance": 0.012277
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/12-dream.webp",
+            "bytes": 19936,
+            "luminance": 0.0122576
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/13-photoreal.webp",
+            "bytes": 46868,
+            "luminance": 0.0123581
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/13-photoreal.webp",
+            "bytes": 20424,
+            "luminance": 0.0123424
+          }
+        },
+        {
+          "1080": {
+            "path": "frames/1080/22-light-cone/14-noise.webp",
+            "bytes": 127276,
+            "luminance": 0.0122044
+          },
+          "720": {
+            "path": "frames/720/22-light-cone/14-noise.webp",
+            "bytes": 74282,
+            "luminance": 0.0122184
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "1080": {
+      "path": "frames/1080/final-noise.webp",
+      "bytes": 134584,
+      "luminance": 0.0122733
+    },
+    "720": {
+      "path": "frames/720/final-noise.webp",
+      "bytes": 86662,
+      "luminance": 0.0123014
+    }
+  }
+}

@@ -1,0 +1,8 @@
+masters/
+prerendered/
+__pycache__/
+node_modules/
+*.wav
+*.flac
+*.ogg
+*.pyc

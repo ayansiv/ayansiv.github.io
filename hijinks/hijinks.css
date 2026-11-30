@@ -1,0 +1,9 @@
+.work { margin: 1.5rem 0 3rem; }
+.work .cover { display: block; background: #000; }
+.work img { display: block; width: 100%; height: auto; }
+.work h2 { font-size: 1.125rem; margin: 1rem 0 .15rem; }
+.work .byline { color: var(--muted); font-size: .875rem; }
+.work summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.work details[open] summary { margin-bottom: .8rem; }
+.acts { list-style-type: upper-roman; padding-left: 2rem; }
+.acts li { margin-bottom: .65rem; }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Boléro cue tapper</title>
+  <style>
+    :root { color-scheme:dark; font:1rem/1.5 system-ui,sans-serif; background:#161616; color:#efefea; }
+    body { max-width:49rem; margin:2rem auto; padding:0 1rem 3rem; }
+    h1 { font-size:1.5rem; } label, audio, select { display:block; margin:.8rem 0; }
+    audio, select { width:100%; } button, select, input { font:inherit; } button { padding:.4rem .7rem; }
+    .row { display:flex; gap:.45rem; flex-wrap:wrap; margin:.6rem 0; }
+    select { min-height:12rem; font-variant-numeric:tabular-nums; } output { color:#ffe1a6; }
+  </style>
+</head>
+<body>
+  <h1>Boléro cue tapper</h1>
+  <p>Play the distributed recording or open a local audio file. Mark the first note of each melody, the change to E major, the last chord, and the end of its decay.</p>
+  <label>Local audio <input id="file" type="file" accept="audio/*"></label>
+  <audio id="audio" src="../../../bolero/audio/bolero.m4a" controls preload="metadata"></audio>
+  <p>S marks a statement, M the modulation, C the crash, and E the audible end. Select a cue and use the left and right arrows to nudge it by 0.1 seconds.</p>
+  <div class="row" id="marks">
+    <button data-mark="statement">Statement (S)</button><button data-mark="modulation">Modulation (M)</button>
+    <button data-mark="final_crash">Crash (C)</button><button data-mark="end">End (E)</button>
+  </div>
+  <label for="cues">Recorded cues</label>
+  <select id="cues" size="9"></select>
+  <div class="row">
+    <button id="back">−0.1 s</button><button id="next">+0.1 s</button>
+    <button id="from">Play from cue</button><button id="lead">Play with 2 s lead-in</button>
+    <button id="remove">Remove cue</button>
+  </div>
+  <label>Import cue sheet <input type="file" id="import" accept=".json,application/json"></label>
+  <div class="row"><button id="distributed">Load published cues</button><button id="save">Download cues.json</button></div>
+  <output id="status" role="status"></output>
+<script>
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), list = $('cues');
+  let cues = [], selected, objectURL, template = {audio:'audio/bolero.m4a'};
+  const names = {statement:'Statement', modulation:'Modulation', final_crash:'Final crash', end:'Audible end'};
+  function draw() {
+    cues.sort((a, b) => a.at - b.at);
+    let statement = 0;
+    list.replaceChildren(...cues.map((cue, i) => {
+      const name = cue.type === 'statement' ? 'Statement ' + (++statement) : names[cue.type];
+      const option = new Option(name + '   ' + cue.at.toFixed(2) + ' s', i);
+      option.selected = cue === selected;
+      return option;
+    }));
+    if (!selected) list.selectedIndex = -1;
+    for (const id of ['back','next','from','lead','remove']) $(id).disabled = !selected;
+  }
+  function mark(type) {
+    if (!Number.isFinite(audio.duration)) { $('status').textContent = 'Load the audio before marking a cue.'; return; }
+    if (type !== 'statement') cues = cues.filter(c => c.type !== type);
+    selected = {type, at:Math.round(audio.currentTime * 100) / 100};
+    cues.push(selected);
+    draw();
+  }
+  function nudge(delta) {
+    if (!selected) return;
+    selected.at = Math.max(0, Math.min(audio.duration || Infinity, Math.round((selected.at + delta) * 100) / 100));
+    audio.currentTime = selected.at;
+    draw();
+  }
+  async function runFrom(lead) {
+    if (!selected) return;
+    audio.currentTime = Math.max(0, selected.at - lead);
+    try { await audio.play(); } catch { $('status').textContent = 'Select a recording to play this cue.'; }
+  }
+  function importSheet(data) {
+    const values = (data.statements ?? []).map(at => ({type:'statement', at}));
+    for (const type of ['modulation','final_crash','end']) {
+      if (data[type] !== undefined) values.push({type,at:data[type]});
+    }
+    if (!values.length || values.some(({at}) => !Number.isFinite(at) || at < 0)) throw new Error('Invalid cue times.');
+    template = {...data};
+    cues = values;
+    selected = null;
+    draw();
+    $('status').textContent = 'Imported ' + values.length + ' cues.';
+  }
+  list.onchange = () => { selected = cues[list.selectedIndex]; draw(); };
+  $('file').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    audio.pause();
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = URL.createObjectURL(file);
+    audio.src = objectURL;
+    $('status').textContent = 'Loaded ' + file.name;
+  };
+  $('import').onchange = async e => {
+    try { if (e.target.files[0]) importSheet(JSON.parse(await e.target.files[0].text())); }
+    catch (err) { $('status').textContent = err.message; }
+  };
+  $('distributed').onclick = async () => {
+    try { importSheet(await (await fetch('../../../bolero/cues.json')).json()); }
+    catch { $('status').textContent = 'Serve the repository over HTTP or import cues.json from disk.'; }
+  };
+  $('marks').onclick = e => { if (e.target.dataset.mark) mark(e.target.dataset.mark); };
+  $('back').onclick = () => nudge(-0.1);
+  $('next').onclick = () => nudge(0.1);
+  $('from').onclick = () => runFrom(0);
+  $('lead').onclick = () => runFrom(2);
+  $('remove').onclick = () => { cues = cues.filter(c => c !== selected); selected = null; draw(); };
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    const type = {s:'statement',m:'modulation',c:'final_crash',e:'end'}[e.key.toLowerCase()];
+    if (type) { e.preventDefault(); mark(type); }
+    else if (['ArrowLeft','ArrowRight'].includes(e.key) && selected && e.target !== audio) {
+      e.preventDefault(); nudge(e.key === 'ArrowLeft' ? -0.1 : 0.1);
+    }
+  });
+  $('save').onclick = () => {
+    const data = {...template, statements:cues.filter(c => c.type === 'statement').map(c => c.at)};
+    for (const type of ['modulation','final_crash','end']) data[type] = cues.find(c => c.type === type)?.at;
+    const ordered = [...data.statements, data.modulation, data.final_crash, data.end];
+    if (!data.statements.length || ordered.some((at, i) => !Number.isFinite(at) || (i && at <= ordered[i - 1]))) {
+      $('status').textContent = 'Add the statements, modulation, crash and audible end in chronological order.';
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], {type:'application/json'}));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'cues.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    $('status').textContent = 'Exported cues.json.';
+  };
+  draw();
+</script>
+</body>
+</html>
