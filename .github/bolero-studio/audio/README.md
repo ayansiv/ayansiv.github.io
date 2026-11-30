@@ -24,4 +24,6 @@ Each map entry gives the score tick, the attack time in media seconds, a confide
 | 730–815 s | 269 of 408 | 21 ms |
 | 815 s to the final accent | 89 of 152 | 14 ms |
 
-The first bar's ten measured centers are 0.013, 0.445, 0.587, 0.735, 0.867, 1.283, 1.419, 1.559, 1.693 and 2.113 seconds. The grid marks the opening flute bar at 10.0 seconds, and the measured percussion transient lands at 10.031. In the previous 1,334-exposure cut, 53 hits occupied rests in the written drum part. Among 950 visual cues coinciding with measured attacks, the midpoint of the previous fade arrived late on 93.6% of cues. Median lateness was 25.8 ms, with the 10th–90th percentile spanning 5.2–47.2 ms. The beat map lets an edit place the midpoint directly on the recorded rise.
+The first bar's ten measured centers are 0.013, 0.445, 0.587, 0.735, 0.867, 1.283, 1.419, 1.559, 1.693 and 2.113 seconds. The grid marks the opening flute bar at 10.0 seconds, and the measured percussion transient lands at 10.031. During the four intro bars, measured quarter-beat strokes trail the grid by a median of 29 ms and intervening triplet subdivisions by 32 ms. From 805 seconds through the final accent those medians are 19 ms and 26 ms.
+
+In the previous 1,334-exposure cut, 53 hits occupied rests in the written drum part. Among 950 visual cues coinciding with measured attacks, the midpoint of the previous fade arrived late on 93.6% of cues. Median lateness was 25.8 ms, with the 10th–90th percentile spanning 5.2–47.2 ms. The beat map lets an edit place the midpoint directly on the recorded rise.
