@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="/site.css">
   <style>
     .page-column { max-width: 60rem; padding-bottom: 2.5rem; }
-    h1 { padding-right: 5rem; }
     figure { margin: 0 0 1rem; }
     figure img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid #ddd; }
     details { margin-top: 0.5rem; }
@@ -20,33 +19,17 @@
     .slide-controls button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
     .slide-controls output { font-variant-numeric: tabular-nums; }
   </style>
-  <script src="/menu.js" defer></script>
+  <script src="/navigation.js" defer></script>
 </head>
 <body>
   <div class="page-column">
     <header>
       <h1>Which Situations Look Alike?</h1>
-      <button class="menu-toggle" type="button" aria-label="Open menu [M]" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="site-menu" hidden>
-        [M] <span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <dialog id="site-menu" aria-label="Site menu" open>
-        <button class="menu-close" type="button" aria-label="Close menu">×</button>
-        <nav class="menu-pages" aria-label="Primary">
-          <a href="/" aria-keyshortcuts="A">About <kbd aria-hidden="true">[A]</kbd></a>
-          <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research <kbd aria-hidden="true">[R]</kbd></a>
-          <a href="/hijinks/" aria-keyshortcuts="H">Hijinks <kbd aria-hidden="true">[H]</kbd></a>
-        </nav>
-        <div class="menu-contact">
-          <p>Contact</p>
-          <a href="mailto:ayan.sivaram@gmail.com">ayan.sivaram@gmail.com</a>
-          <div class="menu-profiles">
-            <a href="https://github.com/ayansiv">GitHub</a>
-            <a href="https://ayansivaram.substack.com/">Substack</a>
-            <a href="https://x.com/ayansiv">X</a>
-            <a href="https://www.linkedin.com/in/ayan-sivaram/">LinkedIn</a>
-          </div>
-        </div>
-      </dialog>
+      <nav class="page-links" aria-label="Primary">
+        <a href="/" aria-keyshortcuts="A">About</a>
+        <a href="/research/" aria-keyshortcuts="R" aria-current="location">Research</a>
+        <a href="/hijinks/" aria-keyshortcuts="H">Hijinks</a>
+      </nav>
     </header>
     <main>
       <div class="slide-controls" hidden>
@@ -172,7 +155,7 @@
     next.addEventListener("click", () => showSlide(current + 1));
     document.addEventListener("keydown", event => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-          event.shiftKey || document.getElementById("site-menu").open) return;
+          event.shiftKey) return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       showSlide(current + (event.key === "ArrowRight" ? 1 : -1));

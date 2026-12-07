@@ -11,9 +11,8 @@
 }
 .paper *, .paper *::before, .paper *::after { box-sizing: border-box; }
 .site-bar { margin-bottom: 0; padding-block: 1.45rem 1rem; }
-.research-link, .paper-footer > a { font-size: .88rem; text-decoration: none; }
-.research-link span { margin-right: .35rem; color: var(--accent); }
-.research-link:hover, .paper-footer a:hover { text-decoration: underline; }
+.paper-footer > a { font-size: .88rem; text-decoration: none; }
+.paper-footer a:hover { text-decoration: underline; }
 .cover {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
