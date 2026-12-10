@@ -6,20 +6,11 @@ const status = document.querySelector('#model-status');
 const retry = document.querySelector('#retry');
 const percent = new Intl.NumberFormat('en', {style: 'percent', maximumFractionDigits: 1, minimumFractionDigits: 1});
 
-// From the pinned browser model. The opening prompt renders before the first download.
-const opening = [
-  [' lap', .176654014], [' back', .068862755], [' side', .054848376], [' bed', .052321715],
-  [' desk', .045009433], [' shoulder', .043559286], [' left', .020558297], [' couch', .016323053],
-  [' feet', .013743711], [' chest', .013440609], [' sofa', .013124600], [' shoulders', .013119194],
-  [' table', .011828491], [' head', .011698939], [' arm', .011639556], [' right', .010449125],
-  [' hand', .010276105], [' leg', .009657817], [' hands', .009595096], [' front', .009348972],
-  [' porch', .009338350], [' chair', .008925583], [' knee', .008770293], [' stomach', .007607042],
-  [' face', .007444983], [' neck', .006959689], [' stool', .006452984], [' bench', .006175806],
-  [' legs', .005881541], [' knees', .004128799], [' balcony', .003834133], [' forehead', .003595808]
-];
-const cache = new Map([[input.defaultValue, opening]]);
+const cache = new Map();
 let timer, worker, active = null, queued = null;
 let composing = false;
+let ready = false;
+const loadingMessage = 'Loading model (330 MB)…';
 
 function render(tokens) {
   const rows = document.createDocumentFragment();
@@ -53,8 +44,7 @@ function finish({tokens, error}) {
   const text = active;
   active = null;
   if (tokens) {
-    // Preserve the opening example and a few recent edits for immediate backspacing.
-    if (cache.size >= 12) cache.delete(Array.from(cache.keys())[1]);
+    if (cache.size >= 12) cache.delete(cache.keys().next().value);
     cache.set(text, tokens);
   }
   if (text === input.value && !composing) {
@@ -69,28 +59,42 @@ function finish({tokens, error}) {
   runNext();
 }
 
+function workerFailed(error) {
+  worker?.terminate();
+  worker = null;
+  ready = false;
+  if (active === null) {
+    active = queued;
+    queued = null;
+  }
+  finish({error});
+}
+
 // Keep only the latest waiting edit while a download or inference is in flight.
 function runNext() {
   if (active !== null || queued === null) return;
-  active = queued;
-  queued = null;
   try {
     if (!worker) {
       worker = new Worker(new URL('./language-worker.js', import.meta.url), { type: 'module' });
       worker.onmessage = ({data}) => {
-        if (data.status) {
-          if (active === input.value && !composing) status.textContent = data.status;
-        } else finish(data);
+        if (data.ready) {
+          ready = true;
+          runNext();
+        } else if (ready) finish(data);
+        else workerFailed(data.error);
       };
-      worker.onerror = () => {
-        worker.terminate();
-        worker = null;
-        finish({error: 'The model could not start.'});
-      };
+      worker.onerror = () => workerFailed('The model could not start.');
     }
+    if (!ready) {
+      status.textContent = loadingMessage;
+      return;
+    }
+    active = queued;
+    queued = null;
+    status.textContent = 'Computing probabilities…';
     worker.postMessage(active);
   } catch {
-    finish({error: 'The model could not start.'});
+    workerFailed('The model could not start.');
   }
 }
 
@@ -106,8 +110,8 @@ function edit() {
     status.textContent = '';
     return;
   }
-  status.textContent = 'Updating…';
-  timer = setTimeout(() => { queued = text; runNext(); }, 250);
+  status.textContent = worker && !ready ? loadingMessage : 'Updating…';
+  timer = setTimeout(() => { queued = text; runNext(); }, ready ? 75 : 250);
 }
 input.addEventListener('compositionstart', () => { composing = true; edit(); });
 input.addEventListener('compositionend', () => { composing = false; edit(); });

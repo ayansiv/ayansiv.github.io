@@ -41,6 +41,8 @@
 }
 .distribution-heading { padding-bottom: .4rem; border-bottom: 1px solid #ddd; }
 #tokens {
+  --row-height: clamp(1.65rem, 3.7vh, 2.45rem);
+  min-height: calc(16 * var(--row-height));
   list-style: none;
   columns: 2;
   column-gap: clamp(1.2rem, 5vw, 5rem);
@@ -52,7 +54,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 3.4em;
   gap: .5em;
   align-items: center;
-  min-height: clamp(1.65rem, 3.7vh, 2.45rem);
+  min-height: var(--row-height);
   break-inside: avoid;
 }
 .token { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
