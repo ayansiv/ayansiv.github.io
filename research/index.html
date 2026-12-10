@@ -6,10 +6,9 @@
   <title>Research</title>
   <meta name="description" content="Research papers, policy writing, and empirical projects.">
   <link rel="stylesheet" href="/site.css">
-  <link rel="stylesheet" href="./language.css">
   <script src="/navigation.js" defer></script>
 </head>
-<body class="research-page">
+<body>
   <div class="page-column">
     <header>
       <h1>Research</h1>
@@ -37,21 +36,5 @@
       </ul>
     </main>
   </div>
-  <section class="language" aria-label="Next-token probabilities" hidden>
-    <div class="language-input">
-      <label for="prompt">Input text</label>
-      <textarea id="prompt" rows="2" placeholder="Type something…" spellcheck="false"></textarea>
-      <div class="model-feedback">
-        <span id="model-status" role="status"></span>
-        <button type="button" id="retry" hidden>Retry</button>
-      </div>
-    </div>
-    <div id="distribution">
-      <div class="distribution-heading" aria-hidden="true"><span>Next token</span><span>Probability</span></div>
-      <ol id="tokens" aria-label="Next tokens ranked by probability"></ol>
-      <p class="remainder"><span>All other tokens</span><span id="remaining-mass"></span></p>
-    </div>
-  </section>
-  <script type="module" src="./language.js"></script>
 </body>
 </html>
